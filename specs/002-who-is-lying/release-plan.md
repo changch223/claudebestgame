@@ -21,15 +21,18 @@
 - [x] 1. 企画・仕様（spec.md）、第1章データ
 - [x] 2. P1 実装（builder）、QA 1回目 FAIL → 修正済み
 - [x] 3. QA 再検証 PASS → ブランチ `002-who-is-lying` にコミット（d965f01。QA の4回目で PASS、2026-12-18）
-- [~] 4. 英語対応（c2106e9 で実装済み。QA の検証待ち）（String Catalog、chapter1 英語版、生成器の英語テンプレート）→ QA → コミット
+- [x] 4. 英語対応（c2106e9、9a4f708。QA の Major は解消済み）（String Catalog、chapter1 英語版、生成器の英語テンプレート）→ QA → コミット
 - [x] 5. 仕上げ（ビルド 2.0 (2)、README・SUPPORT 済み。アイコンは現行のものを使う）（アイコン確認、起動画面、バージョン 2.0 (2)、README・SUPPORT 更新）
 - [x] 6. ストア素材：6.9インチ（1320×2868）のスクショ 5枚 × 日英、キャプション入り
 - [x] 7. メタデータ：app-store/ 以下を日英で書き直す（名前・サブタイトル・説明・キーワード・プロモーション・新機能）
-- [ ] 8. Archive → App Store Connect へアップロード
+- [~] 8. Archive → App Store Connect へアップロード
+  - Archive 済み（2.0 (2)、~/Library/Developer/Xcode/Archives/2026-12-18/WhoIsLying 2.0 (2).xcarchive）。
+  - CLI からのアップロードは失敗した。原因は Xcode のアカウントで App Store Connect の認証が切れていること（"Failed to Use Accounts"）。
+  - **ユーザー待ち**：Xcode の設定 > アカウント で再ログインするか、Organizer の「Distribute App」からアップロードしてもらう。
 - [~] 9. App Store Connect：バージョン 2.0 作成、メタデータ・スクショ入力、ビルド選択、審査へ提出
   - 済：2.0 を作成。ja・en-US・en-GB の概要／プロモーション／新機能／キーワード／URL とスクショ（1206×2622、5枚ずつ）。アプリ名とサブタイトル（ja・en-US・en-GB）。カテゴリをゲーム／パズル・カジュアルに変更。年齢制限の新しい質問に回答（9+ のまま）。プライバシーは「データの収集なし」で変更なし。
   - 残り：ビルドの選択、輸出コンプライアンス、App Review の連絡先、英語ページのプライバシー URL の確認、提出
-- [ ] 10. main へマージ・push、再開用 cron の停止
+- [~] 10. main へマージ・push（9a4f708 を push 済み、2026-12-18）、再開用 cron の停止（審査提出の後に行う）
 
 ## メモ
 - 2026-12-18 QA（英語）で FAIL：『』の残り（4576228 で修正）と、他言語でアプリ名が日本語になる件。builder に修正を依頼中（開発リージョンを en、星の単数形、英語の証拠文、アイコンの読み上げ）。chapter1.en.json の敬称は自分で修正した（未コミット）。
