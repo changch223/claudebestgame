@@ -47,7 +47,7 @@ struct AnswerCard: View {
                 VStack(alignment: .leading, spacing: 10) {
                     Text("決め手").scaledFont(14).foregroundStyle(Color.shu)
                     QuoteRow(item: a, caseFile: caseFile)
-                    Image(systemName: "bolt.horizontal.fill")
+                    Image(systemName: "bolt.horizontal.fill").accessibilityHidden(true)
                         .foregroundStyle(Color.shu)
                         .frame(maxWidth: .infinity)
                     QuoteRow(item: b, caseFile: caseFile)

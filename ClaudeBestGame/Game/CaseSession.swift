@@ -71,6 +71,11 @@ final class CaseSession {
         self.startDate = now
     }
 
+    /// 既定の MainActor 隔離のままだと deinit が「隔離された deinit」になり、
+    /// iOS 17/18 向けの後方互換実装（swift_task_deinitOnExecutorMainActorBackDeploy）で
+    /// 解放時にクラッシュすることがある。解放時に触る状態はないので隔離しない。
+    nonisolated deinit {}
+
     // MARK: 参照
 
     var asksLeft: Int { CaseSession.maxAsks - asksUsed }

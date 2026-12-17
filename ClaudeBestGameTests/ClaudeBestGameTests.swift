@@ -354,6 +354,12 @@ final class DomainTests: XCTestCase {
             }
             XCTAssertTrue(CaseValidator.validate(en), key)
             XCTAssertFalse(en.explanation.isEmpty, key)
+            // 証拠の文面：ログインと読める語・場所に合わない前置詞・「pairs of」始まりの見出しが無い
+            for i in en.items where i.kind == .clue {
+                let t = i.text, l = i.label ?? ""
+                if t.contains("logged") || t.contains("at the roof") || t.contains("at the deck") || t.contains("used in the") && t.hasPrefix("Only one car")
+                    || l.contains("pairs of") || l.contains("pair of") { bad += 1; print("BAD CLUE \(key): \(l) / \(t)") }
+            }
             // 犯行時刻（時間帯ラベル）を intro に書かない
             for slot in en.slots where en.intro.contains(slot) { bad += 1 }
             for slot in ja.slots where ja.intro.contains(slot) { bad += 1 }
@@ -412,6 +418,38 @@ final class DomainTests: XCTestCase {
         XCTAssertEqual(AppLanguage.tr("決め手", language: .en), "PROOF")
         XCTAssertEqual(AppLanguage.tr("決め手", language: .ja), "決め手")
         XCTAssertEqual(DateKey.display("2026-12-19", language: .en), "Sat, Dec 19")
+    }
+
+    func testEnglishObjectPhrases() {
+        // 物の種類ごとの文面（n = 1 / 2）
+        for t in EnglishTheme.all {
+            for p in t.places {
+                for n in [1, 2] {
+                    let text = p.object.countText(n: n, at: p.at, the: p.the, slot: "9–10 p.m.")
+                    XCTAssertTrue(text.hasSuffix("."), text)
+                    XCTAssertFalse(text.contains("logged"), text)
+                    XCTAssertFalse(text.contains("pairs of pairs"), text)
+                }
+                XCTAssertFalse(p.object.label(at: p.at).hasPrefix(p.name.prefix(1).uppercased() + p.name.dropFirst() + " pair"))
+            }
+        }
+        let p = EnglishTheme.all[3].places[3]  // parking lot
+        XCTAssertEqual(p.object.countText(n: 1, at: p.at, the: p.the, slot: "8–9 p.m."), "Only one car in the parking lot, 8–9 p.m.")
+        let jewel = EnglishTheme.all[2].places[3]
+        XCTAssertEqual(jewel.object.countText(n: 2, at: jewel.at, the: jewel.the, slot: "8–9 p.m."), "2 people entered the jewel room, 8–9 p.m.")
+        XCTAssertEqual(EnglishTheme.all[0].places[3].object.label(at: "in the storage room"), "Gloves in the storage room")
+    }
+
+    /// fr・ko・zh などは英語、ja は日本語に解決される（アプリ名の言語）
+    func testBundleLocalizationFallsBackToEnglish() throws {
+        let bundle = try XCTUnwrap(Bundle(identifier: "CHIA.ClaudeBestGame"))
+        XCTAssertEqual(bundle.developmentLocalization, "en")
+        for lang in ["fr", "ko", "zh-Hans", "de"] {
+            XCTAssertEqual(Bundle.preferredLocalizations(from: bundle.localizations, forPreferences: [lang]).first, "en", lang)
+        }
+        XCTAssertEqual(Bundle.preferredLocalizations(from: bundle.localizations, forPreferences: ["ja"]).first, "ja")
+        let en = try XCTUnwrap(bundle.path(forResource: "en", ofType: "lproj").flatMap(Bundle.init(path:)))
+        XCTAssertEqual(en.localizedString(forKey: "CFBundleDisplayName", value: nil, table: "InfoPlist"), "Who's Lying?")
     }
 
     func testStars() {

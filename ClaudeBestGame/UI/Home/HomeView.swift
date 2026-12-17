@@ -101,6 +101,8 @@ struct HomeView: View {
                                 .foregroundStyle(i < diff.stars ? Color.shu : Color.rule)
                         }
                     }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel("難度 \(diff.stars) / 3")
                 }
                 statusRow
             }
@@ -156,7 +158,7 @@ struct HomeView: View {
             chapter1
             ForEach(Self.lockedChapters, id: \.0) { _, title in
                 HStack {
-                    Image(systemName: "lock.fill").foregroundStyle(Color.ink2)
+                    Image(systemName: "lock.fill").foregroundStyle(Color.ink2).accessibilityHidden(true)
                     Text(title).font(.system(.body, weight: .bold)).foregroundStyle(Color.ink2)
                     Spacer()
                     Text("近日公開").font(.system(.caption, weight: .bold)).foregroundStyle(Color.ink2)
@@ -195,7 +197,7 @@ struct HomeView: View {
                             .lineLimit(1)
                         Spacer()
                         if !unlocked {
-                            Image(systemName: "lock.fill").foregroundStyle(Color.ink2)
+                            Image(systemName: "lock.fill").foregroundStyle(Color.ink2).accessibilityHidden(true)
                         } else if solved, let r {
                             VStack(alignment: .trailing, spacing: 2) {
                                 StarsView(count: r.bestStars, size: 12)
@@ -203,7 +205,7 @@ struct HomeView: View {
                                     .font(.system(.caption2)).monospacedDigit().foregroundStyle(Color.ink2)
                             }
                         } else if isNext {
-                            Image(systemName: "chevron.right.circle.fill").foregroundStyle(Color.shu).font(.system(size: 20))
+                            Image(systemName: "chevron.right.circle.fill").foregroundStyle(Color.shu).font(.system(size: 20)).accessibilityHidden(true)
                         }
                     }
                     .padding(14)

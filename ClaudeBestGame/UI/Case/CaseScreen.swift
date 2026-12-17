@@ -261,7 +261,7 @@ struct CaseView: View {
 
     private func sectionTitle(_ text: LocalizedStringKey, symbol: String) -> some View {
         HStack(spacing: 6) {
-            Image(systemName: symbol).font(.system(.subheadline, weight: .bold))
+            Image(systemName: symbol).font(.system(.subheadline, weight: .bold)).accessibilityHidden(true)
             Text(text).scaledFont(15)
         }
         .foregroundStyle(Color.ink2)
@@ -325,7 +325,7 @@ struct CoachNote: View {
         VStack(alignment: .leading, spacing: prominent ? 8 : 4) {
             if prominent {
                 HStack(spacing: 6) {
-                    Image(systemName: "pencil.tip")
+                    Image(systemName: "pencil.tip").accessibilityHidden(true)
                     Text("赤ペンメモ")
                 }
                 .font(.system(.footnote, weight: .black))
@@ -464,7 +464,7 @@ struct StatementBubble: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 8) {
-            Image(systemName: "quote.opening")
+            Image(systemName: "quote.opening").accessibilityHidden(true)
                 .font(.system(.caption, weight: .bold))
                 .foregroundStyle(Color.ink2)
                 .padding(.top, 4)

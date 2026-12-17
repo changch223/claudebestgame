@@ -40,14 +40,14 @@ nonisolated extension CaseRenderer {
                 switch clue {
                 case .count(let place, let slot, let n):
                     let pl = places[place]
-                    file.items[i].label = pl.name.prefix(1).uppercased() + pl.name.dropFirst() + " " + EnglishObject.lowerFirst(pl.object.label)
-                    file.items[i].text = pl.object.countText(n: n, at: pl.at, slot: file.slots[slot])
+                    file.items[i].label = pl.object.label(at: pl.at)
+                    file.items[i].text = pl.object.countText(n: n, at: pl.at, the: pl.the, slot: file.slots[slot])
                 case .zero(let place, let slot):
                     file.items[i].label = "Security camera"
                     file.items[i].text = "Nobody \(places[place].at), \(EnglishObject.lowerFirst(file.slots[slot]))."
                 case .log(let person, let place, let slot):
                     file.items[i].label = "Key card log"
-                    file.items[i].text = "\(names[person])'s card was used at \(places[place].the), \(EnglishObject.lowerFirst(file.slots[slot]))."
+                    file.items[i].text = "\(names[person])'s card was used \(places[place].at), \(EnglishObject.lowerFirst(file.slots[slot]))."
                 }
             } else {
                 file.items[i].text = spec.phrases.enumerated().map { j, ph in

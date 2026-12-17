@@ -32,12 +32,12 @@
       },
       "items": {
         "a1": {"text": "From 9 to 10 I was in the office, sorting paperwork for tomorrow's rehang."},
-        "b1": {"text": "I was in the security room the whole time. Ms. Bell from cleaning was with me."},
+        "b1": {"text": "I was in the security room the whole time. Bell from the cleaning crew was with me."},
         "c1": {"text": "From 9 to 10 I was polishing the floors upstairs. I didn't see a soul."},
         "k1": {"label": "Security room desk", "text": "One half-finished cup of coffee. Only one chair pulled out."},
         "k2": {"label": "Gallery wall", "text": "White glove fibers on the empty hook."}
       },
-      "explanation": "Doyle said Bell was with him, but only one person was in the security room: one cup, one chair. That also fits Bell's \"I didn't see a soul.\" Doyle lied."
+      "explanation": "Doyle said Bell was in the security room too, but only one person was in the security room: one cup, one chair. That also fits Bell's \"I didn't see a soul.\" Doyle lied."
     },
     "1-3": {
       "title": "The CEO's Safe",
@@ -51,7 +51,7 @@
         "C": {"name": "Cole", "role": "Company driver"}
       },
       "items": {
-        "a1": {"text": "From 10 to 11 I was writing up the minutes in the meeting room. Mr. Nash went over them with me."},
+        "a1": {"text": "From 10 to 11 I was writing up the minutes in the meeting room. Nash went over them with me."},
         "b1": {"text": "I was alone in the break room having a coffee. The meeting room? Never set foot in it."},
         "c1": {"text": "I was waiting in the car in the parking lot. The meeting room window showed two silhouettes the whole time."},
         "k1": {"label": "CEO's safe", "text": "No sign of forced entry. Someone who knew the code opened it."}
@@ -98,7 +98,7 @@
         "b1": {"text": "During the blackout I was in the greenhouse. Tom and I were looking at the flowers by lamplight."},
         "b2": {"text": "From 8 to 9 I was having dinner in the dining room."},
         "c1": {"text": "From 8 to 9 I was repotting plants in the greenhouse, on my own."},
-        "d1": {"text": "During the blackout I was in the dining room, chatting with Miss Iris while we waited for the lights."},
+        "d1": {"text": "During the blackout I was in the dining room, chatting with Iris while we waited for the lights."},
         "k1": {"label": "Study carpet", "text": "Wet footprints from 9–10 p.m. Just one person's."},
         "k2": {"label": "Dining table", "text": "Dinner from 8–9 p.m. was set for three."},
         "k3": {"label": "Greenhouse soil", "text": "Fresh footprints from 9–10 p.m. Two people's."}
@@ -120,7 +120,7 @@
       "items": {
         "a1": {"text": "I was on watch from 10 to 11. Nothing out of the ordinary."},
         "a2": {"text": "I kept watch on deck. I was the only one out there."},
-        "b1": {"text": "I was at the bar the whole time. Mrs. White was having a drink at the counter."},
+        "b1": {"text": "I was at the bar the whole time. White was having a drink at the counter."},
         "c1": {"text": "I was in the engine room from 10 to 11. The captain even came down to check on me."},
         "c2": {"text": "The jewel room? Nobody went in there at that hour."},
         "d1": {"text": "I was having a drink at the bar."},
