@@ -8,6 +8,11 @@ enum ProgressStore {
 
     /// 旧スキーマと衝突しない新しいストアファイルを使う
     static func makeContainer() -> ModelContainer {
+        if DebugFlags.inMemory {
+            let c = makeInMemoryContainer()
+            seedStreakIfNeeded(ModelContext(c))
+            return c
+        }
         let schema = Schema([CaseResult.self, DailyResult.self])
         let dir = URL.applicationSupportDirectory
         try? FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
@@ -19,6 +24,19 @@ enum ProgressStore {
         }
         let mem = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
         return try! ModelContainer(for: schema, configurations: mem)
+    }
+
+    /// `-UITestSeedStreak N`：今日の前日から遡って N 日分の解決記録を入れる（DEBUG のみ）
+    static func seedStreakIfNeeded(_ ctx: ModelContext) {
+        let n = DebugFlags.seedStreak
+        guard n > 0 else { return }
+        var day = DateKey.previous(DateKey.today())
+        for i in 0..<n {
+            ctx.insert(DailyResult(dateKey: day, number: DateKey.number(day), solved: true, stars: 3,
+                                   seconds: 40 + i * 7, asks: 1, mistakes: 0))
+            day = DateKey.previous(day)
+        }
+        save(ctx)
     }
 
     static func makeInMemoryContainer() -> ModelContainer {

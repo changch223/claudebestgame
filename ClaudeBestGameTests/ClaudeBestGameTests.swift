@@ -116,11 +116,11 @@ final class DomainTests: XCTestCase {
         var total = 0, maxRestarts = 0
         for d in 0..<120 {
             let key = DateKey.key(fromDays: DateKey.days(DateKey.epoch) + d)
-            let g = DailyGenerator.generate(dateKey: key)
+            let g = DailyGenerator.generate(dateKey: key, language: .ja)
             XCTAssertEqual(CaseValidator.problems(g.caseFile), [], key)
             XCTAssertLessThanOrEqual(Solver(g.caseFile).minAsks() ?? 99, 3, key)
             XCTAssertLessThan(g.restarts, DailyGenerator.maxRestarts, key)
-            XCTAssertEqual(DailyGenerator.generate(dateKey: key).caseFile, g.caseFile, key)
+            XCTAssertEqual(DailyGenerator.generate(dateKey: key, language: .ja).caseFile, g.caseFile, key)
             let diff = DailyDifficulty.forDate(key)
             XCTAssertEqual(g.caseFile.persons.count, diff.persons)
             XCTAssertEqual(g.caseFile.places.count, diff.places)
@@ -132,13 +132,13 @@ final class DomainTests: XCTestCase {
     }
 
     func testDailyDifferentDaysDiffer() {
-        XCTAssertNotEqual(DailyGenerator.generate(dateKey: "2026-12-01").caseFile,
-                          DailyGenerator.generate(dateKey: "2026-12-02").caseFile)
+        XCTAssertNotEqual(DailyGenerator.generate(dateKey: "2026-12-01", language: .ja).caseFile,
+                          DailyGenerator.generate(dateKey: "2026-12-02", language: .ja).caseFile)
     }
 
     func testDailySample() {
         for key in ["2026-12-17", "2026-12-20"] {
-            let c = DailyGenerator.generate(dateKey: key).caseFile
+            let c = DailyGenerator.generate(dateKey: key, language: .ja).caseFile
             var out = "DAILY-SAMPLE \(c.id) 「\(c.title)」\n\(c.intro)\n"
             out += "時間帯: \(c.slots.joined(separator: " / "))\n"
             out += "場所: \(c.places.map(\.name).joined(separator: " / "))\n"
@@ -199,7 +199,7 @@ final class DomainTests: XCTestCase {
         let start = DateKey.days(DateKey.epoch)
         for d in 0..<365 {
             let key = DateKey.key(fromDays: start + d)
-            let g = DailyGenerator.generate(dateKey: key)
+            let g = DailyGenerator.generate(dateKey: key, language: .ja)
             let c = g.caseFile, logic = g.logic
             restartsTotal += g.restarts
             restartsMax = max(restartsMax, g.restarts)
@@ -321,6 +321,99 @@ final class DomainTests: XCTestCase {
         XCTAssertEqual(CaseRenderer().render(g.logic), CaseRenderer().render(g.logic))
     }
 
+    // MARK: 英語対応
+
+    private func hasJapanese(_ s: String) -> Bool {
+        s.unicodeScalars.contains { (0x3040...0x30FF).contains($0.value) || (0x4E00...0x9FFF).contains($0.value) || (0xFF00...0xFFEF).contains($0.value) }
+    }
+
+    private func allTexts(_ c: CaseFile) -> [String] {
+        [c.title, c.intro, c.explanation] + c.coach + c.slots + c.places.map(\.name)
+            + c.persons.flatMap { [$0.name, $0.role] } + c.items.flatMap { [$0.text, $0.label ?? ""] }
+    }
+
+    /// 365 日分で、日本語と英語の論理構造が完全に一致し、英語の文に日本語・未置換プレースホルダーが混ざらない
+    func testEnglishDailyParityAndCleanliness() {
+        let start = DateKey.days(DateKey.epoch)
+        var bad = 0, whoLies = 0, fallback = 0
+        for d in 0..<365 {
+            let key = DateKey.key(fromDays: start + d)
+            let logic = DailyGenerator.generateLogic(dateKey: key).logic
+            let ja = CaseRenderer(language: .ja).render(logic)
+            let en = CaseRenderer(language: .en).render(logic)
+            XCTAssertEqual(ja.persons.map(\.id), en.persons.map(\.id), key)
+            XCTAssertEqual(ja.places.map(\.id), en.places.map(\.id), key)
+            XCTAssertEqual(ja.slots.count, en.slots.count, key)
+            XCTAssertEqual(ja.culprit, en.culprit, key)
+            XCTAssertEqual(ja.items.count, en.items.count, key)
+            for (a, b) in zip(ja.items, en.items) {
+                if a.id != b.id || a.kind != b.kind || a.speaker != b.speaker || a.hidden != b.hidden || a.claims != b.claims { bad += 1 }
+            }
+            for t in allTexts(en) {
+                if hasJapanese(t) || t.contains("{") || t.contains("}") || t.contains("%@") || t.contains("..") { bad += 1; print("BAD EN TEXT \(key): \(t)") }
+            }
+            XCTAssertTrue(CaseValidator.validate(en), key)
+            XCTAssertFalse(en.explanation.isEmpty, key)
+            // 犯行時刻（時間帯ラベル）を intro に書かない
+            for slot in en.slots where en.intro.contains(slot) { bad += 1 }
+            for slot in ja.slots where ja.intro.contains(slot) { bad += 1 }
+            // 「どちらが嘘？」型の解説の根拠（代わりの文面になる割合を測る）
+            if ja.explanation.contains("両立しない") {
+                whoLies += 1
+                if ja.explanation.contains("ほかの証言や証拠と合うのは") { fallback += 1 }
+                XCTAssertTrue(en.explanation.contains("can't both be true"), key)
+            }
+        }
+        print("WHOLIES explanations=\(whoLies) fallback=\(fallback)")
+        try? "explanations=\(whoLies) fallback=\(fallback)".write(toFile: NSTemporaryDirectory() + "wholies.txt", atomically: true, encoding: .utf8)
+        XCTAssertEqual(bad, 0)
+        XCTAssertLessThan(Double(fallback) / Double(max(whoLies, 1)), 0.40)
+    }
+
+    /// キャッシュは言語ごと：英語の画面に日本語の事件を返さない
+    func testCacheIsPerLanguage() {
+        let key = "2026-12-19"
+        let en = DailyGenerator.cached(dateKey: key, language: .en).caseFile
+        let ja = DailyGenerator.cached(dateKey: key, language: .ja).caseFile
+        XCTAssertFalse(hasJapanese(en.intro))
+        XCTAssertTrue(hasJapanese(ja.intro))
+        XCTAssertEqual(DailyGenerator.cached(dateKey: key, language: .en).caseFile, en)
+    }
+
+    func testEnglishChapter1OverlayCoversAllIDs() throws {
+        let enURL = try XCTUnwrap(Bundle(for: CaseLoaderToken.self).url(forResource: "chapter1.en", withExtension: "json")
+                                  ?? Bundle.main.url(forResource: "chapter1.en", withExtension: "json"))
+        let overlay = try JSONDecoder().decode(ChapterEnglish.self, from: Data(contentsOf: enURL))
+        let ja = try chapter()
+        XCTAssertEqual(Set(overlay.cases.keys), Set(ja.cases.map(\.id)))
+        for c in ja.cases {
+            let t = try XCTUnwrap(overlay.cases[c.id], c.id)
+            XCTAssertEqual(Set(t.places.keys), Set(c.places.map(\.id)), c.id)
+            XCTAssertEqual(Set(t.persons.keys), Set(c.persons.map(\.id)), c.id)
+            XCTAssertEqual(Set(t.items.keys), Set(c.items.map(\.id)), c.id)
+            XCTAssertEqual(t.slots.count, c.slots.count, c.id)
+            for i in c.items where i.kind == .clue { XCTAssertNotNil(t.items[i.id]?.label, "\(c.id)/\(i.id)") }
+        }
+        let en = overlay.apply(to: ja)
+        for (a, b) in zip(ja.cases, en.cases) {
+            XCTAssertEqual(a.culprit, b.culprit)
+            XCTAssertEqual(a.items.map(\.claims), b.items.map(\.claims))
+            XCTAssertEqual(a.items.map(\.hidden), b.items.map(\.hidden))
+            XCTAssertTrue(CaseValidator.validate(b), b.id)
+            for t in allTexts(b) { XCTAssertFalse(hasJapanese(t), "\(b.id): \(t)") }
+        }
+    }
+
+    func testEnglishShareTextAndStrings() {
+        XCTAssertEqual(ShareText.daily(number: 12, solved: true, seconds: 43, asks: 1, stars: 3, streak: 7, language: .en),
+                       "Who's Lying? #12\n🕵️ Solved in 0:43\n🔍 Questions 1/3\n⭐⭐⭐\n🔥 7-day streak")
+        XCTAssertEqual(ShareText.daily(number: 12, solved: false, seconds: 43, asks: 1, stars: 0, streak: 0, language: .en),
+                       "Who's Lying? #12\n❌ Unsolved\n🔍 Questions 1/3")
+        XCTAssertEqual(AppLanguage.tr("決め手", language: .en), "PROOF")
+        XCTAssertEqual(AppLanguage.tr("決め手", language: .ja), "決め手")
+        XCTAssertEqual(DateKey.display("2026-12-19", language: .en), "Sat, Dec 19")
+    }
+
     func testStars() {
         XCTAssertEqual(Scoring.stars(mistakes: 0, asks: 0, minAsks: 0), 3)
         XCTAssertEqual(Scoring.stars(mistakes: 0, asks: 1, minAsks: 1), 3)
@@ -342,9 +435,9 @@ final class DomainTests: XCTestCase {
     }
 
     func testShareText() {
-        XCTAssertEqual(ShareText.daily(number: 12, solved: true, seconds: 43, asks: 1, stars: 3, streak: 7),
+        XCTAssertEqual(ShareText.daily(number: 12, solved: true, seconds: 43, asks: 1, stars: 3, streak: 7, language: .ja),
                        "ウソつきは誰だ？ #12\n🕵️ 解決 0:43\n🔍 聞き込み 1/3\n⭐⭐⭐\n🔥 7日連続")
-        XCTAssertEqual(ShareText.daily(number: 12, solved: false, seconds: 43, asks: 1, stars: 0, streak: 0),
+        XCTAssertEqual(ShareText.daily(number: 12, solved: false, seconds: 43, asks: 1, stars: 0, streak: 0, language: .ja),
                        "ウソつきは誰だ？ #12\n❌ 迷宮入り\n🔍 聞き込み 1/3")
     }
 

@@ -60,7 +60,7 @@ struct ResultView: View {
 
     private var banner: some View {
         VStack(spacing: 8) {
-            Text(solved ? "事件解決" : "迷宮入り")
+            Text(solved ? LocalizedStringKey("事件解決") : LocalizedStringKey("迷宮入り"))
                 .scaledFont(40)
                 .foregroundStyle(solved ? Color.shu : Color.ink)
                 .scaleEffect(appeared ? 1 : 1.6)
@@ -88,7 +88,7 @@ struct ResultView: View {
         if !isDaily, !c.explanation.isEmpty { return c.explanation }
         if let (a, b) = session.decisivePair {
             let (liar, other) = c.isCulpritStatement(a) ? (a, b) : (b, a)
-            return CaseRenderer().explanation(c, liar: liar, other: other)
+            return CaseRenderer(language: AppLanguage.current).explanation(c, liar: liar, other: other)
         }
         return c.explanation
     }
@@ -106,7 +106,7 @@ struct ResultView: View {
         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Color.rule, lineWidth: 1.5))
     }
 
-    private func stat(_ title: String, _ value: String) -> some View {
+    private func stat(_ title: LocalizedStringKey, _ value: String) -> some View {
         VStack(spacing: 2) {
             Text(title).font(.system(.caption, weight: .bold)).foregroundStyle(Color.ink2)
             Text(value).scaledFont(22, weight: .black, design: .rounded).monospacedDigit().foregroundStyle(Color.ink)

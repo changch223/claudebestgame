@@ -1,8 +1,8 @@
 import Foundation
 
-/// 事件の文章の言語。英語対応時にここへ case を足す。
-nonisolated enum CaseLanguage: Sendable {
-    case ja
+/// 事件の文章の言語。日本語以外の端末はすべて英語。
+nonisolated enum CaseLanguage: String, Sendable {
+    case ja, en
 }
 
 /// 言語非依存の DailyLogic から、人物名・場所名・証言・証拠・解説の文章を作る。乱数は使わない。
@@ -10,6 +10,7 @@ nonisolated struct CaseRenderer: Sendable {
     var language: CaseLanguage = .ja
 
     func render(_ logic: DailyLogic) -> CaseFile {
+        if language == .en { return renderEnglish(logic) }
         let theme = ThemePack.all[logic.themeIndex]
         var file = logic.skeleton()
         file.title = theme.loot
@@ -104,21 +105,40 @@ nonisolated struct CaseRenderer: Sendable {
     }
 
     /// 犯人の証言と衝突し、相手（other）の証言とは矛盾しない証拠か第三者の証言を 1 つ挙げる
-    private func support(_ file: CaseFile, liar: Item, other: Item) -> String {
+    func support(_ file: CaseFile, liar: Item, other: Item) -> String? {
         let solver = Solver(file)
-        func backs(_ e: Item) -> Bool {
-            e.id != liar.id && e.id != other.id && solver.pairConflicts(e, liar) && !solver.pairConflicts(e, other)
+        let usable = file.items.filter { $0.id != liar.id && $0.id != other.id && !solver.pairConflicts($0, other) }
+        // 他者の証言は犯人本人・相手本人を除く（伏せも含める）
+        func thirdParty(_ e: Item) -> Bool { e.kind == .statement && e.speaker != file.culprit && e.speaker != other.speaker }
+        // 相手（W）の証言と同じ人物・場所・時間帯を扱っているか
+        func related(_ e: Item) -> Bool {
+            e.claims.contains { c in
+                other.claims.contains { o in
+                    c.slot == o.slot && (
+                        [c.person, c.other].compactMap { $0 }.contains { p in [o.person, o.other].compactMap { $0 }.contains(p) }
+                        || (c.place != nil && c.place == o.place))
+                }
+            }
         }
-        if let c = file.items.first(where: { $0.kind == .clue && backs($0) }) { return "「\(c.label ?? "証拠")」" }
-        if let t = file.items.first(where: {
-            $0.kind == .statement && $0.speaker != file.culprit && $0.speaker != other.speaker && !$0.hidden && backs($0)
-        }) {
-            return "\(file.person(t.speaker)?.name ?? "")の証言"
+        let tiers: [(Item) -> Bool] = [
+            { $0.kind == .clue && solver.pairConflicts($0, liar) },     // 犯人の証言と矛盾する証拠
+            { thirdParty($0) && solver.pairConflicts($0, liar) },       // 犯人の証言と矛盾する第三者の証言（伏せも含む）
+            { $0.kind == .clue && related($0) },                         // W の証言と同じ事実を扱う証拠
+            { thirdParty($0) && related($0) },                           // W の証言と同じ事実を扱う第三者の証言
+        ]
+        for tier in tiers {
+            guard let e = usable.first(where: tier) else { continue }
+            if e.kind == .clue {
+                return language == .en ? "The \"\(e.label ?? "evidence")\" clue" : "「\(e.label ?? "証拠")」"
+            }
+            let name = file.person(e.speaker)?.name ?? ""
+            return language == .en ? "\(name)'s statement" : "\(name)の証言"
         }
-        return "他の証言と証拠"
+        return nil
     }
 
     func explanation(_ file: CaseFile, liar: Item, other: Item) -> String {
+        if language == .en { return englishExplanation(file, liar: liar, other: other) }
         let culpritName = file.person(file.culprit)?.name ?? ""
         if file.isCulpritStatement(other) {
             return "\(culpritName)は『\(liar.text)』と言ったが、一方で『\(other.text)』とも言っている。嘘をついたのは\(culpritName)。"
@@ -129,7 +149,13 @@ nonisolated struct CaseRenderer: Sendable {
         } else {
             let who = file.person(other.speaker)?.name ?? ""
             detail = "\(who)が『\(other.text)』と証言している"
-            return "\(culpritName)は『\(liar.text)』と証言したが、\(detail)。2人の話は両立しない。\(support(file, liar: liar, other: other))と合うのは\(who)の方だ。嘘をついたのは\(culpritName)。"
+            let reason: String
+            if let s = support(file, liar: liar, other: other) {
+                reason = "\(s)と合うのは\(who)の方だ。"
+            } else {
+                reason = "ほかの証言や証拠と合うのは\(who)の方だ。"
+            }
+            return "\(culpritName)は『\(liar.text)』と証言したが、\(detail)。2人の話は両立しない。\(reason)嘘をついたのは\(culpritName)。"
         }
         return "\(culpritName)は『\(liar.text)』と証言したが、\(detail)。嘘をついたのは\(culpritName)。"
     }

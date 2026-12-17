@@ -13,6 +13,12 @@ nonisolated enum DateKey {
         return String(format: "%04d-%02d-%02d", c.year ?? 1970, c.month ?? 1, c.day ?? 1)
     }
 
+    /// 端末の今日。DEBUG ビルドだけ `-UITestDate yyyy-MM-dd` で固定できる
+    static func today() -> String {
+        if let fixed = DebugFlags.fixedDate { return fixed }
+        return key(for: .now)
+    }
+
     static func parse(_ key: String) -> (y: Int, m: Int, d: Int)? {
         let p = key.split(separator: "-").compactMap { Int($0) }
         guard p.count == 3 else { return nil }
@@ -53,10 +59,14 @@ nonisolated enum DateKey {
 
     static func previous(_ key: String) -> String { DateKey.key(fromDays: days(key) - 1) }
 
-    static func display(_ key: String) -> String {
-        guard let (_, m, d) = parse(key) else { return key }
-        let w = ["月", "火", "水", "木", "金", "土", "日"][weekday(key)]
-        return "\(m)月\(d)日（\(w)）"
+    /// 表示用の日付（ロケール追従）。タイムゾーンに依存しないよう UTC の正午で組み立てる
+    static func display(_ key: String, language: CaseLanguage = AppLanguage.current) -> String {
+        let date = Date(timeIntervalSince1970: Double(days(key)) * 86_400 + 43_200)
+        let f = DateFormatter()
+        f.locale = Locale(identifier: language.rawValue)
+        f.timeZone = TimeZone(identifier: "UTC")
+        f.setLocalizedDateFormatFromTemplate("MMMdE")
+        return f.string(from: date)
     }
 }
 

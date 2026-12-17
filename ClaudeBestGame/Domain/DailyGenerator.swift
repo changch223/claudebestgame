@@ -18,25 +18,30 @@ nonisolated enum DailyGenerator {
     static let companionLieShare = 0.5
     static let evictLieShare = 0.15
 
-    static func generate(dateKey: String, language: CaseLanguage = .ja) -> GeneratedDaily {
+    static func generate(dateKey: String, language: CaseLanguage = AppLanguage.current) -> GeneratedDaily {
         let g = generateLogic(dateKey: dateKey)
         let file = CaseRenderer(language: language).render(g.logic)
         return GeneratedDaily(caseFile: file, logic: g.logic, restarts: g.restarts)
     }
 
     private static let cacheLock = NSLock()
-    nonisolated(unsafe) private static var cache: [String: GeneratedDaily] = [:]
+    nonisolated(unsafe) private static var logicCache: [String: (logic: DailyLogic, restarts: Int)] = [:]
+    nonisolated(unsafe) private static var renderedCache: [String: GeneratedDaily] = [:]
 
-    /// 同じ dateKey の結果はメモリに持つ（生成は数十 ms〜数秒かかることがあるため、呼び出しは別スレッドから）
-    static func cached(dateKey: String, language: CaseLanguage = .ja) -> GeneratedDaily {
+    /// 論理は dateKey、描画結果は (言語, dateKey) をキーにメモリへ持つ（生成は数十 ms〜数秒かかることがあるため、呼び出しは別スレッドから）
+    static func cached(dateKey: String, language: CaseLanguage = AppLanguage.current) -> GeneratedDaily {
+        let renderedKey = "\(language.rawValue)|\(dateKey)"
         cacheLock.lock()
-        if let hit = cache[dateKey] { cacheLock.unlock(); return hit }
+        if let hit = renderedCache[renderedKey] { cacheLock.unlock(); return hit }
+        let cachedLogic = logicCache[dateKey]
         cacheLock.unlock()
-        let g = generate(dateKey: dateKey, language: language)
+        let g = cachedLogic ?? generateLogic(dateKey: dateKey)
+        let result = GeneratedDaily(caseFile: CaseRenderer(language: language).render(g.logic), logic: g.logic, restarts: g.restarts)
         cacheLock.lock()
-        cache[dateKey] = g
+        logicCache[dateKey] = g
+        renderedCache[renderedKey] = result
         cacheLock.unlock()
-        return g
+        return result
     }
 
     static func generateLogic(dateKey: String) -> (logic: DailyLogic, restarts: Int) {

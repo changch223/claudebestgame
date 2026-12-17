@@ -6,11 +6,11 @@ struct HomeView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Query private var caseResults: [CaseResult]
     @Query private var dailyResults: [DailyResult]
-    @State private var todayKey = DateKey.key(for: .now)
+    @State private var todayKey = DateKey.today()
     @State private var showSettings = false
 
-    private static let chapters: [(Int, String)] = [
-        (1, "ひとりの嘘"), (2, "共犯"), (3, "白い嘘"), (4, "記憶違い"), (5, "黒幕"),
+    private static let lockedChapters: [(Int, LocalizedStringKey)] = [
+        (2, "第2章 共犯"), (3, "第3章 白い嘘"), (4, "第4章 記憶違い"), (5, "第5章 黒幕"),
     ]
 
     private var cases: [CaseFile] { Library.shared.chapter1Cases }
@@ -48,10 +48,10 @@ struct HomeView: View {
         }
         .sheet(isPresented: $showSettings) { SettingsView() }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
-            todayKey = DateKey.key(for: .now)
+            todayKey = DateKey.today()
         }
         .onChange(of: scenePhase) {
-            if scenePhase == .active { todayKey = DateKey.key(for: .now) }
+            if scenePhase == .active { todayKey = DateKey.today() }
         }
     }
 
@@ -153,22 +153,19 @@ struct HomeView: View {
     private var casebook: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("事件簿").scaledFont(20).foregroundStyle(Color.ink)
-            ForEach(Self.chapters, id: \.0) { n, name in
-                if n == 1 {
-                    chapter1
-                } else {
-                    HStack {
-                        Image(systemName: "lock.fill").foregroundStyle(Color.ink2)
-                        Text("第\(n)章 \(name)").font(.system(.body, weight: .bold)).foregroundStyle(Color.ink2)
-                        Spacer()
-                        Text("近日公開").font(.system(.caption, weight: .bold)).foregroundStyle(Color.ink2)
-                    }
-                    .padding(14)
-                    .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.sheet.opacity(0.6)))
-                    .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
-                        .strokeBorder(Color.rule, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])))
-                    .accessibilityElement(children: .combine)
+            chapter1
+            ForEach(Self.lockedChapters, id: \.0) { _, title in
+                HStack {
+                    Image(systemName: "lock.fill").foregroundStyle(Color.ink2)
+                    Text(title).font(.system(.body, weight: .bold)).foregroundStyle(Color.ink2)
+                    Spacer()
+                    Text("近日公開").font(.system(.caption, weight: .bold)).foregroundStyle(Color.ink2)
                 }
+                .padding(14)
+                .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Color.sheet.opacity(0.6)))
+                .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .strokeBorder(Color.rule, style: StrokeStyle(lineWidth: 1.5, dash: [5, 4])))
+                .accessibilityElement(children: .combine)
             }
         }
     }
@@ -181,7 +178,7 @@ struct HomeView: View {
             ForEach(Array(cases.enumerated()), id: \.element.id) { i, c in
                 let r = results[c.id]
                 let solved = r?.solved == true
-                let unlocked = i == 0 || results[cases[i - 1].id]?.solved == true
+                let unlocked = i == 0 || results[cases[i - 1].id]?.solved == true || DebugFlags.unlockAll
                 let isNext = i == nextIndex
                 Button {
                     router.path.append(.chapter(c.id))

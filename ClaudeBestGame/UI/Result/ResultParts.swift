@@ -15,7 +15,7 @@ struct QuoteRow: View {
                 AvatarView(name: speaker?.name ?? "?", size: 32)
             }
             VStack(alignment: .leading, spacing: 2) {
-                Text(isClue ? (item.label ?? "証拠") : (speaker?.name ?? ""))
+                Text(isClue ? (item.label ?? AppLanguage.tr("証拠")) : (speaker?.name ?? ""))
                     .font(.system(.caption, weight: .bold))
                     .foregroundStyle(Color.ink2)
                 Text("『\(item.text)』")

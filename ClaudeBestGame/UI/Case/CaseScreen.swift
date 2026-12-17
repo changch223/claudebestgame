@@ -5,6 +5,7 @@ import SwiftData
 struct CaseScreen: View {
     let route: Route
     @Environment(\.modelContext) private var ctx
+    @Environment(Router.self) private var router
     @State private var session: CaseSession?
     @State private var attempt = 0
 
@@ -21,6 +22,25 @@ struct CaseScreen: View {
                         .font(.system(.subheadline))
                         .foregroundStyle(Color.ink2)
                 }
+            }
+        }
+        .overlay(alignment: .topLeading) {
+            // 読み込み中でも戻れる（記録はしない・確認も不要）
+            if session == nil {
+                Button {
+                    router.path.removeAll()
+                } label: {
+                    Image(systemName: "chevron.left")
+                        .font(.system(.body, weight: .bold))
+                        .foregroundStyle(Color.ink)
+                        .frame(width: 36, height: 36)
+                        .background(Circle().fill(Color.sheet))
+                        .overlay(Circle().strokeBorder(Color.rule, lineWidth: 1))
+                }
+                .buttonStyle(PressableStyle())
+                .accessibilityLabel("ホームへ戻る")
+                .padding(.leading, 16)
+                .padding(.top, 10)
             }
         }
         .task {
@@ -185,7 +205,7 @@ struct CaseView: View {
         .overlay(alignment: .bottom) { Rectangle().fill(Color.rule).frame(height: 1) }
     }
 
-    private var caseLabel: String {
+    private var caseLabel: LocalizedStringKey {
         switch route {
         case .chapter: return "第1章 ひとりの嘘 ・ 第\(session.caseFile.index)事件"
         case .daily(let key), .dailyRecord(let key): return "デイリー #\(DateKey.number(key))"
@@ -239,7 +259,7 @@ struct CaseView: View {
         }
     }
 
-    private func sectionTitle(_ text: String, symbol: String) -> some View {
+    private func sectionTitle(_ text: LocalizedStringKey, symbol: String) -> some View {
         HStack(spacing: 6) {
             Image(systemName: symbol).font(.system(.subheadline, weight: .bold))
             Text(text).scaledFont(15)
@@ -396,10 +416,10 @@ private func stampText(for item: Item, in session: CaseSession) -> String? {
     let c = session.caseFile
     if c.isCulpritStatement(item) {
         // 自己矛盾で両方犯人なら、後ろ側は「決め手」
-        if let other = c.item(item.id == p.a ? p.b : p.a), c.isCulpritStatement(other), item.id == p.b { return "決め手" }
-        return "虚偽"
+        if let other = c.item(item.id == p.a ? p.b : p.a), c.isCulpritStatement(other), item.id == p.b { return AppLanguage.tr("決め手") }
+        return AppLanguage.tr("虚偽")
     }
-    return "決め手"
+    return AppLanguage.tr("決め手")
 }
 
 private struct CardChrome: ViewModifier {
@@ -475,7 +495,7 @@ struct ClueCard: View {
         HStack(alignment: .top, spacing: 12) {
             ClueIconBox(symbol: ClueIconBox.symbol(for: item.label ?? ""), size: 42)
             VStack(alignment: .leading, spacing: 3) {
-                Text(item.label ?? "証拠")
+                Text(item.label ?? AppLanguage.tr("証拠"))
                     .font(.system(.subheadline, weight: .black))
                     .foregroundStyle(Color.ink)
                 Text(item.text)

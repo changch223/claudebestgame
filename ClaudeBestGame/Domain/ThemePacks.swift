@@ -53,7 +53,7 @@ nonisolated struct ThemePack: Sendable {
             crimePlace: 0, slots: ["19時台", "20時台"],
             roles: ["社長秘書", "経理", "営業", "警備員", "総務"]),
         ThemePack(
-            name: "学校", loot: "破られた画集", intro: "放課後の学校で、貴重な画集のページが破られた。",
+            name: "学校", loot: "破られた画集", intro: "学校で、貴重な画集のページが破られた。",
             places: [.init(name: "図書室", object: "入館記録", lead: "の", unit: "人分"), .init(name: "音楽室", object: "譜面台", unit: "台"),
                      .init(name: "体育館", object: "上履き", lead: "に残った", unit: "足"), .init(name: "屋上", object: "足あと", lead: "に残った", unit: "人分")],
             crimePlace: 0, slots: ["放課後", "夕方6時ごろ"],

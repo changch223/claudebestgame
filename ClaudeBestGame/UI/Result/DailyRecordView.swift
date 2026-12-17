@@ -46,7 +46,7 @@ struct DailyRecordView: View {
     private func banner(_ r: DailyResult) -> some View {
         VStack(spacing: 8) {
             Text("デイリー #\(r.number)").font(.system(.footnote, weight: .bold)).foregroundStyle(Color.ink2)
-            Text(r.solved ? "事件解決" : "迷宮入り")
+            Text(r.solved ? LocalizedStringKey("事件解決") : LocalizedStringKey("迷宮入り"))
                 .scaledFont(40)
                 .foregroundStyle(r.solved ? Color.shu : Color.ink)
             if r.solved { StarsView(count: r.stars, size: 28) }
@@ -65,7 +65,7 @@ struct DailyRecordView: View {
     private func explanation(_ c: CaseFile, _ pair: (Item, Item)?) -> String {
         guard let (a, b) = pair else { return c.explanation }
         let (liar, other) = c.isCulpritStatement(a) ? (a, b) : (b, a)
-        return CaseRenderer().explanation(c, liar: liar, other: other)
+        return CaseRenderer(language: AppLanguage.current).explanation(c, liar: liar, other: other)
     }
 
     private func stats(_ r: DailyResult) -> some View {
@@ -79,7 +79,7 @@ struct DailyRecordView: View {
         .overlay(RoundedRectangle(cornerRadius: 14, style: .continuous).strokeBorder(Color.rule, lineWidth: 1.5))
     }
 
-    private func stat(_ title: String, _ value: String) -> some View {
+    private func stat(_ title: LocalizedStringKey, _ value: String) -> some View {
         VStack(spacing: 2) {
             Text(title).font(.system(.caption, weight: .bold)).foregroundStyle(Color.ink2)
             Text(value).scaledFont(22, weight: .black, design: .rounded).monospacedDigit().foregroundStyle(Color.ink)

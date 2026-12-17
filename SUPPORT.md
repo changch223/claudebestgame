@@ -1,89 +1,41 @@
-# 白い嘘 — サポート
+# ウソつきは誰だ？ — サポート / Who's Lying? — Support
 
-> このページは [App Store のサポート URL](https://github.com/changch223/claudebestgame/blob/main/SUPPORT.md) として使用されています。
+> このページは App Store のサポート URL とプライバシーポリシー URL として使っています。
+> This page is the App Store support URL and privacy policy URL.
 
-最終更新: 2026-05-08
+最終更新 / Last updated: 2026-12-18
+
+[English below](#english)
 
 ---
 
 ## よくある質問
 
-### Q. どうやって勝つの？
+### Q. 遊び方は？
+ルールはひとつ、**犯人だけが嘘をつきます**。証拠と、犯人以外の人の証言はすべて真実です。
+証言と証拠を見比べて、**両立しない2つ**をタップ（または長押しでドラッグ）して結びます。
 
-**1 ループ目で勝つのは想定されていません。** ゲームは「失敗しても捜査メモが
-保持される」ハイブリッドループ式に設計されています。
+- 犯人の証言と証拠を結ぶ → 事件解決
+- 2人の証言を結ぶ →「どちらが嘘？」で嘘つきを選ぶ
+- 矛盾しない2つを結ぶ、または外す → 信用が1つ減る（3つ失うと迷宮入り）
+- 決め手が足りないときは「もっと聞く」で隠れた証言を引き出せます（1事件3回まで）
 
-**正解の戦略：**
+### Q. 星はどう決まる？
+解決すると最大 ⭐⭐⭐。ミス1回ごとに1つ減り、必要以上に「もっと聞く」を使うと1つ減ります。
 
-1. **1 ループ目（証拠集めフェーズ）**：容疑者のアリバイに含まれる単語
-   （「妻」「夕食」「帰宅」「USB」など）を含む質問を選ぶ。
-   選ぶたびに証拠が自動的に捜査メモに記録される
-2. **失敗** → 「同じ事件で再挑戦」をタップ
-3. **2 ループ目（証拠提示フェーズ）**：選択肢に **「証拠を提示：◯◯◯」**
-   （赤色）が新たに現れる。これを選ぶと自白ゲージが一気に +50% 以上上がる
-4. 2 個提示すれば勝利確定
+### Q. 今日の事件は何回遊べる？
+記録に残るのは1日1回、最初の挑戦だけです。2回目以降は練習として遊べます。
+途中でやめると、その日の記録は「迷宮入り」になります。
 
-事件 1（佐藤健司）の具体例：
-- 1 ループ目に「妻はその時どこにいましたか？」「夕食のメニューは何でしたか？」を選ぶ
-- 失敗したら再挑戦
-- 2 ループ目に「証拠を提示：妻の出張記録」「証拠を提示：夕食の不審点」を選ぶ
-- 自白を引き出して勝利
+### Q. 事件に答えが2つあるのでは？
+すべての事件は、答えがちょうど1つに決まることをプログラムで確かめてから出題しています。
+それでもおかしいと思ったら、事件番号（例: #17）を添えて下の窓口に報告してください。
 
-### Q. 警戒度メーターって何？
+### Q. 記録をリセットしたい
+ホーム右上の設定から「記録をリセット」を選びます。
 
-容疑者の心理状態を表すゲージ。**強気**な質問を外したり、的外れな**証拠**を
-提示すると上昇する。**100% に到達すると即敗北**するので、序盤は **追求**
-カテゴリ中心で安全に進めるのがおすすめ。
-
-### Q. ループするほどスコアが下がるのはなぜ？
-
-「実力で 1 発クリア」を目指す上級者向けの仕掛け。**1 ループ目クリア（パーフェクト）**
-が最高スコア。何度もループしても勝てるので、初心者は気にせずループしてOK。
-
-### Q. 黒幕戦はどうしたら遊べる？
-
-通常事件 10 件をクリアすると、メニュー画面の「黒幕戦」が解禁される。
-8 ターン制・最高難度で、これまでの全事件の集大成となる最終戦。
-
-### Q. 同じ事件をクリアした後にもう一度遊びたい
-
-現バージョンではキャンペーンモードのみ。クリアした事件は次のステージに進むため
-再プレイできない。**v2 で「フリープレイモード」を追加予定**。
-
-### Q. データを全部リセットしたい
-
-iOS の設定アプリ → 「白い嘘」アプリ → 「アプリのデータを削除」で全データを削除。
-または、アプリを削除して再インストール。
-
----
-
-## トラブルシューティング
-
-### アプリがクラッシュする
-
-- iOS のバージョンが 17.0 以上であることを確認
-- iPhone を再起動
-- アプリを削除して再インストール
-- 上記でも解決しない場合は [GitHub Issues](https://github.com/changch223/claudebestgame/issues) に報告
-
-### 容疑者の応答が不自然・繰り返しになる
-
-- Apple Intelligence 非対応端末の場合、フォールバックモード（事前定義応答）で
-  動作するため反応が単調になります
-- iPhone 15 Pro 以降で iOS 18.1+ なら自然な動的応答が体験できます
-
-### 自白ゲージが上がらない
-
-選択肢のテキストが容疑者のアリバイにある単語を含んでいるか確認してください。
-- ✅ 「**妻**は普段どんな仕事を？」(「妻」を含む → 矛盾検出される)
-- ❌ 「奥さんは普段どんな仕事を？」(「奥さん」は別の語として扱われる)
-
-最新バージョンではこの問題は修正済み。古いバージョンの場合はアップデート推奨。
-
-### 黒幕戦が解禁されない
-
-メニュー画面の「クリア: N / 10」表示を確認。10 件すべてクリアする必要があります。
-失敗（再挑戦中）の事件はカウントされません。
+### Q. 第2章以降は？
+順次追加予定です（共犯・白い嘘・記憶違い・黒幕）。
 
 ---
 
@@ -91,59 +43,54 @@ iOS の設定アプリ → 「白い嘘」アプリ → 「アプリのデータ
 
 ## プライバシーポリシー
 
-### データの取り扱い
+本アプリは**データを一切収集しません**。
 
-本アプリは **完全オフライン** で動作します。
+- ネットワーク通信を行いません（完全オフライン）
+- アナリティクス、広告、クラッシュ報告、サードパーティ SDK を使っていません
+- プレイ記録（事件の結果、タイム、星、連続日数、設定）は端末内にだけ保存され、外部に送信されません
+- 結果の共有は、あなたが共有ボタンを押したときだけ、iOS の共有機能を通して行われます
 
-- ❌ ネットワーク通信は一切行いません
-- ❌ プレイヤーのデータをサーバーに送信しません
-- ❌ アナリティクス・解析ツールを使用していません
-- ❌ クラッシュ報告ツールを使用していません
-- ❌ サードパーティ SDK を一切組み込んでいません
-
-### 端末内に保存されるデータ
-
-以下のデータが iPhone 内の SwiftData に保存されます。**端末から外には出ません**：
-
-- プレイ履歴（事件 ID、ループ数、結果、スコア）
-- 対話ログ（あなたの選んだ質問、容疑者の応答）
-- 捜査メモ（フラグ済みの怪しい発言）
-- 発見済み証拠
-- ハイスコア・進捗（現在ステージ、黒幕解禁状態）
-
-### Apple Intelligence の利用
-
-Apple Intelligence 対応端末では、容疑者の動的応答生成に
-**Apple Foundation Models**（オンデバイス AI）を使用します。
-
-- すべての推論はあなたの iPhone 内で完結
-- Apple のサーバーやクラウドには一切送信されません
-- 詳細は [Apple Privacy](https://www.apple.com/privacy/) を参照
-
-### 第三者への提供
-
-データは一切第三者に提供されません。
-
-### お問い合わせ
-
-プライバシーに関する質問は [GitHub Issues](https://github.com/changch223/claudebestgame/issues) まで。
+お問い合わせは [GitHub Issues](https://github.com/changch223/claudebestgame/issues) へ。
 
 ---
 
-## 連絡先
+<a id="english"></a>
 
-- バグ報告・機能要望: [GitHub Issues](https://github.com/changch223/claudebestgame/issues)
-- ソースコード: [GitHub Repository](https://github.com/changch223/claudebestgame)
+## English
+
+### How do I play?
+One rule: **only the culprit lies**. Evidence is always true, and so is everyone except the culprit.
+Compare the statements and the evidence, then tap (or press and drag) to link **two things that can't both be true**.
+
+- Link the culprit's statement with evidence → case solved
+- Link two people's statements → choose who's lying
+- Link two things that don't contradict, or pick the wrong person → lose 1 trust (lose all 3 and the case goes unsolved)
+- Not enough to go on? "Ask more" reveals a hidden statement (3 per case)
+
+### How are stars counted?
+Up to ⭐⭐⭐ per case. You lose one per mistake, and one if you ask more questions than you needed.
+
+### How many times can I play the daily case?
+Only your first attempt each day is recorded. After that you can play it again as practice.
+If you quit midway, that day is recorded as unsolved.
+
+### Can a case have two answers?
+Every case is checked by the app to have exactly one answer. If something looks wrong, please report it with the case number (for example #17).
+
+### Privacy policy
+This app **collects no data**. It works fully offline and has no analytics, ads, crash reporting or third-party SDKs. Your results are stored only on your device. Results are shared only when you tap the share button, using the iOS share sheet.
+
+Contact: [GitHub Issues](https://github.com/changch223/claudebestgame/issues)
 
 ---
 
-## バージョン履歴
+## バージョン履歴 / Version history
+
+### v2.0
+- 「白い嘘」から「ウソつきは誰だ？」へ全面リニューアル / Complete redesign as "Who's Lying?"
+- 毎日の事件、共有、連続日数 / Daily case, sharing and streaks
+- 第1章 6事件 / Chapter 1 with 6 cases
+- 日本語・英語 / Japanese and English
 
 ### v1.0 (2026-05-08)
-- 初回リリース
-- 10 事件 + 黒幕戦のキャンペーン
-- ハイブリッドループ式（証拠と捜査メモがループ間で保持）
-- 動的選択肢生成（4 カテゴリ）
-- 警戒度メーター
-- Apple Intelligence 対応 + フォールバックモード
-- チュートリアル内蔵
+- 「白い嘘 — Loops of Truth」初回リリース / First release as "White Lies — Loops of Truth"

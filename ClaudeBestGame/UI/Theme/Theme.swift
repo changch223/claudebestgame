@@ -105,12 +105,14 @@ struct ClueIconBox: View {
     }
 
     static func symbol(for label: String) -> String {
-        if label.contains("足あと") || label.contains("靴") { return "figure.walk" }
-        if label.contains("カメラ") { return "video.fill" }
-        if label.contains("ログ") || label.contains("記録") { return "person.text.rectangle" }
-        if label.contains("カップ") || label.contains("湯のみ") { return "cup.and.saucer.fill" }
-        if label.contains("傘") { return "umbrella.fill" }
-        if label.contains("車") { return "car.fill" }
+        let l = label.lowercased()
+        func has(_ words: String...) -> Bool { words.contains { l.contains($0) } }
+        if has("足あと", "靴", "footprint", "shoe print") { return "figure.walk" }
+        if has("カメラ", "camera") { return "video.fill" }
+        if has("ログ", "記録", "log", "sensor") { return "person.text.rectangle" }
+        if has("カップ", "湯のみ", "cup", "glass") { return "cup.and.saucer.fill" }
+        if has("傘", "umbrella") { return "umbrella.fill" }
+        if has("車", "car") { return "car.fill" }
         return "doc.text.magnifyingglass"
     }
 }

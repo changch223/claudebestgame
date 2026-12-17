@@ -34,6 +34,7 @@ struct WhoIsLyingApp: App {
         WindowGroup {
             RootView()
                 .environment(router)
+                .environment(\.locale, AppLanguage.locale)
                 .modelContainer(container)
         }
     }

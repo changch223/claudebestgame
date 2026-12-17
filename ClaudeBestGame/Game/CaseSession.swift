@@ -119,7 +119,7 @@ final class CaseSession {
         asksUsed += 1
         askToken += 1
         revealed.insert(item.id)
-        announce("\(caseFile.person(person)?.name ?? "")の証言。\(item.text)")
+        announce(AppLanguage.tr("%@の証言。%@", caseFile.person(person)?.name ?? "", item.text))
     }
 
     func beginDrag(from id: String) {
@@ -147,7 +147,7 @@ final class CaseSession {
             solve(a.id, b.id, kind: kind)
         case .askWhoLies(let pa, let pb):
             pendingChoice = PendingChoice(itemA: a.id, itemB: b.id, personA: pa, personB: pb)
-            announce("この2つは矛盾しています。どちらが嘘をついているか選んでください")
+            announce(AppLanguage.tr("この2つは矛盾しています。どちらが嘘をついているか選んでください"))
         }
     }
 
@@ -171,14 +171,14 @@ final class CaseSession {
         shakeIDs = [a, b]
         shakeToken += 1
         missLine = ItemPair(a: a, b: b)
-        let msg = reason == .wrongLiar ? "嘘をついているのはその人ではない" : "この2つは矛盾していない"
+        let msg = AppLanguage.tr(reason == .wrongLiar ? "嘘をついているのはその人ではない" : "この2つは矛盾していない")
         message = msg
-        announce("ミス。\(msg)。信用は残り\(max(trust, 0))")
+        announce(AppLanguage.tr("ミス。%@。信用は残り%lld", msg, max(trust, 0)))
         schedule(after: 2.4) { s in if s.message == msg { s.message = nil } }
         if trust <= 0 {
             phase = .failed
             endDate = .now
-            announce("迷宮入り。信用を失いました")
+            announce(AppLanguage.tr("迷宮入り。信用を失いました"))
             schedule(after: 1.1) { $0.showResult = true }
         }
         schedule(after: 0.7) { s in
@@ -192,7 +192,7 @@ final class CaseSession {
         phase = .solved
         endDate = .now
         message = nil
-        announce("事件解決")
+        announce(AppLanguage.tr("事件解決"))
         // 赤線（0.45s）→ スタンプ + 触覚 → 0.8 秒後に結果画面
         schedule(after: 0.45) { s in
             s.stampsVisible = true
@@ -208,7 +208,7 @@ final class CaseSession {
         selectedID = nil
         phase = .failed
         endDate = .now
-        announce("迷宮入り")
+        announce(AppLanguage.tr("迷宮入り"))
     }
 
     private func announce(_ text: String) {

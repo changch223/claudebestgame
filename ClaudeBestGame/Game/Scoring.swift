@@ -26,12 +26,15 @@ nonisolated enum Streak {
 }
 
 nonisolated enum ShareText {
-    static func daily(number: Int, solved: Bool, seconds: Int, asks: Int, stars: Int, streak: Int) -> String {
-        var lines = ["ウソつきは誰だ？ #\(number)"]
-        lines.append(solved ? "🕵️ 解決 \(Scoring.timeString(seconds))" : "❌ 迷宮入り")
-        lines.append("🔍 聞き込み \(asks)/3")
+    static func daily(number: Int, solved: Bool, seconds: Int, asks: Int, stars: Int, streak: Int,
+                      language: CaseLanguage = AppLanguage.current) -> String {
+        var lines = [AppLanguage.tr("ウソつきは誰だ？ #%lld", language: language, number)]
+        lines.append(solved
+            ? AppLanguage.tr("🕵️ 解決 %@", language: language, Scoring.timeString(seconds))
+            : AppLanguage.tr("❌ 迷宮入り", language: language))
+        lines.append(AppLanguage.tr("🔍 聞き込み %lld/3", language: language, asks))
         if solved { lines.append(String(repeating: "⭐", count: stars)) }
-        if streak > 0 { lines.append("🔥 \(streak)日連続") }
+        if streak > 0 { lines.append(AppLanguage.tr("🔥 %lld日連続", language: language, streak)) }
         return lines.joined(separator: "\n")
     }
 }
