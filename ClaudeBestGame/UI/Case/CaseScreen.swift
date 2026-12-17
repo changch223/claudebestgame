@@ -558,7 +558,7 @@ struct WhoLiesSheet: View {
                 AvatarView(name: p?.name ?? "?", size: 76)
                 Text(p?.name ?? "").scaledFont(18).foregroundStyle(Color.ink)
                 Text(p?.role ?? "").font(.system(.caption)).foregroundStyle(Color.ink2)
-                Text("『\(text)』")
+                Text(verbatim: AppLanguage.quote(text))
                     .font(.system(.caption))
                     .foregroundStyle(Color.ink2)
                     .lineLimit(3)

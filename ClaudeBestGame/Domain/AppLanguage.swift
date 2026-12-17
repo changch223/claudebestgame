@@ -22,4 +22,9 @@ nonisolated enum AppLanguage {
     static func tr(_ key: String, language: CaseLanguage = AppLanguage.current, _ args: CVarArg...) -> String {
         String(format: tr(key, language: language), locale: Locale(identifier: language.rawValue), arguments: args)
     }
+
+    /// 証言の引用。日本語は『…』、英語は “…”。
+    static func quote(_ text: String, language: CaseLanguage = AppLanguage.current) -> String {
+        language == .ja ? "『\(text)』" : "\u{201C}\(text)\u{201D}"
+    }
 }

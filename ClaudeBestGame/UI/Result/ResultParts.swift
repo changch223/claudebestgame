@@ -18,7 +18,7 @@ struct QuoteRow: View {
                 Text(isClue ? (item.label ?? AppLanguage.tr("証拠")) : (speaker?.name ?? ""))
                     .font(.system(.caption, weight: .bold))
                     .foregroundStyle(Color.ink2)
-                Text("『\(item.text)』")
+                Text(verbatim: AppLanguage.quote(item.text))
                     .font(.system(.subheadline))
                     .foregroundStyle(Color.ink)
                     .fixedSize(horizontal: false, vertical: true)
