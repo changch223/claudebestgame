@@ -1,0 +1,133 @@
+{
+  "chapter": 1,
+  "title": "One Liar",
+  "cases": {
+    "1-1": {
+      "title": "The Missing Cake",
+      "intro": "Sunday afternoon. A slice of strawberry shortcake has vanished from the fridge. The rain stopped at 3 p.m. Only the two siblings were home.",
+      "coach": ["One rule: only the culprit lies.", "Tap two things that contradict each other to link them. Evidence never lies."],
+      "slots": ["Around 3 p.m."],
+      "places": {"kitchen": "Kitchen", "garden": "Garden", "room": "Kids' room"},
+      "persons": {
+        "A": {"name": "Leo", "role": "Big brother, 10"},
+        "B": {"name": "Mia", "role": "Little sister, 7"}
+      },
+      "items": {
+        "a1": {"text": "I was out in the garden playing soccer the whole time. I never went into the kitchen."},
+        "b1": {"text": "I was doing my homework in our room."},
+        "k1": {"label": "Floor by the fridge", "text": "Big muddy sneaker prints. Same tread as Leo's shoes."}
+      },
+      "explanation": "Leo said he never went into the kitchen, but his muddy footprints were right by the fridge. Around 3 p.m., Leo was in the kitchen."
+    },
+    "1-2": {
+      "title": "The Vanished Painting",
+      "intro": "City Art Museum, after closing. Between 9 and 10 p.m., an oil painting disappeared, frame and all. Three people were inside.",
+      "coach": ["When two stories clash, one of them is a lie. The deciding clue is at the scene."],
+      "slots": ["9–10 p.m."],
+      "places": {"gallery": "Gallery", "monitor": "Security room", "floor2": "Second floor", "office": "Office"},
+      "persons": {
+        "A": {"name": "Hart", "role": "Curator"},
+        "B": {"name": "Doyle", "role": "Security guard"},
+        "C": {"name": "Bell", "role": "Cleaner"}
+      },
+      "items": {
+        "a1": {"text": "From 9 to 10 I was in the office, sorting paperwork for tomorrow's rehang."},
+        "b1": {"text": "I was in the security room the whole time. Ms. Bell from cleaning was with me."},
+        "c1": {"text": "From 9 to 10 I was polishing the floors upstairs. I didn't see a soul."},
+        "k1": {"label": "Security room desk", "text": "One half-finished cup of coffee. Only one chair pulled out."},
+        "k2": {"label": "Gallery wall", "text": "White glove fibers on the empty hook."}
+      },
+      "explanation": "Doyle said Bell was with him, but only one person was in the security room: one cup, one chair. That also fits Bell's \"I didn't see a soul.\" Doyle lied."
+    },
+    "1-3": {
+      "title": "The CEO's Safe",
+      "intro": "Late night at the office. Between 10 and 11 p.m., the CEO's safe was opened and a contract went missing. Three people were still in the building.",
+      "coach": ["You can solve this one without evidence. Two stories clash. Which one does the third witness back up?", "Link two statements and you'll choose who's lying. Guess wrong and you lose 1 trust."],
+      "slots": ["10–11 p.m."],
+      "places": {"ceo": "CEO's office", "meeting": "Meeting room", "lounge": "Break room", "parking": "Parking lot"},
+      "persons": {
+        "A": {"name": "Reed", "role": "CEO's assistant"},
+        "B": {"name": "Nash", "role": "Sales director"},
+        "C": {"name": "Cole", "role": "Company driver"}
+      },
+      "items": {
+        "a1": {"text": "From 10 to 11 I was writing up the minutes in the meeting room. Mr. Nash went over them with me."},
+        "b1": {"text": "I was alone in the break room having a coffee. The meeting room? Never set foot in it."},
+        "c1": {"text": "I was waiting in the car in the parking lot. The meeting room window showed two silhouettes the whole time."},
+        "k1": {"label": "CEO's safe", "text": "No sign of forced entry. Someone who knew the code opened it."}
+      },
+      "explanation": "Reed's and Nash's stories can't both be true. The driver, Cole, saw two silhouettes in the meeting room. If Nash had been in the break room, Reed would have been in there alone. Nash lied."
+    },
+    "1-4": {
+      "title": "The Cut-Out Page",
+      "intro": "After school at a junior high. A page has been cut out of a rare art book in the library.",
+      "coach": ["Tap \"Ask more\" to draw out hidden statements. You get 3 per case.", "Ask more than you need and you lose a star. Choose who to ask."],
+      "slots": ["After school"],
+      "places": {"library": "Library", "music": "Music room", "gym": "Gym", "roof": "Rooftop"},
+      "persons": {
+        "A": {"name": "Emma", "role": "Library helper"},
+        "B": {"name": "Sam", "role": "Soccer team"},
+        "C": {"name": "Rita", "role": "School band"}
+      },
+      "items": {
+        "a1": {"text": "I was at the library desk the whole time after school."},
+        "a2": {"text": "Oh, Rita came by to drop a book in the return box."},
+        "b1": {"text": "I was practicing in the gym after school."},
+        "b2": {"text": "The whole soccer team was in the gym. Ask the coach."},
+        "c1": {"text": "I was playing trumpet in the music room after school."},
+        "c2": {"text": "I was alone in the music room... Why do you ask?"},
+        "k1": {"label": "Library sign-in sheet", "text": "Two people signed in after school."}
+      },
+      "explanation": "The sign-in sheet shows two people in the library. Besides Emma at the desk, someone else was there. Emma says Rita came to return a book. Rita's music room story is a lie."
+    },
+    "1-5": {
+      "title": "The Will on a Stormy Night",
+      "intro": "A mansion on a stormy night. During the blackout between 9 and 10 p.m., the will in the study was swapped.",
+      "coach": ["There are two time slots. Check which time each statement is about."],
+      "slots": ["8–9 p.m.", "9–10 p.m."],
+      "places": {"study": "Study", "dining": "Dining room", "greenhouse": "Greenhouse", "hall": "Entrance hall"},
+      "persons": {
+        "A": {"name": "Graves", "role": "Butler"},
+        "B": {"name": "Iris", "role": "Heiress"},
+        "C": {"name": "Tom", "role": "Gardener"},
+        "D": {"name": "Hayes", "role": "Guest"}
+      },
+      "items": {
+        "a1": {"text": "From 8 to 9 I was serving in the dining room. During the blackout I was in the entrance hall, seeing to the fuse box."},
+        "a2": {"text": "No one came into the entrance hall during the blackout."},
+        "b1": {"text": "During the blackout I was in the greenhouse. Tom and I were looking at the flowers by lamplight."},
+        "b2": {"text": "From 8 to 9 I was having dinner in the dining room."},
+        "c1": {"text": "From 8 to 9 I was repotting plants in the greenhouse, on my own."},
+        "d1": {"text": "During the blackout I was in the dining room, chatting with Miss Iris while we waited for the lights."},
+        "k1": {"label": "Study carpet", "text": "Wet footprints from 9–10 p.m. Just one person's."},
+        "k2": {"label": "Dining table", "text": "Dinner from 8–9 p.m. was set for three."},
+        "k3": {"label": "Greenhouse soil", "text": "Fresh footprints from 9–10 p.m. Two people's."}
+      },
+      "explanation": "Iris's and Hayes's stories can't both be true. The greenhouse footprints belong to two people. If Hayes were right, only Tom could have been in the greenhouse during the blackout. Iris told the truth. Hayes was in the study."
+    },
+    "1-6": {
+      "title": "Pearls at Sea",
+      "intro": "A luxury cruise ship at night. Between 10 and 11 p.m., a pearl necklace vanished from the jewel room. Only these four were on board.",
+      "coach": ["There isn't enough to go on yet. Who you ask is everything."],
+      "slots": ["10–11 p.m."],
+      "places": {"deck": "Deck", "bar": "Bar", "engine": "Engine room", "jewel": "Jewel room"},
+      "persons": {
+        "A": {"name": "Stone", "role": "Captain"},
+        "B": {"name": "Vince", "role": "Bartender"},
+        "C": {"name": "Kurt", "role": "Engineer"},
+        "D": {"name": "White", "role": "Passenger"}
+      },
+      "items": {
+        "a1": {"text": "I was on watch from 10 to 11. Nothing out of the ordinary."},
+        "a2": {"text": "I kept watch on deck. I was the only one out there."},
+        "b1": {"text": "I was at the bar the whole time. Mrs. White was having a drink at the counter."},
+        "c1": {"text": "I was in the engine room from 10 to 11. The captain even came down to check on me."},
+        "c2": {"text": "The jewel room? Nobody went in there at that hour."},
+        "d1": {"text": "I was having a drink at the bar."},
+        "d2": {"text": "It was just the bartender and me at the bar. A quiet night."},
+        "k1": {"label": "Jewel room sensor", "text": "One person entered between 10 and 11 p.m."}
+      },
+      "explanation": "Kurt said the captain came to the engine room, but the captain was alone on deck. And \"nobody went into the jewel room\" clashes with the sensor log. Kurt was the one in the jewel room."
+    }
+  }
+}

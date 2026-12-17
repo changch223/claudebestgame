@@ -1,0 +1,288 @@
+{
+  "chapter": 1,
+  "title": "ひとりの嘘",
+  "cases": [
+    {
+      "id": "1-1",
+      "index": 1,
+      "title": "消えたショートケーキ",
+      "intro": "日曜の午後。冷蔵庫のショートケーキがひと切れ消えた。15時に雨がやんだばかり。家にいたのは兄妹の2人だけ。",
+      "coach": ["ルールはひとつ。犯人だけが嘘をつく。", "矛盾する2つをタップして線で結ぼう。証拠はいつも真実。"],
+      "slots": ["15時ごろ"],
+      "places": [
+        {"id": "kitchen", "name": "台所"},
+        {"id": "garden", "name": "庭"},
+        {"id": "room", "name": "子ども部屋"}
+      ],
+      "persons": [
+        {"id": "A", "name": "ハルト", "role": "兄・小学5年"},
+        {"id": "B", "name": "ミオ", "role": "妹・小学2年"}
+      ],
+      "items": [
+        {"id": "a1", "kind": "statement", "speaker": "A", "hidden": false,
+         "text": "15時ごろは、ずっと庭でサッカーしてたよ。台所なんて行ってない。",
+         "claims": [{"type": "at", "person": "A", "place": "garden", "slot": 0}]},
+        {"id": "b1", "kind": "statement", "speaker": "B", "hidden": false,
+         "text": "わたしは子ども部屋で宿題してた。",
+         "claims": [{"type": "at", "person": "B", "place": "room", "slot": 0}]},
+        {"id": "k1", "kind": "clue", "label": "冷蔵庫の前の床", "hidden": false,
+         "text": "泥のついた大きなスニーカーの足あと。ハルトの靴と同じ模様。",
+         "claims": [{"type": "at", "person": "A", "place": "kitchen", "slot": 0}]}
+      ],
+      "culprit": "A",
+      "explanation": "ハルトは「台所なんて行ってない」と言ったが、冷蔵庫の前にハルトの泥の足あとが残っていた。15時ごろ、ハルトは台所にいた。"
+    },
+    {
+      "id": "1-2",
+      "index": 2,
+      "title": "消えた絵画",
+      "intro": "市立美術館、閉館後の21時台。展示中の油絵が額ごと消えた。館内にいたのは3人。",
+      "coach": ["2人の証言が食い違うなら、どちらかが嘘。決め手は現場にある。"],
+      "slots": ["21時台"],
+      "places": [
+        {"id": "gallery", "name": "展示室"},
+        {"id": "monitor", "name": "監視室"},
+        {"id": "floor2", "name": "2階"},
+        {"id": "office", "name": "事務室"}
+      ],
+      "persons": [
+        {"id": "A", "name": "片桐", "role": "学芸員"},
+        {"id": "B", "name": "大森", "role": "警備員"},
+        {"id": "C", "name": "柴田", "role": "清掃員"}
+      ],
+      "items": [
+        {"id": "a1", "kind": "statement", "speaker": "A", "hidden": false,
+         "text": "21時台は事務室で、明日の展示替えの書類を片付けていました。",
+         "claims": [{"type": "at", "person": "A", "place": "office", "slot": 0}]},
+        {"id": "b1", "kind": "statement", "speaker": "B", "hidden": false,
+         "text": "21時台はずっと監視室です。清掃の柴田さんも一緒でした。",
+         "claims": [
+           {"type": "at", "person": "B", "place": "monitor", "slot": 0},
+           {"type": "together", "person": "B", "other": "C", "slot": 0}
+         ]},
+        {"id": "c1", "kind": "statement", "speaker": "C", "hidden": false,
+         "text": "21時台は2階の床をみがいていました。誰にも会っていません。",
+         "claims": [
+           {"type": "at", "person": "C", "place": "floor2", "slot": 0},
+           {"type": "alone", "person": "C", "slot": 0}
+         ]},
+        {"id": "k1", "kind": "clue", "label": "監視室の机", "hidden": false,
+         "text": "使いかけのコーヒーカップが1つだけ。引かれた椅子も1脚。",
+         "claims": [{"type": "count", "place": "monitor", "slot": 0, "n": 1}]},
+        {"id": "k2", "kind": "clue", "label": "展示室の壁", "hidden": false,
+         "text": "残ったフックに、白い手袋の繊維。",
+         "claims": []}
+      ],
+      "culprit": "B",
+      "explanation": "大森は「柴田さんと一緒だった」と言ったが、監視室にいたのは1人だけ（カップも椅子も1つ）。柴田の「誰にも会っていない」とも合う。嘘をついたのは大森。"
+    },
+    {
+      "id": "1-3",
+      "index": 3,
+      "title": "社長室の金庫",
+      "intro": "深夜のオフィス。22時台に社長室の金庫が開けられ、契約書が消えた。残っていたのは3人。",
+      "coach": ["証拠がなくても解ける。食い違う2人のうち、第三者の話と合うのはどちら？", "証言どうしを結ぶと、どちらが嘘かを選ぶ。外すと信用を1つ失う。"],
+      "slots": ["22時台"],
+      "places": [
+        {"id": "ceo", "name": "社長室"},
+        {"id": "meeting", "name": "会議室"},
+        {"id": "lounge", "name": "休憩室"},
+        {"id": "parking", "name": "駐車場"}
+      ],
+      "persons": [
+        {"id": "A", "name": "宮下", "role": "社長秘書"},
+        {"id": "B", "name": "根岸", "role": "営業部長"},
+        {"id": "C", "name": "加納", "role": "社用車の運転手"}
+      ],
+      "items": [
+        {"id": "a1", "kind": "statement", "speaker": "A", "hidden": false,
+         "text": "22時台は会議室で議事録をまとめていました。根岸部長も一緒に確認してくださって。",
+         "claims": [
+           {"type": "at", "person": "A", "place": "meeting", "slot": 0},
+           {"type": "together", "person": "A", "other": "B", "slot": 0}
+         ]},
+        {"id": "b1", "kind": "statement", "speaker": "B", "hidden": false,
+         "text": "22時台は休憩室で一人、コーヒーを飲んでいたよ。会議室？ 行ってないね。",
+         "claims": [
+           {"type": "at", "person": "B", "place": "lounge", "slot": 0},
+           {"type": "alone", "person": "B", "slot": 0}
+         ]},
+        {"id": "c1", "kind": "statement", "speaker": "C", "hidden": false,
+         "text": "22時台は駐車場の車で待機してました。会議室の窓には、ずっと2人分の影が映ってましたよ。",
+         "claims": [
+           {"type": "at", "person": "C", "place": "parking", "slot": 0},
+           {"type": "count", "place": "meeting", "slot": 0, "n": 2}
+         ]},
+        {"id": "k1", "kind": "clue", "label": "社長室の金庫", "hidden": false,
+         "text": "こじ開けた跡はない。暗証番号を知る誰かが開けた。",
+         "claims": []}
+      ],
+      "culprit": "B",
+      "explanation": "宮下と根岸の証言は両立しない。運転手の加納は「会議室に2人分の影」を見ている。根岸が休憩室にいたなら、会議室にいたのは宮下1人になってしまう。嘘をついたのは根岸。"
+    },
+    {
+      "id": "1-4",
+      "index": 4,
+      "title": "図書室の切り取られたページ",
+      "intro": "放課後の中学校。図書室の貴重な画集から、1ページが切り取られた。",
+      "coach": ["「もっと聞く」で、隠れた証言を引き出せる。聞き込みは1事件3回まで。", "必要以上に聞くと星が1つ減る。誰に聞くかが腕の見せどころ。"],
+      "slots": ["放課後"],
+      "places": [
+        {"id": "library", "name": "図書室"},
+        {"id": "music", "name": "音楽室"},
+        {"id": "gym", "name": "体育館"},
+        {"id": "roof", "name": "屋上"}
+      ],
+      "persons": [
+        {"id": "A", "name": "ユイ", "role": "図書委員"},
+        {"id": "B", "name": "ソウタ", "role": "サッカー部"},
+        {"id": "C", "name": "リコ", "role": "吹奏楽部"}
+      ],
+      "items": [
+        {"id": "a1", "kind": "statement", "speaker": "A", "hidden": false,
+         "text": "放課後はずっと図書室のカウンターにいました。",
+         "claims": [{"type": "at", "person": "A", "place": "library", "slot": 0}]},
+        {"id": "a2", "kind": "statement", "speaker": "A", "hidden": true,
+         "text": "そういえば、リコちゃんが返却ボックスに本を返しに来てました。",
+         "claims": [{"type": "at", "person": "C", "place": "library", "slot": 0}]},
+        {"id": "b1", "kind": "statement", "speaker": "B", "hidden": false,
+         "text": "放課後は体育館で練習してました。",
+         "claims": [{"type": "at", "person": "B", "place": "gym", "slot": 0}]},
+        {"id": "b2", "kind": "statement", "speaker": "B", "hidden": true,
+         "text": "体育館にはサッカー部が全員いたっす。監督に聞けば分かりますよ。",
+         "claims": [{"type": "at", "person": "B", "place": "gym", "slot": 0}]},
+        {"id": "c1", "kind": "statement", "speaker": "C", "hidden": false,
+         "text": "放課後は音楽室でトランペットを吹いてました。",
+         "claims": [{"type": "at", "person": "C", "place": "music", "slot": 0}]},
+        {"id": "c2", "kind": "statement", "speaker": "C", "hidden": true,
+         "text": "音楽室には私一人でしたけど……それが何か？",
+         "claims": [{"type": "alone", "person": "C", "slot": 0}]},
+        {"id": "k1", "kind": "clue", "label": "図書室の入館カウンター", "hidden": false,
+         "text": "放課後の入館記録は2人分。",
+         "claims": [{"type": "count", "place": "library", "slot": 0, "n": 2}]}
+      ],
+      "culprit": "C",
+      "explanation": "入館記録は2人分。図書委員のユイ以外にもう1人、図書室にいた。ユイは「リコが本を返しに来た」と証言している。音楽室にいたというリコの話は嘘。"
+    },
+    {
+      "id": "1-5",
+      "index": 5,
+      "title": "嵐の夜の遺言書",
+      "intro": "嵐の夜の洋館。21時台の停電のあいだに、書斎の遺言書がすり替えられた。",
+      "coach": ["時間帯が2つある。その証言がいつの話か、よく見よう。"],
+      "slots": ["20時台", "21時台"],
+      "places": [
+        {"id": "study", "name": "書斎"},
+        {"id": "dining", "name": "食堂"},
+        {"id": "greenhouse", "name": "温室"},
+        {"id": "hall", "name": "玄関ホール"}
+      ],
+      "persons": [
+        {"id": "A", "name": "黒田", "role": "執事"},
+        {"id": "B", "name": "アヤネ", "role": "令嬢"},
+        {"id": "C", "name": "戸川", "role": "庭師"},
+        {"id": "D", "name": "早瀬", "role": "客人"}
+      ],
+      "items": [
+        {"id": "a1", "kind": "statement", "speaker": "A", "hidden": false,
+         "text": "20時台は食堂で給仕を。21時台の停電中は、玄関ホールでブレーカーを見ておりました。",
+         "claims": [
+           {"type": "at", "person": "A", "place": "dining", "slot": 0},
+           {"type": "at", "person": "A", "place": "hall", "slot": 1}
+         ]},
+        {"id": "a2", "kind": "statement", "speaker": "A", "hidden": true,
+         "text": "停電のあいだ、玄関ホールにはどなたもいらっしゃいませんでした。",
+         "claims": [{"type": "alone", "person": "A", "slot": 1}]},
+        {"id": "b1", "kind": "statement", "speaker": "B", "hidden": false,
+         "text": "停電のときは温室にいたわ。戸川さんと一緒に、ランプで花を見ていたの。",
+         "claims": [
+           {"type": "at", "person": "B", "place": "greenhouse", "slot": 1},
+           {"type": "together", "person": "B", "other": "C", "slot": 1}
+         ]},
+        {"id": "b2", "kind": "statement", "speaker": "B", "hidden": true,
+         "text": "20時台は食堂でお夕食をいただいていました。",
+         "claims": [{"type": "at", "person": "B", "place": "dining", "slot": 0}]},
+        {"id": "c1", "kind": "statement", "speaker": "C", "hidden": false,
+         "text": "20時台は温室で、一人で鉢の植え替えをしとりました。",
+         "claims": [
+           {"type": "at", "person": "C", "place": "greenhouse", "slot": 0},
+           {"type": "alone", "person": "C", "slot": 0}
+         ]},
+        {"id": "d1", "kind": "statement", "speaker": "D", "hidden": false,
+         "text": "停電のときは食堂にいました。アヤネさんと話しながら、明かりが戻るのを待っていたんです。",
+         "claims": [
+           {"type": "at", "person": "D", "place": "dining", "slot": 1},
+           {"type": "together", "person": "D", "other": "B", "slot": 1}
+         ]},
+        {"id": "k1", "kind": "clue", "label": "書斎の絨毯", "hidden": false,
+         "text": "21時台、雨に濡れた靴あとが1人分。",
+         "claims": [{"type": "count", "place": "study", "slot": 1, "n": 1}]},
+        {"id": "k2", "kind": "clue", "label": "食堂のテーブル", "hidden": false,
+         "text": "20時台の夕食は3人分の皿。",
+         "claims": [{"type": "count", "place": "dining", "slot": 0, "n": 3}]},
+        {"id": "k3", "kind": "clue", "label": "温室の土", "hidden": false,
+         "text": "21時台に踏まれた新しい足あとが2人分。",
+         "claims": [{"type": "count", "place": "greenhouse", "slot": 1, "n": 2}]}
+      ],
+      "culprit": "D",
+      "explanation": "アヤネと早瀬の証言は両立しない。温室の足あとは2人分。早瀬の言うとおりなら、21時台に温室にいられたのは戸川1人だけになる。アヤネが正しく、停電中に書斎にいたのは早瀬。"
+    },
+    {
+      "id": "1-6",
+      "index": 6,
+      "title": "客船の真珠",
+      "intro": "夜の豪華客船。22時台、宝石室から真珠のネックレスが消えた。船上にいたのはこの4人だけ。",
+      "coach": ["今のままでは決め手が足りない。誰に聞くかが勝負。"],
+      "slots": ["22時台"],
+      "places": [
+        {"id": "deck", "name": "甲板"},
+        {"id": "bar", "name": "バー"},
+        {"id": "engine", "name": "機関室"},
+        {"id": "jewel", "name": "宝石室"}
+      ],
+      "persons": [
+        {"id": "A", "name": "岩城", "role": "船長"},
+        {"id": "B", "name": "瀬名", "role": "バーテンダー"},
+        {"id": "C", "name": "大河", "role": "機関士"},
+        {"id": "D", "name": "白石", "role": "乗客"}
+      ],
+      "items": [
+        {"id": "a1", "kind": "statement", "speaker": "A", "hidden": false,
+         "text": "22時台は見張りの当番でした。異常はなかった。",
+         "claims": []},
+        {"id": "a2", "kind": "statement", "speaker": "A", "hidden": true,
+         "text": "見張りは甲板で。あの時間、甲板には私しかいなかった。",
+         "claims": [
+           {"type": "at", "person": "A", "place": "deck", "slot": 0},
+           {"type": "alone", "person": "A", "slot": 0}
+         ]},
+        {"id": "b1", "kind": "statement", "speaker": "B", "hidden": false,
+         "text": "22時台はずっとバーに。白石様がカウンターで飲んでいらっしゃいました。",
+         "claims": [
+           {"type": "at", "person": "B", "place": "bar", "slot": 0},
+           {"type": "at", "person": "D", "place": "bar", "slot": 0}
+         ]},
+        {"id": "c1", "kind": "statement", "speaker": "C", "hidden": false,
+         "text": "22時台は機関室にいたよ。船長も様子を見に来てくれた。",
+         "claims": [
+           {"type": "at", "person": "C", "place": "engine", "slot": 0},
+           {"type": "at", "person": "A", "place": "engine", "slot": 0}
+         ]},
+        {"id": "c2", "kind": "statement", "speaker": "C", "hidden": true,
+         "text": "宝石室？ あの時間は誰も入ってないはずだ。",
+         "claims": [{"type": "count", "place": "jewel", "slot": 0, "n": 0}]},
+        {"id": "d1", "kind": "statement", "speaker": "D", "hidden": false,
+         "text": "バーで飲んでいたわ。",
+         "claims": [{"type": "at", "person": "D", "place": "bar", "slot": 0}]},
+        {"id": "d2", "kind": "statement", "speaker": "D", "hidden": true,
+         "text": "バーにはバーテンダーさんと私だけ。静かな夜だったわ。",
+         "claims": [{"type": "count", "place": "bar", "slot": 0, "n": 2}]},
+        {"id": "k1", "kind": "clue", "label": "宝石室のセンサー", "hidden": false,
+         "text": "22時台に1人が入室した記録。",
+         "claims": [{"type": "count", "place": "jewel", "slot": 0, "n": 1}]}
+      ],
+      "culprit": "C",
+      "explanation": "大河は「船長が機関室に来た」と言ったが、船長は甲板に一人でいた。さらに「宝石室には誰も入っていない」はセンサーの記録と矛盾する。宝石室に入ったのは大河。"
+    }
+  ]
+}

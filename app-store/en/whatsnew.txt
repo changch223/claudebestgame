@@ -1,0 +1,7 @@
+A complete redesign. "White Lies" is now "Who's Lying?"
+
+- New rule: only the culprit lies. Link the two clues that contradict
+- A new case every day, with shareable results and streaks
+- Chapter 1 of the Casebook: 6 handcrafted cases
+- Dark Mode, larger text and VoiceOver support
+- Now runs on iOS 17 and later
