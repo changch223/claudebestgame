@@ -25,10 +25,13 @@
 - [x] 5. 仕上げ（ビルド 2.0 (2)、README・SUPPORT 済み。アイコンは現行のものを使う）（アイコン確認、起動画面、バージョン 2.0 (2)、README・SUPPORT 更新）
 - [x] 6. ストア素材：6.9インチ（1320×2868）のスクショ 5枚 × 日英、キャプション入り
 - [x] 7. メタデータ：app-store/ 以下を日英で書き直す（名前・サブタイトル・説明・キーワード・プロモーション・新機能）
-- [~] 8. Archive → App Store Connect へアップロード
+- [x] 8. Archive → App Store Connect へアップロード
+  - 2026-12-18 16:30 ユーザーが Xcode Organizer から 2.0 (2) をアップロード（Uploaded with warnings：90725 SDK 警告のみ。2027年4月から iOS 27 SDK 必須）。
   - Archive 済み（2.0 (2)、~/Library/Developer/Xcode/Archives/2026-12-18/WhoIsLying 2.0 (2).xcarchive）。
   - CLI からのアップロードは失敗した。原因は Xcode のアカウントで App Store Connect の認証が切れていること（"Failed to Use Accounts"）。
   - **ユーザー待ち**：Xcode の設定 > アカウント で再ログインするか、Organizer の「Distribute App」からアップロードしてもらう。
+  - 2026-12-18 12:38 時点も未アップロード。ブラウザの App Store Connect もログイン切れ（サインイン画面）。ユーザーの再ログインまで進めない。
+  - cron の確認方法：`/var/folders/h8/.../T/` に 09:49 より新しい `*.xcdistributionlogs` が出たか、ASC の TestFlight に 2.0 が出たかだけを見る。変化がなければ CLI 再試行はせず、一言で終える。
 - [~] 9. App Store Connect：バージョン 2.0 作成、メタデータ・スクショ入力、ビルド選択、審査へ提出
   - 済：2.0 を作成。ja・en-US・en-GB の概要／プロモーション／新機能／キーワード／URL とスクショ（1206×2622、5枚ずつ）。アプリ名とサブタイトル（ja・en-US・en-GB）。カテゴリをゲーム／パズル・カジュアルに変更。年齢制限の新しい質問に回答（9+ のまま）。プライバシーは「データの収集なし」で変更なし。
   - 残り：ビルドの選択、輸出コンプライアンス、App Review の連絡先、英語ページのプライバシー URL の確認、提出
