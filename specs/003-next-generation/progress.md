@@ -30,3 +30,9 @@ minAsks の期待値：2章 0,0,1,1,1,2／3章 0,0,1,1,1,2／4章 0,0,1,1,1,1／
 - main へ反映し、GitHub Pages（main の /docs）を公開: https://changch223.github.io/claudebestgame/
 - 81f9cea の修正の再検証は、提出の時点ではまだ終わっていない
 - 2027年4月以降のアップロードには iOS 27 SDK（Xcode 27 以降）が必要
+
+## 2026-12-25 再検証で見つかった問題（ビルド4で修正）
+
+- 事件画面で、カードの上から始めたスクロールが効かない（v2.0 からある）→ 長押しドラッグを UIScrollView 上の UILongPressGestureRecognizer 1つに変更。CaseScrollUITests で確認
+- 今日の事件の途中で壊れたリンクを開くと先に迷宮入りになる → 先に知らせる
+- 離れる確認に「続ける」が出ない（iOS 26）→ アラートに変更

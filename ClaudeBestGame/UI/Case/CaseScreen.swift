@@ -190,8 +190,8 @@ struct CaseView: View {
                 .presentationDragIndicator(.visible)
                 .interactiveDismissDisabled()
         }
-        .confirmationDialog(isPast ? Text("やめるとこの事件は迷宮入りとして記録されます") : Text("やめると今日の事件は迷宮入りとして記録されます"),
-                            isPresented: $confirmingLeave, titleVisibility: .visible) {
+        .alert(isPast ? Text("やめるとこの事件は迷宮入りとして記録されます") : Text("やめると今日の事件は迷宮入りとして記録されます"),
+               isPresented: $confirmingLeave) {
             Button("やめて迷宮入りにする", role: .destructive) {
                 session.forfeit()
                 record()
@@ -364,6 +364,7 @@ struct CaseView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(RuledLines())
+        .background(DragToConnect(session: session, frames: frames))
         .coordinateSpace(name: sheetSpace)
         .onPreferenceChange(ItemFramesKey.self) { frames = $0 }
         .overlay(alignment: .topLeading) { LinesLayer(session: session, frames: frames) }
@@ -726,7 +727,7 @@ struct StatementBubble: View {
         .padding(.horizontal, compact ? 8 : 14)
         .padding(.vertical, compact ? 9 : 12)
         .modifier(CardChrome(id: item.id, session: session, dashed: false))
-        .connectable(id: item.id, session: session, frames: frames)
+        .connectable(id: item.id, session: session)
         .padding(.leading, compact ? 0 : 20)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(Text(verbatim: "\(session.caseFile.person(item.speaker)?.name ?? "") \(item.text)"))
@@ -764,7 +765,7 @@ struct ClueCard: View {
         .padding(compact ? 8 : 12)
         .frame(maxHeight: compact ? .infinity : nil, alignment: .top)
         .modifier(CardChrome(id: item.id, session: session, dashed: true))
-        .connectable(id: item.id, session: session, frames: frames)
+        .connectable(id: item.id, session: session)
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(session.selectedID == item.id ? [.isButton, .isSelected] : .isButton)
         .accessibilityAction(.default) { session.tap(item.id) }

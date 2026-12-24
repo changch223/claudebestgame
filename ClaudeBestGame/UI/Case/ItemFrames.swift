@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// 各 Item の frame（"sheet" 座標空間＝ScrollView のコンテンツ座標）を集める
 struct ItemFramesKey: PreferenceKey {
@@ -143,14 +144,12 @@ struct LinesLayer: View {
     }
 }
 
-/// カードに付ける「結べる」振る舞い（frame 収集・揺れ・タップ・長押しドラッグ）
+/// カードに付ける「結べる」振る舞い（frame 収集・揺れ・タップ）
 struct Connectable: ViewModifier {
     let id: String
     let session: CaseSession
-    let frames: [String: CGRect]
 
     @State private var shake: CGFloat = 0
-    @GestureState private var gestureActive = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func body(content: Content) -> some View {
@@ -169,45 +168,107 @@ struct Connectable: ViewModifier {
             .onTapGesture {
                 withAnimation(.spring(response: 0.25, dampingFraction: 0.6)) { session.tap(id) }
             }
-            .gesture(dragGesture)
-            .onChange(of: gestureActive) {
-                // ジェスチャがキャンセルされても状態を残さない
-                if !gestureActive, session.dragSourceID == id { session.endDrag(dropOn: nil) }
-            }
+    }
+}
+
+/// 長押し→ドラッグで 2 つのカードを結ぶ。
+/// SwiftUI のジェスチャをカードごとに付けると、カードの上から始めたスクロールが止まるため、
+/// 外側の UIScrollView に標準の長押し認識を 1 つだけ付ける（指が先に動けば長押しは不成立になり、スクロールが動く）。
+struct DragToConnect: UIViewRepresentable {
+    let session: CaseSession
+    let frames: [String: CGRect]
+
+    func makeCoordinator() -> Coordinator { Coordinator(session: session) }
+
+    func makeUIView(context: Context) -> Anchor {
+        let view = Anchor()
+        view.recognizer = context.coordinator.recognizer
+        view.isUserInteractionEnabled = false
+        return view
     }
 
-    private func hit(_ point: CGPoint) -> String? {
-        frames.first { $0.key != id && $0.value.insetBy(dx: -4, dy: -4).contains(point) }?.key
+    func updateUIView(_ view: Anchor, context: Context) {
+        context.coordinator.session = session
+        context.coordinator.frames = frames
     }
 
-    private var dragGesture: some Gesture {
-        LongPressGesture(minimumDuration: 0.18)
-            .sequenced(before: DragGesture(minimumDistance: 0, coordinateSpace: .named(sheetSpace)))
-            .updating($gestureActive) { _, state, _ in state = true }
-            .onChanged { value in
-                guard case .second(true, let drag) = value else { return }
-                if session.dragSourceID == nil {
-                    session.beginDrag(from: id)
-                    session.dragLocation = frames[id]?.center
-                }
-                if let drag {
-                    session.dragLocation = drag.location
-                    let target = hit(drag.location)
-                    if session.dragTargetID != target { session.dragTargetID = target }
-                }
+    static func dismantleUIView(_ view: Anchor, coordinator: Coordinator) {
+        coordinator.cancel()
+        coordinator.recognizer.view?.removeGestureRecognizer(coordinator.recognizer)
+    }
+
+    /// 画面に載ったら、外側の UIScrollView を探して認識を付ける
+    final class Anchor: UIView {
+        var recognizer: UIGestureRecognizer?
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            guard window != nil, let recognizer else { return }
+            var parent = superview
+            while let v = parent, !(v is UIScrollView) { parent = v.superview }
+            guard let scroll = parent, recognizer.view !== scroll else { return }
+            scroll.addGestureRecognizer(recognizer)
+        }
+    }
+
+    final class Coordinator: NSObject, UIGestureRecognizerDelegate {
+        var session: CaseSession
+        var frames: [String: CGRect] = [:]
+        private var source: String?
+        private(set) lazy var recognizer: UILongPressGestureRecognizer = {
+            let r = UILongPressGestureRecognizer(target: self, action: #selector(changed))
+            r.minimumPressDuration = 0.2
+            r.delegate = self
+            return r
+        }()
+
+        init(session: CaseSession) { self.session = session }
+
+        private func hit(_ point: CGPoint, except id: String?) -> String? {
+            frames.first { $0.key != id && $0.value.insetBy(dx: -4, dy: -4).contains(point) }?.key
+        }
+
+        /// UIScrollView の座標は、中身（"sheet" 座標空間）の座標と同じ
+        func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool {
+            let point = touch.location(in: gestureRecognizer.view)
+            return frames.values.contains { $0.contains(point) }
+        }
+
+        @objc private func changed(_ r: UILongPressGestureRecognizer) {
+            let point = r.location(in: r.view)
+            switch r.state {
+            case .began:
+                guard let id = frames.first(where: { $0.value.contains(point) })?.key else { return }
+                session.beginDrag(from: id)
+                guard session.dragSourceID == id else { return }
+                source = id
+                session.dragLocation = point
+            case .changed:
+                guard let source else { return }
+                session.dragLocation = point
+                let target = hit(point, except: source)
+                if session.dragTargetID != target { session.dragTargetID = target }
+            case .ended:
+                guard let id = source else { return }
+                source = nil
+                session.endDrag(dropOn: hit(point, except: id))
+            case .cancelled, .failed:
+                cancel()
+            default:
+                break
             }
-            .onEnded { value in
-                if case .second(true, let drag?) = value {
-                    session.endDrag(dropOn: hit(drag.location))
-                } else {
-                    session.endDrag(dropOn: nil)
-                }
-            }
+        }
+
+        func cancel() {
+            guard source != nil else { return }
+            source = nil
+            session.endDrag(dropOn: nil)
+        }
     }
 }
 
 extension View {
-    func connectable(id: String, session: CaseSession, frames: [String: CGRect]) -> some View {
-        modifier(Connectable(id: id, session: session, frames: frames))
+    func connectable(id: String, session: CaseSession) -> some View {
+        modifier(Connectable(id: id, session: session))
     }
 }

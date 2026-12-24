@@ -150,6 +150,14 @@ struct RootView: View {
         guard let link = DeepLink(url: url) else { return }
         // いま解いている事件へのリンクなら、そのまま続ける
         if let key = dailyKey(link), router.path.last == .daily(key) { return }
+        // 壊れたリンクは、離れるかを聞く前に知らせる
+        if case .custom(let payload) = link,
+           Library.shared.parts.flatMap({ CustomCase(payload: payload, parts: $0) }) == nil {
+            router.showSettings = false
+            router.showPurchase = false
+            router.brokenLink = true
+            return
+        }
         if let top = router.path.last, top == router.confirmRoute {
             router.pendingLink = url
             return
@@ -160,11 +168,7 @@ struct RootView: View {
         case .today, .number:
             if let key = dailyKey(link) { openDaily(key) }
         case .custom(let payload):
-            if let parts = Library.shared.parts, CustomCase(payload: payload, parts: parts) != nil {
-                router.path = [.custom(payload)]
-            } else {
-                router.brokenLink = true
-            }
+            router.path = [.custom(payload)]
         }
     }
 
