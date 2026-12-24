@@ -1,0 +1,1090 @@
+{
+ "chapter": 2,
+ "title": "共犯",
+ "cases": [
+  {
+   "id": "2-1",
+   "index": 1,
+   "title": "真夜中の冷蔵庫",
+   "intro": "夜11時ごろ、台所の冷蔵庫からプリンが2つ消えた。家にいたのは3人だけ。",
+   "coach": [
+    "この章の嘘つきは2人。ふたりとも犯人。",
+    "1人見抜いても終わりじゃない。2人分の矛盾を結ぼう。"
+   ],
+   "slots": [
+    "夜11時ごろ"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "台所"
+    },
+    {
+     "id": "P1",
+     "name": "玄関"
+    },
+    {
+     "id": "P2",
+     "name": "居間"
+    },
+    {
+     "id": "P3",
+     "name": "寝室"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "ユウト",
+     "role": "兄・中学2年"
+    },
+    {
+     "id": "B",
+     "name": "サキ",
+     "role": "妹・小学6年"
+    },
+    {
+     "id": "C",
+     "name": "トメ",
+     "role": "祖母"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "寝室にいたって。もう布団の中だったよ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "寝室にいたよ。ぐっすりだったもん。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "居間で編み物をしていたよ。誰にも会わなかったねえ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "alone",
+       "person": "C",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "寝室の布団",
+     "hidden": false,
+     "text": "夜11時ごろは、どれも冷たいまま。寝室には誰もいなかった。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P3",
+       "slot": 0,
+       "n": 0
+      }
+     ]
+    }
+   ],
+   "culprit": "A",
+   "rule": "accomplices",
+   "liars": [
+    "A",
+    "B"
+   ],
+   "explanation": "寝室には誰もいなかったのに、ユウトもサキも「寝室にいた」と言った。プリンも2つ、嘘つきも2人。"
+  },
+  {
+   "id": "2-2",
+   "index": 2,
+   "title": "カフェの売上金",
+   "intro": "閉店後の21時台、カフェの事務所から売上金が消えた。店にいたのは4人だけ。",
+   "coach": [
+    "証拠が示すのは「人数」や「居場所」。証言と1つずつ照らそう。"
+   ],
+   "slots": [
+    "21時台"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "事務所"
+    },
+    {
+     "id": "P1",
+     "name": "厨房"
+    },
+    {
+     "id": "P2",
+     "name": "倉庫"
+    },
+    {
+     "id": "P3",
+     "name": "テラス"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "水野",
+     "role": "店長"
+    },
+    {
+     "id": "B",
+     "name": "堀",
+     "role": "料理人"
+    },
+    {
+     "id": "C",
+     "name": "千葉",
+     "role": "接客係"
+    },
+    {
+     "id": "D",
+     "name": "五十嵐",
+     "role": "バリスタ"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "倉庫で在庫を数えていました。誰にも会っていません。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "alone",
+       "person": "A",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "厨房で仕込みだ。誰とも会ってない。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "alone",
+       "person": "B",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "テラスを片付けていました。水野店長も一緒でしたよ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "C",
+       "other": "A",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": true,
+     "text": "五十嵐さん？ テラスには来ていません。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "D",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "倉庫で豆を量ってたよ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": true,
+     "text": "堀さんは倉庫には来てないな。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "B",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "倉庫の入室記録",
+     "hidden": false,
+     "text": "21時台、水野のカードで入室。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k2",
+     "kind": "clue",
+     "label": "事務所の床",
+     "hidden": false,
+     "text": "21時台についた靴あとが2人分。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P0",
+       "slot": 0,
+       "n": 2
+      }
+     ]
+    }
+   ],
+   "culprit": "D",
+   "rule": "accomplices",
+   "liars": [
+    "C",
+    "D"
+   ],
+   "explanation": "水野は倉庫に1人でいた。テラスで一緒だったという千葉も、倉庫にいたという五十嵐も嘘。事務所の靴あとはこの2人のもの。"
+  },
+  {
+   "id": "2-3",
+   "index": 3,
+   "title": "消えた王冠",
+   "intro": "公演前夜の21時台、劇場の衣装部屋から小道具の王冠が消えた。劇場にいたのは4人だけ。",
+   "coach": [
+    "共犯どうしは、かばい合おうとして余計なことまで話す。"
+   ],
+   "slots": [
+    "21時台"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "衣装部屋"
+    },
+    {
+     "id": "P1",
+     "name": "楽屋"
+    },
+    {
+     "id": "P2",
+     "name": "客席"
+    },
+    {
+     "id": "P3",
+     "name": "舞台"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "神崎",
+     "role": "主演俳優"
+    },
+    {
+     "id": "B",
+     "name": "南",
+     "role": "照明係"
+    },
+    {
+     "id": "C",
+     "name": "小田",
+     "role": "大道具係"
+    },
+    {
+     "id": "D",
+     "name": "真田",
+     "role": "演出助手"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "楽屋で台本を読んでいたよ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": true,
+     "text": "ああ、真田なら楽屋で見かけたよ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "舞台で照明を直していました。小田さんも一緒です。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "B",
+       "other": "C",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "舞台で釘を打ってたよ。南さんとずっと一緒だ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "C",
+       "other": "B",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": true,
+     "text": "舞台にいたのは2人だけだったな。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P3",
+       "slot": 0,
+       "n": 2
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "楽屋で段取りを確認していました。誰にも会っていません。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "alone",
+       "person": "D",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": true,
+     "text": "楽屋にいたのは、ひとりだけです。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P1",
+       "slot": 0,
+       "n": 1
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "楽屋前の防犯カメラ",
+     "hidden": false,
+     "text": "21時台、真田は楽屋に来ていない。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "D",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    }
+   ],
+   "culprit": "A",
+   "rule": "accomplices",
+   "liars": [
+    "A",
+    "D"
+   ],
+   "explanation": "カメラによれば、真田は楽屋に来ていない。「楽屋にいた」という真田だけでなく、「楽屋で真田を見た」とかばった神崎も嘘をついていた。"
+  },
+  {
+   "id": "2-4",
+   "index": 4,
+   "title": "雪山のトロフィー",
+   "intro": "吹雪の夜、20時台。山荘の展示室から優勝トロフィーが消えた。泊まっていたのは4人だけ。",
+   "coach": [
+    "2人が同じ人をアリバイに使っている。その人は、どこにいた？"
+   ],
+   "slots": [
+    "20時台"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "展示室"
+    },
+    {
+     "id": "P1",
+     "name": "広間"
+    },
+    {
+     "id": "P2",
+     "name": "乾燥室"
+    },
+    {
+     "id": "P3",
+     "name": "食堂"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "雪村",
+     "role": "山荘の主人"
+    },
+    {
+     "id": "B",
+     "name": "倉持",
+     "role": "スキー選手"
+    },
+    {
+     "id": "C",
+     "name": "野口",
+     "role": "コーチ"
+    },
+    {
+     "id": "D",
+     "name": "相沢",
+     "role": "写真家"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "広間で暖炉の番をしておりました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "乾燥室でブーツを乾かしてた。相沢さんも一緒だったよ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "B",
+       "other": "D",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "食堂にいたよ。相沢さんと一緒にね。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "C",
+       "other": "D",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "食堂で写真を整理していました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": true,
+     "text": "野口さんですか？ 食堂には来ていません。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "C",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "展示室の床",
+     "hidden": false,
+     "text": "20時台、溶けた雪のあとが2人分。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P0",
+       "slot": 0,
+       "n": 2
+      }
+     ]
+    }
+   ],
+   "culprit": "B",
+   "rule": "accomplices",
+   "liars": [
+    "B",
+    "C"
+   ],
+   "explanation": "相沢は食堂にいたのだから、乾燥室で一緒だったという倉持は嘘。その相沢は「野口は食堂に来ていない」と言う。野口も嘘だ。展示室にいた2人とも合う。"
+  },
+  {
+   "id": "2-5",
+   "index": 5,
+   "title": "ホテルの金庫室",
+   "intro": "20時台、老舗ホテルの金庫室から宝石が消えた。その時間と21時台の行動を聞いた。関係者は4人だけ。",
+   "coach": [
+    "時間帯に注意。犯行のあとに一緒でも、アリバイにはならない。"
+   ],
+   "slots": [
+    "20時台",
+    "21時台"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "金庫室"
+    },
+    {
+     "id": "P1",
+     "name": "ロビー"
+    },
+    {
+     "id": "P2",
+     "name": "厨房"
+    },
+    {
+     "id": "P3",
+     "name": "ラウンジ"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "一条",
+     "role": "支配人"
+    },
+    {
+     "id": "B",
+     "name": "杉本",
+     "role": "ピアニスト"
+    },
+    {
+     "id": "C",
+     "name": "土屋",
+     "role": "料理長"
+    },
+    {
+     "id": "D",
+     "name": "早川",
+     "role": "宿泊客"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "20時台はラウンジにおりました。土屋と一緒でございます。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "A",
+       "other": "C",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "20時台も21時台もラウンジにいました。21時台は一条さんと一緒でした。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P3",
+       "slot": 1
+      },
+      {
+       "type": "together",
+       "person": "B",
+       "other": "A",
+       "slot": 1
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": true,
+     "text": "早川様は、20時台にはラウンジにいらしていません。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "D",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "20時台は厨房だ。火のそばを離れるもんか。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": true,
+     "text": "一条さん？ 20時台に厨房へは来てないな。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "A",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "20時台はラウンジで、杉本さんと一緒でしたわ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "D",
+       "other": "B",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": true,
+     "text": "20時台のラウンジは2人だけでしたわ。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P3",
+       "slot": 0,
+       "n": 2
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "金庫室の扉の記録",
+     "hidden": false,
+     "text": "20時台、2人が中にいた。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P0",
+       "slot": 0,
+       "n": 2
+      }
+     ]
+    }
+   ],
+   "culprit": "A",
+   "rule": "accomplices",
+   "liars": [
+    "A",
+    "D"
+   ],
+   "explanation": "土屋は20時台、厨房にいた。ラウンジで一緒だったという一条は嘘。杉本は、早川が20時台のラウンジに来ていないと言う。早川も嘘。21時台に杉本と一条が一緒だったのは本当だが、犯行のあとのことだ。"
+  },
+  {
+   "id": "2-6",
+   "index": 6,
+   "title": "競売前夜",
+   "intro": "競売会の前夜、22時台。保管庫から目玉の青磁の壺が消えた。残っていたのは5人だけ。",
+   "coach": [
+    "5人の事件。会場にいたと言う人が多すぎる。"
+   ],
+   "slots": [
+    "22時台"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "保管庫"
+    },
+    {
+     "id": "P1",
+     "name": "受付"
+    },
+    {
+     "id": "P2",
+     "name": "中庭"
+    },
+    {
+     "id": "P3",
+     "name": "会場"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "榊",
+     "role": "古美術商"
+    },
+    {
+     "id": "B",
+     "name": "黒木",
+     "role": "競売人"
+    },
+    {
+     "id": "C",
+     "name": "浅野",
+     "role": "記録係"
+    },
+    {
+     "id": "D",
+     "name": "冬木",
+     "role": "運搬係"
+    },
+    {
+     "id": "E",
+     "name": "藤堂",
+     "role": "収集家"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "受付で目録を眺めておりました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "会場で進行の練習を。浅野さんも一緒でしたよ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "B",
+       "other": "C",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": true,
+     "text": "会場にいたのは、全部で3人でした。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P3",
+       "slot": 0,
+       "n": 3
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "会場で札を並べていました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": true,
+     "text": "冬木さんは会場には来ていません。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "D",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "会場で椅子を運んでたっす。浅野さんと一緒だったっす。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "D",
+       "other": "C",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "e1",
+     "kind": "statement",
+     "speaker": "E",
+     "hidden": false,
+     "text": "会場で下見をしていたよ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "E",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "会場の人数計",
+     "hidden": false,
+     "text": "22時台に会場にいたのは2人。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P3",
+       "slot": 0,
+       "n": 2
+      }
+     ]
+    }
+   ],
+   "culprit": "D",
+   "rule": "accomplices",
+   "liars": [
+    "B",
+    "D"
+   ],
+   "explanation": "会場にいたのは2人だけ。「3人いた」と言う黒木は嘘。浅野は、冬木が会場に来ていないと証言した。会場にいたのは浅野と藤堂。壺を運び出したのは黒木と冬木。目録を眺めていた古美術商の榊は、なぜか少しも驚いていなかった。"
+  }
+ ]
+}

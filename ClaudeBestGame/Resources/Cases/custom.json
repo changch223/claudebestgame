@@ -1,0 +1,800 @@
+{
+ "version": 1,
+ "clueLabel": {
+  "ja": "見守りカメラ",
+  "en": "Camera"
+ },
+ "scenes": [
+  {
+   "title": {
+    "ja": "消えたプリン",
+    "en": "The Missing Pudding"
+   },
+   "intro": {
+    "ja": "夜8時ごろ、台所の冷蔵庫からプリンが消えた。家にいたのは3人だけ。",
+    "en": "Around 8 p.m., a pudding vanished from the kitchen fridge. Only three people were home."
+   },
+   "slot": {
+    "ja": "夜8時ごろ",
+    "en": "Around 8 p.m."
+   },
+   "places": [
+    {
+     "ja": "台所",
+     "en": "in the kitchen"
+    },
+    {
+     "ja": "リビング",
+     "en": "in the living room"
+    },
+    {
+     "ja": "ベランダ",
+     "en": "on the balcony"
+    },
+    {
+     "ja": "2階",
+     "en": "upstairs"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ja": "最後の唐揚げ",
+    "en": "The Last Piece of Chicken"
+   },
+   "intro": {
+    "ja": "宴会の終わりごろ、座敷に残っていた最後の唐揚げが消えた。店にいたのは3人だけ。",
+    "en": "Near the end of the party, the last piece of fried chicken vanished from the back room. Only three people were there."
+   },
+   "slot": {
+    "ja": "宴会の終わりごろ",
+    "en": "Near the end"
+   },
+   "places": [
+    {
+     "ja": "座敷",
+     "en": "in the back room"
+    },
+    {
+     "ja": "入口",
+     "en": "at the entrance"
+    },
+    {
+     "ja": "カウンター席",
+     "en": "at the counter"
+    },
+    {
+     "ja": "カラオケ部屋",
+     "en": "in the karaoke room"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ja": "消えたアイス",
+    "en": "The Vanishing Ice Cream"
+   },
+   "intro": {
+    "ja": "昼休み、部室の冷凍庫からアイスが消えた。学校にいたのは3人だけ。",
+    "en": "At lunch break, an ice cream bar vanished from the clubroom freezer. Only three people were around."
+   },
+   "slot": {
+    "ja": "昼休み",
+    "en": "At lunch break"
+   },
+   "places": [
+    {
+     "ja": "部室",
+     "en": "in the clubroom"
+    },
+    {
+     "ja": "屋上",
+     "en": "on the rooftop"
+    },
+    {
+     "ja": "図書室",
+     "en": "in the library"
+    },
+    {
+     "ja": "体育館",
+     "en": "in the gym"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ja": "会議のドーナツ",
+    "en": "The Meeting Donut"
+   },
+   "intro": {
+    "ja": "15時ごろ、会議室のドーナツが1つ消えた。オフィスにいたのは3人だけ。",
+    "en": "Around 3 p.m., a donut vanished from the meeting room. Only three people were in the office."
+   },
+   "slot": {
+    "ja": "15時ごろ",
+    "en": "Around 3 p.m."
+   },
+   "places": [
+    {
+     "ja": "会議室",
+     "en": "in the meeting room"
+    },
+    {
+     "ja": "休憩室",
+     "en": "in the break room"
+    },
+    {
+     "ja": "受付",
+     "en": "at the front desk"
+    },
+    {
+     "ja": "コピー室",
+     "en": "in the copy room"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ja": "ケーキのいちご",
+    "en": "The Strawberry on the Cake"
+   },
+   "intro": {
+    "ja": "パーティーの直前、台所のケーキからいちごが消えた。家にいたのは3人だけ。",
+    "en": "Just before the party, the strawberry vanished from the cake in the kitchen. Only three people were home."
+   },
+   "slot": {
+    "ja": "パーティーの直前",
+    "en": "Just before the party"
+   },
+   "places": [
+    {
+     "ja": "台所",
+     "en": "in the kitchen"
+    },
+    {
+     "ja": "玄関",
+     "en": "in the front hall"
+    },
+    {
+     "ja": "庭",
+     "en": "in the yard"
+    },
+    {
+     "ja": "リビング",
+     "en": "in the living room"
+    }
+   ]
+  },
+  {
+   "title": {
+    "ja": "合宿のカップ麺",
+    "en": "The Midnight Noodles"
+   },
+   "intro": {
+    "ja": "夜11時ごろ、合宿所の食堂からカップ麺が消えた。泊まっていたのは3人だけ。",
+    "en": "Around 11 p.m., a cup of instant noodles vanished from the camp canteen. Only three people were staying there."
+   },
+   "slot": {
+    "ja": "夜11時ごろ",
+    "en": "Around 11 p.m."
+   },
+   "places": [
+    {
+     "ja": "食堂",
+     "en": "in the canteen"
+    },
+    {
+     "ja": "大部屋",
+     "en": "in the bunk room"
+    },
+    {
+     "ja": "談話室",
+     "en": "in the lounge"
+    },
+    {
+     "ja": "大浴場",
+     "en": "in the bathhouse"
+    }
+   ]
+  }
+ ],
+ "patterns": [
+  {
+   "minAsks": 0,
+   "conflicts": [
+    [
+     "l1",
+     "x1"
+    ],
+    [
+     "l1",
+     "k1"
+    ]
+   ],
+   "items": [
+    {
+     "id": "l1",
+     "by": "L",
+     "hidden": false,
+     "text": {
+      "ja": "{1}にいたよ。{X}も一緒だったよ。",
+      "en": "I was {1}. {X} was with me."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "L",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "L",
+       "other": "X",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "x1",
+     "by": "X",
+     "hidden": false,
+     "text": {
+      "ja": "{2}にいたよ。誰にも会ってないよ。",
+      "en": "I was {2}. I didn't see anyone."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "X",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "alone",
+       "person": "X",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "y1",
+     "by": "Y",
+     "hidden": false,
+     "text": {
+      "ja": "{3}にいたよ。",
+      "en": "I was {3}."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "Y",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "by": null,
+     "hidden": false,
+     "text": {
+      "ja": "{t}、{1}には誰もいなかった。",
+      "en": "Nobody was {1}. ({t})"
+     },
+     "claims": [
+      {
+       "type": "count",
+       "place": "P1",
+       "slot": 0,
+       "n": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "minAsks": 0,
+   "conflicts": [
+    [
+     "l1",
+     "k1"
+    ]
+   ],
+   "items": [
+    {
+     "id": "l1",
+     "by": "L",
+     "hidden": false,
+     "text": {
+      "ja": "{1}にいたよ。誰にも会ってないよ。",
+      "en": "I was {1}. I didn't see anyone."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "L",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "alone",
+       "person": "L",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "x1",
+     "by": "X",
+     "hidden": false,
+     "text": {
+      "ja": "{2}にいたよ。{Y}も一緒だったよ。",
+      "en": "I was {2}. {Y} was with me."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "X",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "X",
+       "other": "Y",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "y1",
+     "by": "Y",
+     "hidden": false,
+     "text": {
+      "ja": "{2}にいたよ。{X}も一緒だったよ。",
+      "en": "I was {2}. {X} was with me."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "Y",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "Y",
+       "other": "X",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "by": null,
+     "hidden": false,
+     "text": {
+      "ja": "{t}、{1}には誰もいなかった。",
+      "en": "Nobody was {1}. ({t})"
+     },
+     "claims": [
+      {
+       "type": "count",
+       "place": "P1",
+       "slot": 0,
+       "n": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "minAsks": 0,
+   "conflicts": [
+    [
+     "l1",
+     "k1"
+    ]
+   ],
+   "items": [
+    {
+     "id": "l1",
+     "by": "L",
+     "hidden": false,
+     "text": {
+      "ja": "{2}にいたよ。{X}も一緒だったよ。",
+      "en": "I was {2}. {X} was with me."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "L",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "L",
+       "other": "X",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "x1",
+     "by": "X",
+     "hidden": false,
+     "text": {
+      "ja": "{2}にいたよ。{Y}も一緒だったよ。",
+      "en": "I was {2}. {Y} was with me."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "X",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "X",
+       "other": "Y",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "y1",
+     "by": "Y",
+     "hidden": false,
+     "text": {
+      "ja": "{2}にいたよ。",
+      "en": "I was {2}."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "Y",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "by": null,
+     "hidden": false,
+     "text": {
+      "ja": "{t}、{L}は{2}に映っていない。",
+      "en": "{L} wasn't {2}. ({t})"
+     },
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "L",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "minAsks": 1,
+   "conflicts": [
+    [
+     "l1",
+     "y2"
+    ],
+    [
+     "x1",
+     "l2"
+    ],
+    [
+     "y1",
+     "l2"
+    ]
+   ],
+   "items": [
+    {
+     "id": "l1",
+     "by": "L",
+     "hidden": false,
+     "text": {
+      "ja": "{2}にいたよ。",
+      "en": "I was {2}."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "L",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "x1",
+     "by": "X",
+     "hidden": false,
+     "text": {
+      "ja": "{2}にいたよ。{Y}も一緒だったよ。",
+      "en": "I was {2}. {Y} was with me."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "X",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "X",
+       "other": "Y",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "y1",
+     "by": "Y",
+     "hidden": false,
+     "text": {
+      "ja": "{2}にいたよ。",
+      "en": "I was {2}."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "Y",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "y2",
+     "by": "Y",
+     "hidden": true,
+     "text": {
+      "ja": "{L}は、{2}にはいなかったよ。",
+      "en": "{L} wasn't {2}."
+     },
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "L",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "l2",
+     "by": "L",
+     "hidden": true,
+     "text": {
+      "ja": "{Y}は、{2}にはいなかったよ。",
+      "en": "{Y} wasn't {2}."
+     },
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "Y",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "by": null,
+     "hidden": false,
+     "text": {
+      "ja": "{t}、{0}にいたのは1人。",
+      "en": "One person was {0}. ({t})"
+     },
+     "claims": [
+      {
+       "type": "count",
+       "place": "P0",
+       "slot": 0,
+       "n": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "minAsks": 0,
+   "conflicts": [
+    [
+     "l1",
+     "y1"
+    ],
+    [
+     "l1",
+     "k1"
+    ]
+   ],
+   "items": [
+    {
+     "id": "l1",
+     "by": "L",
+     "hidden": false,
+     "text": {
+      "ja": "{3}にいたよ。{Y}も一緒だったよ。",
+      "en": "I was {3}. {Y} was with me."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "L",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "L",
+       "other": "Y",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "x1",
+     "by": "X",
+     "hidden": false,
+     "text": {
+      "ja": "{1}にいたよ。",
+      "en": "I was {1}."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "X",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "y1",
+     "by": "Y",
+     "hidden": false,
+     "text": {
+      "ja": "{1}にいたよ。{X}も一緒だったよ。",
+      "en": "I was {1}. {X} was with me."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "Y",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "Y",
+       "other": "X",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "by": null,
+     "hidden": false,
+     "text": {
+      "ja": "{t}、{1}にいたのは2人。",
+      "en": "2 people were {1}. ({t})"
+     },
+     "claims": [
+      {
+       "type": "count",
+       "place": "P1",
+       "slot": 0,
+       "n": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "minAsks": 0,
+   "conflicts": [
+    [
+     "l1",
+     "x1"
+    ],
+    [
+     "l1",
+     "y1"
+    ]
+   ],
+   "items": [
+    {
+     "id": "l1",
+     "by": "L",
+     "hidden": false,
+     "text": {
+      "ja": "{1}にいたよ。誰にも会ってないよ。",
+      "en": "I was {1}. I didn't see anyone."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "L",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "alone",
+       "person": "L",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "x1",
+     "by": "X",
+     "hidden": false,
+     "text": {
+      "ja": "{1}にいたよ。{Y}も一緒だったよ。",
+      "en": "I was {1}. {Y} was with me."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "X",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "X",
+       "other": "Y",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "y1",
+     "by": "Y",
+     "hidden": false,
+     "text": {
+      "ja": "{1}にいたよ。",
+      "en": "I was {1}."
+     },
+     "claims": [
+      {
+       "type": "at",
+       "person": "Y",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "by": null,
+     "hidden": false,
+     "text": {
+      "ja": "{t}、{0}にいたのは1人。",
+      "en": "One person was {0}. ({t})"
+     },
+     "claims": [
+      {
+       "type": "count",
+       "place": "P0",
+       "slot": 0,
+       "n": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,385 @@
+{
+ "chapter": 4,
+ "title": "False Memories",
+ "cases": {
+  "4-1": {
+   "title": "The First Edition",
+   "intro": "Between 4 and 5 p.m., a first edition vanished from the back room of a used bookstore. Only four people were around. Whoever was in the back room did it.",
+   "coach": [
+    "Only the culprit is lying, but one other person is honestly mistaken.",
+    "Even the mistaken person is right about where they themselves were."
+   ],
+   "slots": [
+    "4–5 p.m."
+   ],
+   "places": {
+    "P0": "back room",
+    "P1": "counter",
+    "P2": "upstairs shelves",
+    "P3": "café across the street"
+   },
+   "persons": {
+    "A": {
+     "name": "Page",
+     "role": "Owner"
+    },
+    "B": {
+     "name": "Sayer",
+     "role": "Book collector"
+    },
+    "C": {
+     "name": "Ivy",
+     "role": "Student"
+    },
+    "D": {
+     "name": "Autry",
+     "role": "Translator"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was at the counter writing price tags."
+    },
+    "a2": {
+     "text": "There was only one person at the counter."
+    },
+    "b1": {
+     "text": "I was browsing the upstairs shelves. Autry was with me."
+    },
+    "b2": {
+     "text": "Page never came up to the upstairs shelves."
+    },
+    "c1": {
+     "text": "I was at the upstairs shelves. Through the window I saw Page in the café across the street."
+    },
+    "d1": {
+     "text": "I was at the upstairs shelves looking for a dictionary. Ivy was there too."
+    },
+    "d2": {
+     "text": "Sayer never came to the upstairs shelves."
+    },
+    "k1": {
+     "text": "Sayer didn't go up to the upstairs shelves between 4 and 5 p.m.",
+     "label": "Footprints on the stairs"
+    }
+   },
+   "explanation": "Sayer never went upstairs, despite claiming to. The person Ivy saw wasn't Page, who was at the counter. Ivy simply mistook someone through the window. Sayer was in the back room."
+  },
+  "4-2": {
+   "title": "The Festival Donation Box",
+   "intro": "During the fireworks, between 7 and 8 p.m., the donation box vanished from the main tent. Only four people were around. Whoever was in the main tent did it.",
+   "coach": [
+    "In the dark, it's easy to mistake a face."
+   ],
+   "slots": [
+    "7–8 p.m."
+   ],
+   "places": {
+    "P0": "main tent",
+    "P1": "gate",
+    "P2": "riverside",
+    "P3": "food stalls"
+   },
+   "persons": {
+    "A": {
+     "name": "Yates",
+     "role": "Committee chair"
+    },
+    "B": {
+     "name": "Kent",
+     "role": "Stall owner"
+    },
+    "C": {
+     "name": "Momo",
+     "role": "Student"
+    },
+    "D": {
+     "name": "Tuck",
+     "role": "Sound engineer"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was greeting people at the gate. I could see Kent down by the riverside."
+    },
+    "a2": {
+     "text": "Tuck never came to the gate."
+    },
+    "b1": {
+     "text": "I was frying noodles at the food stalls. Momo was there with me, helping out."
+    },
+    "c1": {
+     "text": "I was at the food stalls. Kent was there too."
+    },
+    "d1": {
+     "text": "I was recording sound by the riverside. Momo was with me."
+    },
+    "d2": {
+     "text": "Kent never came to the riverside."
+    },
+    "k1": {
+     "text": "Only one person was at the gate between 7 and 8 p.m.",
+     "label": "Gate counter"
+    }
+   },
+   "explanation": "Momo was at the food stalls with Kent, so Tuck lied about being by the river with Momo. Yates also placed Kent by the river, but that was a mix-up in the dark. Yates really was at the gate. Tuck was in the main tent."
+  },
+  "4-3": {
+   "title": "The Reunion Time Capsule",
+   "intro": "On reunion night, between 6 and 7 p.m., a time capsule left in the science lab was opened. Only four people were at the school. Whoever was in the lab did it.",
+   "coach": [
+    "Memories have a way of rewriting themselves."
+   ],
+   "slots": [
+    "6–7 p.m."
+   ],
+   "places": {
+    "P0": "science lab",
+    "P1": "schoolyard",
+    "P2": "library",
+    "P3": "assembly hall"
+   },
+   "persons": {
+    "A": {
+     "name": "Hale",
+     "role": "Organizer"
+    },
+    "B": {
+     "name": "Harper",
+     "role": "Former class rep"
+    },
+    "C": {
+     "name": "Ford",
+     "role": "Former teacher"
+    },
+    "D": {
+     "name": "Archie",
+     "role": "Former library helper"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was handing out name tags in the assembly hall. Ford was there too."
+    },
+    "a2": {
+     "text": "Archie never came to the assembly hall."
+    },
+    "b1": {
+     "text": "I was in the assembly hall looking at old photos. Archie was there too."
+    },
+    "b2": {
+     "text": "All four of us were in the assembly hall."
+    },
+    "c1": {
+     "text": "I was in the assembly hall with Hale."
+    },
+    "d1": {
+     "text": "I was in the library, looking at the books. I didn't see anyone."
+    },
+    "k1": {
+     "text": "The motion-sensor lights stayed off between 6 and 7 p.m. Nobody was in the library.",
+     "label": "Library lights"
+    }
+   },
+   "explanation": "Nobody was in the library, so Archie lied. Hale says Archie never came to the hall. Harper's memory of all four together had blurred with the old days. Archie was in the lab."
+  },
+  "4-4": {
+   "title": "The Aquarium Key",
+   "intro": "After closing, between 6 and 7 p.m., a tank key vanished from an aquarium's control room. Only four people were still there. Whoever was in the control room did it.",
+   "coach": [
+    "\"I saw them\" isn't always right."
+   ],
+   "slots": [
+    "6–7 p.m."
+   ],
+   "places": {
+    "P0": "control room",
+    "P1": "gift shop",
+    "P2": "big tank",
+    "P3": "jellyfish hall"
+   },
+   "persons": {
+    "A": {
+     "name": "Marlow",
+     "role": "Aquarist"
+    },
+    "B": {
+     "name": "Capen",
+     "role": "Publicist"
+    },
+    "C": {
+     "name": "Coral",
+     "role": "Trainee"
+    },
+    "D": {
+     "name": "Finn",
+     "role": "Cleaner"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was preparing feed at the big tank. Coral was with me."
+    },
+    "b1": {
+     "text": "I was filming in the jellyfish hall. Finn was with me."
+    },
+    "b2": {
+     "text": "Marlow was in the jellyfish hall too."
+    },
+    "c1": {
+     "text": "I was at the big tank. Capen was there too."
+    },
+    "c2": {
+     "text": "Finn never came to the big tank."
+    },
+    "d1": {
+     "text": "I was mopping the jellyfish hall."
+    },
+    "d2": {
+     "text": "Marlow? Never came to the jellyfish hall."
+    },
+    "k1": {
+     "text": "Capen never came to the big tank between 6 and 7 p.m.",
+     "label": "Big tank camera"
+    }
+   },
+   "explanation": "Marlow was at the big tank, yet Capen claimed Marlow was in the jellyfish hall. Capen lied. Coral thought Capen was at the big tank, but the camera says otherwise. Coral was mistaken, and Capen was in the control room."
+  },
+  "4-5": {
+   "title": "The Night Train Blueprints",
+   "intro": "Aboard a night train, blueprints vanished from the baggage car between 8 and 9 p.m. Only four people were aboard. Whoever was in the baggage car between 8 and 9 did it.",
+   "coach": [
+    "Look for clashes in both the headcount and the hour."
+   ],
+   "slots": [
+    "8–9 p.m.",
+    "9–10 p.m."
+   ],
+   "places": {
+    "P0": "baggage car",
+    "P1": "observation car",
+    "P2": "dining car",
+    "P3": "sleeping car"
+   },
+   "persons": {
+    "A": {
+     "name": "Carr",
+     "role": "Conductor"
+    },
+    "B": {
+     "name": "Wander",
+     "role": "Essayist"
+    },
+    "C": {
+     "name": "Perry",
+     "role": "Waiter"
+    },
+    "D": {
+     "name": "Steele",
+     "role": "Engineer"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was in the dining car from 8 to 9 and from 9 to 10. From 8 to 9, Perry was in the observation car."
+    },
+    "b1": {
+     "text": "From 8 to 9 I was writing in the dining car, with Carr."
+    },
+    "b2": {
+     "text": "Carr wasn't in the baggage car between 9 and 10."
+    },
+    "c1": {
+     "text": "From 8 to 9 I was in the dining car with Wander. From 9 to 10 I was there too."
+    },
+    "c2": {
+     "text": "I saw Carr in the dining car between 8 and 9."
+    },
+    "d1": {
+     "text": "From 8 to 9 I was in the dining car with Carr. Same car from 9 to 10."
+    },
+    "d2": {
+     "text": "All four of us were in the dining car between 8 and 9."
+    },
+    "k1": {
+     "text": "Three people were in the dining car between 8 and 9 p.m.",
+     "label": "Dining car orders"
+    }
+   },
+   "explanation": "Three people were in the dining car from 8 to 9, so Steele's claim of four was a lie. Perry was there with Wander, not in the observation car as Carr said, but that was an honest mistake. The three diners were Carr, Wander and Perry. Steele was in the baggage car."
+  },
+  "4-6": {
+   "title": "The Abbey's Manuscript",
+   "intro": "Between 3 and 4 p.m., an old manuscript vanished from the vault of a hilltop abbey. Only five people were there. Whoever was in the vault did it.",
+   "coach": [
+    "Someone \"seen\" at the scene may not have been there at all."
+   ],
+   "slots": [
+    "3–4 p.m."
+   ],
+   "places": {
+    "P0": "vault",
+    "P1": "bell tower",
+    "P2": "refectory",
+    "P3": "cloister"
+   },
+   "persons": {
+    "A": {
+     "name": "Forrest",
+     "role": "Restorer"
+    },
+    "B": {
+     "name": "Vale",
+     "role": "Antiques dealer"
+    },
+    "C": {
+     "name": "North",
+     "role": "Pilgrim"
+    },
+    "D": {
+     "name": "Ash",
+     "role": "Librarian"
+    },
+    "E": {
+     "name": "Dayton",
+     "role": "Historian"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was in the cloister. I saw Ash inside the vault."
+    },
+    "a2": {
+     "text": "Vale never came to the cloister."
+    },
+    "b1": {
+     "text": "I was admiring the view from the bell tower. I didn't see anyone."
+    },
+    "c1": {
+     "text": "I was resting in the refectory. I didn't see anyone."
+    },
+    "d1": {
+     "text": "I was sweeping the cloister."
+    },
+    "d2": {
+     "text": "There were two people in the cloister."
+    },
+    "e1": {
+     "text": "I was studying the carvings in the cloister, with Forrest."
+    },
+    "e2": {
+     "text": "There were three people in the cloister."
+    },
+    "k1": {
+     "text": "Ash wasn't in the vault between 3 and 4 p.m.",
+     "label": "Vault sign-in book"
+    },
+    "k2": {
+     "text": "Forrest is on camera in the cloister between 3 and 4 p.m.",
+     "label": "Cloister camera"
+    }
+   },
+   "explanation": "Ash wasn't in the vault, so the figure Forrest saw was someone else. Ash counted two people in the cloister, but Dayton claimed three. Dayton lied. The figure in the vault was Dayton, wearing a similar coat."
+  }
+ }
+}

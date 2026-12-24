@@ -1,0 +1,415 @@
+{
+ "chapter": 5,
+ "title": "The Mastermind",
+ "cases": {
+  "5-1": {
+   "title": "Two Familiar Faces",
+   "intro": "Between 9 and 10 p.m., the papers for the celadon vase vanished from the archive of an appraisal office. Only five people were there, including Doyle, once a museum guard, and Nash, once a sales director.",
+   "coach": [
+    "Two liars here, and both of them did it.",
+    "In this final chapter the rule changes from case to case. Check it first."
+   ],
+   "slots": [
+    "9–10 p.m."
+   ],
+   "places": {
+    "P0": "archive",
+    "P1": "parlor",
+    "P2": "workroom",
+    "P3": "rooftop"
+   },
+   "persons": {
+    "A": {
+     "name": "Doyle",
+     "role": "Security guard"
+    },
+    "B": {
+     "name": "Loom",
+     "role": "Appraiser"
+    },
+    "C": {
+     "name": "Lake",
+     "role": "Assistant"
+    },
+    "D": {
+     "name": "Nash",
+     "role": "Consultant"
+    },
+    "E": {
+     "name": "Gale",
+     "role": "Reporter"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was patrolling the rooftop."
+    },
+    "b1": {
+     "text": "I was in the workroom studying photos of the vase. Lake was with me."
+    },
+    "c1": {
+     "text": "I was in the workroom. Loom was with me the whole time."
+    },
+    "d1": {
+     "text": "I was in the workroom, having a look around."
+    },
+    "d2": {
+     "text": "Gale was in the workroom too."
+    },
+    "e1": {
+     "text": "I was on the rooftop, on the phone. I didn't see anyone."
+    },
+    "k1": {
+     "text": "Signs show two people were in the archive between 9 and 10 p.m.",
+     "label": "Archive chairs"
+    },
+    "k2": {
+     "text": "Gale's card was used to go out to the rooftop between 9 and 10 p.m.",
+     "label": "Rooftop door log"
+    }
+   },
+   "explanation": "Gale was alone on the rooftop, so Doyle lied about patrolling it, and Nash lied about seeing Gale in the workroom. The two had been caught before, in separate cases. Who brought them together? \"We were only hired,\" they said, and nothing more."
+  },
+  "5-2": {
+   "title": "The Erased Address",
+   "intro": "Between 8 and 9 p.m., the vase's delivery record was erased in a shipping company's dispatch room. Only five people were there. Whoever was in the dispatch room did it.",
+   "coach": [
+    "Someone besides the culprit is lying, to protect them."
+   ],
+   "slots": [
+    "8–9 p.m."
+   ],
+   "places": {
+    "P0": "dispatch room",
+    "P1": "warehouse",
+    "P2": "canteen",
+    "P3": "garage"
+   },
+   "persons": {
+    "A": {
+     "name": "Marty",
+     "role": "New driver"
+    },
+    "B": {
+     "name": "Gordon",
+     "role": "Mechanic"
+    },
+    "C": {
+     "name": "Willow",
+     "role": "Sorter"
+    },
+    "D": {
+     "name": "Kaye",
+     "role": "Veteran driver"
+    },
+    "E": {
+     "name": "Egan",
+     "role": "Night supervisor"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was loading in the warehouse. Egan was with me."
+    },
+    "a2": {
+     "text": "Kaye never came to the warehouse."
+    },
+    "b1": {
+     "text": "Doing checks in the garage. Kaye was with me."
+    },
+    "c1": {
+     "text": "I was sorting parcels in the warehouse with Egan."
+    },
+    "c2": {
+     "text": "Marty never came to the warehouse."
+    },
+    "d1": {
+     "text": "I was in the garage. Marty was with me."
+    },
+    "d2": {
+     "text": "There were three of us in the garage."
+    },
+    "e1": {
+     "text": "I was checking slips in the warehouse."
+    },
+    "k1": {
+     "text": "Marty never came to the garage between 8 and 9 p.m.",
+     "label": "Garage camera"
+    },
+    "k2": {
+     "text": "Willow didn't enter the dispatch room between 8 and 9 p.m.",
+     "label": "Dispatch room log"
+    }
+   },
+   "explanation": "Marty was in neither the warehouse nor the garage. Kaye was protecting a rookie who had been threatened into erasing the record. The address was recovered. It read: \"Vale, Antiques.\""
+  },
+  "5-3": {
+   "title": "Vale's Shop",
+   "intro": "Between 11 a.m. and noon, a ledger was burned in the basement of Vale's antiques shop. Only five people were there. Whoever was in the basement did it.",
+   "coach": [
+    "Besides the culprit, one person is honestly mistaken, though right about where they themselves were."
+   ],
+   "slots": [
+    "11 a.m.–noon"
+   ],
+   "places": {
+    "P0": "basement",
+    "P1": "tea room",
+    "P2": "courtyard",
+    "P3": "shop front"
+   },
+   "persons": {
+    "A": {
+     "name": "Thornton",
+     "role": "Shop manager"
+    },
+    "B": {
+     "name": "Greene",
+     "role": "Customer"
+    },
+    "C": {
+     "name": "Skye",
+     "role": "Apprentice"
+    },
+    "D": {
+     "name": "Gale",
+     "role": "Reporter"
+    },
+    "E": {
+     "name": "Vale",
+     "role": "Antiques dealer"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was watering the plants in the courtyard."
+    },
+    "a2": {
+     "text": "There were two people in the courtyard."
+    },
+    "b1": {
+     "text": "I was looking at bowls in the shop front. Skye was with me."
+    },
+    "c1": {
+     "text": "I was in the shop front. Vale was in the tea room."
+    },
+    "c2": {
+     "text": "Vale never came to the shop front."
+    },
+    "d1": {
+     "text": "I was in the shop front doing interviews. Skye was there too."
+    },
+    "e1": {
+     "text": "I was in the courtyard, watching the carp."
+    },
+    "k1": {
+     "text": "Footprints from just one person, left between 11 a.m. and noon.",
+     "label": "Courtyard stepping stones"
+    }
+   },
+   "explanation": "Only one person was in the courtyard, so Thornton, who counted two, lied. Skye assumed Vale was in the tea room out of habit. Vale told the truth. Vale never seems to lie. Someone else always does it instead."
+  },
+  "5-4": {
+   "title": "The Gallery at Night",
+   "intro": "Between 10 and 11 p.m., a list of stolen works was altered in a gallery's strongroom. Only four people were there. Whoever was in the strongroom did it.",
+   "coach": [
+    "Someone besides the culprit is lying, to protect them."
+   ],
+   "slots": [
+    "10–11 p.m."
+   ],
+   "places": {
+    "P0": "strongroom",
+    "P1": "print room",
+    "P2": "loading bay",
+    "P3": "showroom"
+   },
+   "persons": {
+    "A": {
+     "name": "Bell",
+     "role": "Cleaner"
+    },
+    "B": {
+     "name": "Ritz",
+     "role": "Art dealer"
+    },
+    "C": {
+     "name": "Sable",
+     "role": "Ritz's mentor"
+    },
+    "D": {
+     "name": "Gale",
+     "role": "Reporter"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was polishing the showroom floor."
+    },
+    "b1": {
+     "text": "I was in the loading bay, waiting for a delivery."
+    },
+    "b2": {
+     "text": "Bell, the cleaner, was in the loading bay too."
+    },
+    "c1": {
+     "text": "I was in the showroom. Ritz was with me the whole time."
+    },
+    "d1": {
+     "text": "I was doing research in the print room."
+    },
+    "k1": {
+     "text": "Ritz isn't on camera in the showroom between 10 and 11 p.m.",
+     "label": "Showroom camera"
+    },
+    "k2": {
+     "text": "Sable is on camera in the showroom between 10 and 11 p.m.",
+     "label": "Showroom camera, second clip"
+    }
+   },
+   "explanation": "Bell was in the showroom, so Ritz lied about the loading bay. Sable was in the showroom, but Ritz wasn't. A mentor was covering for a student. Beneath the changes, the original list could still be read: a painting, a will, a pearl necklace. Beside each one was the same mark, the letter V."
+  },
+  "5-5": {
+   "title": "Rendezvous at Sea",
+   "intro": "A liner docked in port. Between 8 and 9 p.m., the passenger list vanished from the captain's cabin. Only four people were aboard. Whoever was in the captain's cabin between 8 and 9 did it.",
+   "coach": [
+    "Besides the culprit, one person is honestly mistaken, though right about where they themselves were.",
+    "You'll need two questions. Choose carefully."
+   ],
+   "slots": [
+    "8–9 p.m.",
+    "9–10 p.m."
+   ],
+   "places": {
+    "P0": "captain's cabin",
+    "P1": "deck",
+    "P2": "engine room",
+    "P3": "bar"
+   },
+   "persons": {
+    "A": {
+     "name": "Stone",
+     "role": "Captain"
+    },
+    "B": {
+     "name": "Kurt",
+     "role": "Former engineer"
+    },
+    "C": {
+     "name": "Sayles",
+     "role": "Deckhand"
+    },
+    "D": {
+     "name": "Vince",
+     "role": "Bartender"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was in the bar from 8 to 9."
+    },
+    "a2": {
+     "text": "There were two people in the bar between 8 and 9."
+    },
+    "b1": {
+     "text": "I was drinking in the bar from 8 to 9. Vince was with me."
+    },
+    "b2": {
+     "text": "There were three people in the bar between 8 and 9."
+    },
+    "c1": {
+     "text": "From 8 to 9 I was in the engine room, and Captain Stone was there too. From 9 to 10 I was cleaning the captain's cabin."
+    },
+    "c2": {
+     "text": "Kurt never came to the engine room between 8 and 9."
+    },
+    "d1": {
+     "text": "From 9 to 10 I was out on the deck, getting some air."
+    },
+    "k1": {
+     "text": "Sayles didn't enter the captain's cabin between 8 and 9 p.m.",
+     "label": "Captain's cabin key log"
+    }
+   },
+   "explanation": "Two people were in the bar from 8 to 9, so Kurt, who counted three, lied. Captain Stone was in the bar, not the engine room. Sayles was mistaken, and was in the cabin only later. On the last page of the list was tonight's guest: Vale."
+  },
+  "5-6": {
+   "title": "The Mastermind",
+   "intro": "A mansion on a stormy night. Between 11 p.m. and midnight, the celadon vase was switched in the study. Only five people had gathered. Whoever was in the study is the mastermind behind everything.",
+   "coach": [
+    "Three liars tonight: the mastermind, and two people covering for them.",
+    "Expose all three, then name the mastermind."
+   ],
+   "slots": [
+    "11 p.m.–midnight"
+   ],
+   "places": {
+    "P0": "study",
+    "P1": "dining room",
+    "P2": "greenhouse",
+    "P3": "entrance hall"
+   },
+   "persons": {
+    "A": {
+     "name": "Vale",
+     "role": "Antiques dealer"
+    },
+    "B": {
+     "name": "Thornton",
+     "role": "Vale's shop manager"
+    },
+    "C": {
+     "name": "Hayes",
+     "role": "Guest"
+    },
+    "D": {
+     "name": "Iris",
+     "role": "Heiress"
+    },
+    "E": {
+     "name": "Gale",
+     "role": "Reporter"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was having tea in the dining room. Thornton was with me."
+    },
+    "b1": {
+     "text": "I was in the dining room. Vale was with me the whole time."
+    },
+    "b2": {
+     "text": "Gale never came to the dining room."
+    },
+    "c1": {
+     "text": "I was in the greenhouse, listening to the rain."
+    },
+    "c2": {
+     "text": "Vale? I saw Vale in the dining room."
+    },
+    "d1": {
+     "text": "I was in the entrance hall with Gale."
+    },
+    "d2": {
+     "text": "Vale never came to the dining room."
+    },
+    "e1": {
+     "text": "I was keeping watch in the entrance hall. Iris was there too."
+    },
+    "k1": {
+     "text": "Only one person was in the dining room between 11 p.m. and midnight.",
+     "label": "Dining room teacups"
+    },
+    "k2": {
+     "text": "Hayes was in the greenhouse between 11 p.m. and midnight.",
+     "label": "Greenhouse footprints"
+    },
+    "k3": {
+     "text": "Thornton didn't enter the study between 11 p.m. and midnight.",
+     "label": "Floor outside the study"
+    }
+   },
+   "explanation": "Thornton was alone in the dining room. Vale lied, and so did Thornton and Hayes, covering for Vale. Vale was in the study. The one who always let others do the lying finally had to tell a lie in person. Every line you drew led here."
+  }
+ }
+}

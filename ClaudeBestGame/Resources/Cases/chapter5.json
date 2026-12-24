@@ -1,0 +1,1304 @@
+{
+ "chapter": 5,
+ "title": "黒幕",
+ "cases": [
+  {
+   "id": "5-1",
+   "index": 1,
+   "title": "戻ってきた2人",
+   "intro": "21時台、鑑定事務所の資料室から、青磁の壺の鑑定書が消えた。いたのは5人だけ。美術館の警備員だった大森と、元営業部長の根岸の姿もある。",
+   "coach": [
+    "この事件の嘘つきは2人。ふたりとも犯人。",
+    "最後の章では、事件ごとにルールが変わる。まずルールを確かめよう。"
+   ],
+   "slots": [
+    "21時台"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "資料室"
+    },
+    {
+     "id": "P1",
+     "name": "応接室"
+    },
+    {
+     "id": "P2",
+     "name": "作業室"
+    },
+    {
+     "id": "P3",
+     "name": "屋上"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "大森",
+     "role": "警備員"
+    },
+    {
+     "id": "B",
+     "name": "糸井",
+     "role": "鑑定士"
+    },
+    {
+     "id": "C",
+     "name": "水谷",
+     "role": "助手"
+    },
+    {
+     "id": "D",
+     "name": "根岸",
+     "role": "相談役"
+    },
+    {
+     "id": "E",
+     "name": "風間",
+     "role": "記者"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "屋上を見回っていました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "作業室で壺の写真を調べていました。水谷さんも一緒です。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "B",
+       "other": "C",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "作業室にいました。糸井先生とずっと一緒でした。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "C",
+       "other": "B",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "作業室を見学していたよ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": true,
+     "text": "風間さんも作業室にいたね。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "E",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "e1",
+     "kind": "statement",
+     "speaker": "E",
+     "hidden": false,
+     "text": "屋上で電話をしていました。誰にも会っていません。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "E",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "alone",
+       "person": "E",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "資料室の椅子",
+     "hidden": false,
+     "text": "21時台、資料室に2人いたあとが残っている。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P0",
+       "slot": 0,
+       "n": 2
+      }
+     ]
+    },
+    {
+     "id": "k2",
+     "kind": "clue",
+     "label": "屋上の扉の記録",
+     "hidden": false,
+     "text": "21時台、風間のカードで屋上に出ている。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "E",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    }
+   ],
+   "culprit": "D",
+   "rule": "accomplices",
+   "liars": [
+    "A",
+    "D"
+   ],
+   "explanation": "風間は屋上に1人でいた。「屋上を見回っていた」という大森は嘘。その風間が「作業室にいた」という根岸の話も嘘。かつて別々の事件で捕まった2人が、なぜ手を組んだのか。2人とも「頼まれただけだ」と口をつぐんだ。"
+  },
+  {
+   "id": "5-2",
+   "index": 2,
+   "title": "消された宛先",
+   "intro": "20時台、運送会社の配車室で、壺の届け先の記録が消された。いたのは5人だけ。そのとき配車室にいた1人が犯人。",
+   "coach": [
+    "犯人のほかに、犯人をかばって嘘をつく人がいる。"
+   ],
+   "slots": [
+    "20時台"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "配車室"
+    },
+    {
+     "id": "P1",
+     "name": "倉庫"
+    },
+    {
+     "id": "P2",
+     "name": "食堂"
+    },
+    {
+     "id": "P3",
+     "name": "車庫"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "マコト",
+     "role": "新人運転手"
+    },
+    {
+     "id": "B",
+     "name": "郷田",
+     "role": "整備士"
+    },
+    {
+     "id": "C",
+     "name": "小柳",
+     "role": "仕分け係"
+    },
+    {
+     "id": "D",
+     "name": "カズエ",
+     "role": "ベテラン運転手"
+    },
+    {
+     "id": "E",
+     "name": "江口",
+     "role": "夜間主任"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "倉庫で荷物を積んでました。江口主任も一緒です。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "A",
+       "other": "E",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": true,
+     "text": "カズエさんは倉庫には来てません。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "D",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "車庫で点検だ。カズエさんも一緒だったぞ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "B",
+       "other": "D",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "倉庫で仕分けをしていました。江口さんと一緒でした。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "C",
+       "other": "E",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": true,
+     "text": "マコトさんは倉庫には来ていませんよ。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "A",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "車庫にいたよ。マコトも一緒だった。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "D",
+       "other": "A",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": true,
+     "text": "車庫には3人いたね。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P3",
+       "slot": 0,
+       "n": 3
+      }
+     ]
+    },
+    {
+     "id": "e1",
+     "kind": "statement",
+     "speaker": "E",
+     "hidden": false,
+     "text": "倉庫で伝票を確認していた。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "E",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "車庫の防犯カメラ",
+     "hidden": false,
+     "text": "20時台、マコトは車庫に来ていない。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "A",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k2",
+     "kind": "clue",
+     "label": "配車室の入室記録",
+     "hidden": false,
+     "text": "20時台、小柳は配車室に入っていない。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "C",
+       "place": "P0",
+       "slot": 0
+      }
+     ]
+    }
+   ],
+   "culprit": "A",
+   "rule": "whiteLie",
+   "liars": [
+    "A",
+    "D"
+   ],
+   "scene": {
+    "place": "P0",
+    "slot": 0
+   },
+   "explanation": "マコトは倉庫にも車庫にもいなかった。カズエは、脅されて記録を消した新人をかばった。消された宛先は、復元できた。「古美術商 榊」。"
+  },
+  {
+   "id": "5-3",
+   "index": 3,
+   "title": "榊の店",
+   "intro": "11時台、榊の古美術店の地下室で、帳簿が燃やされた。店にいたのは5人だけ。そのとき地下室にいた1人が犯人。",
+   "coach": [
+    "犯人のほかに、勘違いしている人が1人いる。その人も、自分がいた場所だけは正しい。"
+   ],
+   "slots": [
+    "11時台"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "地下室"
+    },
+    {
+     "id": "P1",
+     "name": "茶室"
+    },
+    {
+     "id": "P2",
+     "name": "中庭"
+    },
+    {
+     "id": "P3",
+     "name": "店先"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "針生",
+     "role": "番頭"
+    },
+    {
+     "id": "B",
+     "name": "緑川",
+     "role": "客"
+    },
+    {
+     "id": "C",
+     "name": "ソラ",
+     "role": "見習い"
+    },
+    {
+     "id": "D",
+     "name": "風間",
+     "role": "記者"
+    },
+    {
+     "id": "E",
+     "name": "榊",
+     "role": "古美術商"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "中庭で植木に水をやっておりました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": true,
+     "text": "中庭には2人おりました。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P2",
+       "slot": 0,
+       "n": 2
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "店先で器を見ていました。ソラさんも一緒でしたよ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "B",
+       "other": "C",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "店先にいました。榊さんは茶室にいました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "E",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": true,
+     "text": "榊さんは店先には来ていません。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "E",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "店先で取材を。ソラさんもいました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "e1",
+     "kind": "statement",
+     "speaker": "E",
+     "hidden": false,
+     "text": "中庭で池の鯉を眺めておりました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "E",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "中庭の飛び石",
+     "hidden": false,
+     "text": "11時台についた足あとは1人分だけ。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P2",
+       "slot": 0,
+       "n": 1
+      }
+     ]
+    }
+   ],
+   "culprit": "A",
+   "rule": "mistake",
+   "liars": [
+    "A",
+    "C"
+   ],
+   "scene": {
+    "place": "P0",
+    "slot": 0
+   },
+   "explanation": "中庭にいたのは1人だけ。「2人いた」という番頭の針生は嘘。ソラの「榊さんは茶室に」は、いつもの習慣からの思い込み。榊の話は本当だった。榊は嘘をつかない。ただ、いつも誰かが榊のために嘘をつく。"
+  },
+  {
+   "id": "5-4",
+   "index": 4,
+   "title": "夜の画廊",
+   "intro": "22時台、画廊の金庫室で、盗品の一覧が書き換えられた。いたのは4人だけ。そのとき金庫室にいた1人が犯人。",
+   "coach": [
+    "犯人のほかに、犯人をかばって嘘をつく人がいる。"
+   ],
+   "slots": [
+    "22時台"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "金庫室"
+    },
+    {
+     "id": "P1",
+     "name": "図録室"
+    },
+    {
+     "id": "P2",
+     "name": "搬入口"
+    },
+    {
+     "id": "P3",
+     "name": "展示室"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "柴田",
+     "role": "清掃員"
+    },
+    {
+     "id": "B",
+     "name": "リツ",
+     "role": "画商"
+    },
+    {
+     "id": "C",
+     "name": "千景",
+     "role": "リツの師匠"
+    },
+    {
+     "id": "D",
+     "name": "風間",
+     "role": "記者"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "展示室の床をみがいていました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "搬入口で荷物を待っていたんだ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": true,
+     "text": "清掃の柴田さんも搬入口にいたよ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "展示室にいたよ。リツとずっと一緒だった。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "C",
+       "other": "B",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "図録室で調べものをしていました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "展示室のカメラ",
+     "hidden": false,
+     "text": "22時台、リツは展示室に映っていない。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "B",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k2",
+     "kind": "clue",
+     "label": "展示室のカメラ・別の映像",
+     "hidden": false,
+     "text": "22時台、千景が展示室に映っている。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    }
+   ],
+   "culprit": "B",
+   "rule": "whiteLie",
+   "liars": [
+    "B",
+    "C"
+   ],
+   "scene": {
+    "place": "P0",
+    "slot": 0
+   },
+   "explanation": "柴田は展示室にいた。搬入口で見たというリツは嘘。千景は展示室にいたが、リツは一緒ではなかった。師匠は弟子をかばったのだ。書き換えられた一覧には、元の筆跡が残っていた。絵画、遺言書、真珠。これまで消えた品の横に、同じ印がある。木へんに神。"
+  },
+  {
+   "id": "5-5",
+   "index": 5,
+   "title": "密会の客船",
+   "intro": "港に泊まる客船。20時台、船長室から乗船名簿が消えた。いたのは4人だけ。20時台に船長室にいた1人が犯人。",
+   "coach": [
+    "犯人のほかに、勘違いしている人が1人いる。その人も、自分がいた場所だけは正しい。",
+    "聞き込みは2回必要。誰に聞くかがすべて。"
+   ],
+   "slots": [
+    "20時台",
+    "21時台"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "船長室"
+    },
+    {
+     "id": "P1",
+     "name": "甲板"
+    },
+    {
+     "id": "P2",
+     "name": "機関室"
+    },
+    {
+     "id": "P3",
+     "name": "バー"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "岩城",
+     "role": "船長"
+    },
+    {
+     "id": "B",
+     "name": "大河",
+     "role": "元機関士"
+    },
+    {
+     "id": "C",
+     "name": "帆高",
+     "role": "甲板員"
+    },
+    {
+     "id": "D",
+     "name": "瀬名",
+     "role": "バーテンダー"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "20時台はバーにいた。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": true,
+     "text": "20時台のバーにいたのは2人だ。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P3",
+       "slot": 0,
+       "n": 2
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "20時台はバーで飲んでたよ。瀬名も一緒だった。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "B",
+       "other": "D",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": true,
+     "text": "20時台のバーには3人いたな。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P3",
+       "slot": 0,
+       "n": 3
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "20時台は機関室にいました。岩城船長もいました。21時台は船長室の掃除です。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P0",
+       "slot": 1
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": true,
+     "text": "20時台、大河さんは機関室には来ていません。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "B",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "21時台は甲板で風に当たっておりました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P1",
+       "slot": 1
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "船長室の鍵の記録",
+     "hidden": false,
+     "text": "20時台、帆高は船長室に入っていない。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "C",
+       "place": "P0",
+       "slot": 0
+      }
+     ]
+    }
+   ],
+   "culprit": "B",
+   "rule": "mistake",
+   "liars": [
+    "B",
+    "C"
+   ],
+   "scene": {
+    "place": "P0",
+    "slot": 0
+   },
+   "explanation": "20時台のバーにいたのは2人。「3人いた」という大河は嘘。船長は機関室ではなくバーにいたので、帆高の話は勘違い。帆高が船長室にいたのは、犯行のあとの21時台だ。名簿の最後のページには、今夜の客の名があった。榊。"
+  },
+  {
+   "id": "5-6",
+   "index": 6,
+   "title": "黒幕",
+   "intro": "嵐の夜の洋館。23時台、書斎で青磁の壺がすり替えられた。集まっていたのは5人だけ。そのとき書斎にいた1人が、すべての事件の黒幕。",
+   "coach": [
+    "今夜の嘘つきは3人。1人は黒幕、2人は黒幕をかばっている。",
+    "3人全員の嘘を見抜いて、最後に黒幕を選ぼう。"
+   ],
+   "slots": [
+    "23時台"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "書斎"
+    },
+    {
+     "id": "P1",
+     "name": "食堂"
+    },
+    {
+     "id": "P2",
+     "name": "温室"
+    },
+    {
+     "id": "P3",
+     "name": "玄関ホール"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "榊",
+     "role": "古美術商"
+    },
+    {
+     "id": "B",
+     "name": "針生",
+     "role": "榊の番頭"
+    },
+    {
+     "id": "C",
+     "name": "早瀬",
+     "role": "客人"
+    },
+    {
+     "id": "D",
+     "name": "アヤネ",
+     "role": "令嬢"
+    },
+    {
+     "id": "E",
+     "name": "風間",
+     "role": "記者"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "食堂で紅茶をいただいておりました。針生も一緒でございます。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "A",
+       "other": "B",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "食堂におりました。榊様とずっと一緒でした。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "B",
+       "other": "A",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": true,
+     "text": "風間様は食堂にはいらしていません。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "E",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "温室にいましたよ。雨の音を聞いていました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": true,
+     "text": "榊さんなら、食堂にいるのを見かけました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "玄関ホールにいたわ。風間さんと一緒よ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "D",
+       "other": "E",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": true,
+     "text": "榊さんは食堂には来ていないわ。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "A",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "e1",
+     "kind": "statement",
+     "speaker": "E",
+     "hidden": false,
+     "text": "玄関ホールで見張っていました。アヤネさんもいました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "E",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "食堂のティーカップ",
+     "hidden": false,
+     "text": "23時台、食堂にいたのは1人だけ。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P1",
+       "slot": 0,
+       "n": 1
+      }
+     ]
+    },
+    {
+     "id": "k2",
+     "kind": "clue",
+     "label": "温室の足あと",
+     "hidden": false,
+     "text": "23時台、早瀬が温室にいた。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k3",
+     "kind": "clue",
+     "label": "書斎前の床",
+     "hidden": false,
+     "text": "23時台、針生は書斎に入っていない。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "B",
+       "place": "P0",
+       "slot": 0
+      }
+     ]
+    }
+   ],
+   "culprit": "A",
+   "rule": "whiteLie",
+   "liars": [
+    "A",
+    "B",
+    "C"
+   ],
+   "scene": {
+    "place": "P0",
+    "slot": 0
+   },
+   "explanation": "食堂にいたのは針生1人だけ。榊も、かばった針生も早瀬も、事実と違うことを言った。書斎にいたのは榊。いつも誰かに嘘をつかせ、自分は本当のことだけを言ってきた人が、最後に自分の口で嘘をついた。線は、ここまでつながっていた。"
+  }
+ ]
+}

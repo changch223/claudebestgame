@@ -1,0 +1,1196 @@
+{
+ "chapter": 3,
+ "title": "白い嘘",
+ "cases": [
+  {
+   "id": "3-1",
+   "index": 1,
+   "title": "割れた花瓶",
+   "intro": "日曜の15時ごろ、客間の花瓶が割れた。家にいたのは4人だけ。そのとき客間にいた1人が犯人。",
+   "coach": [
+    "犯人のほかに、犯人をかばって嘘をつく人がいる。",
+    "2人の嘘を見抜いたら、最後に本当の犯人を選ぼう。"
+   ],
+   "slots": [
+    "15時ごろ"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "客間"
+    },
+    {
+     "id": "P1",
+     "name": "庭"
+    },
+    {
+     "id": "P2",
+     "name": "子ども部屋"
+    },
+    {
+     "id": "P3",
+     "name": "台所"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "ミチル",
+     "role": "母"
+    },
+    {
+     "id": "B",
+     "name": "ナナ",
+     "role": "姉・小学5年"
+    },
+    {
+     "id": "C",
+     "name": "カイ",
+     "role": "弟・小学1年"
+    },
+    {
+     "id": "D",
+     "name": "タケル",
+     "role": "父"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "台所にいたわ。カイも一緒だったのよ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "A",
+       "other": "C",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "子ども部屋で本を読んでた。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P2",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "こ、子ども部屋にいたよ。ナナ姉ちゃんと一緒に。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "C",
+       "other": "B",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "台所で皿を洗ってたよ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": true,
+     "text": "ナナは台所には来なかったな。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "B",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "庭の砂",
+     "hidden": false,
+     "text": "15時ごろ、庭には誰も出ていない。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P1",
+       "slot": 0,
+       "n": 0
+      }
+     ]
+    },
+    {
+     "id": "k2",
+     "kind": "clue",
+     "label": "子ども部屋の座布団",
+     "hidden": false,
+     "text": "15時ごろ、部屋にいたのは1人だけ。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P2",
+       "slot": 0,
+       "n": 1
+      }
+     ]
+    },
+    {
+     "id": "k3",
+     "kind": "clue",
+     "label": "台所の見守りカメラ",
+     "hidden": false,
+     "text": "15時ごろ、カイは台所にいない。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "C",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    }
+   ],
+   "culprit": "C",
+   "rule": "whiteLie",
+   "liars": [
+    "A",
+    "C"
+   ],
+   "scene": {
+    "place": "P0",
+    "slot": 0
+   },
+   "explanation": "子ども部屋にいたのは1人だけ、台所にもカイはいない。カイとミチルの話はどちらも事実と違う。客間にいたのはカイ。ミチルは息子をかばって嘘をついた。"
+  },
+  {
+   "id": "3-2",
+   "index": 2,
+   "title": "へこんだトランペット",
+   "intro": "放課後、楽器庫のトランペットがへこんでいた。学校に残っていたのは4人だけ。放課後に楽器庫にいた1人が犯人。",
+   "coach": [
+    "親友の2人なのに、話が食い違っている。相談する時間がなかったのかも。"
+   ],
+   "slots": [
+    "放課後"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "楽器庫"
+    },
+    {
+     "id": "P1",
+     "name": "屋上"
+    },
+    {
+     "id": "P2",
+     "name": "教室"
+    },
+    {
+     "id": "P3",
+     "name": "体育館"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "アオイ",
+     "role": "吹奏楽部"
+    },
+    {
+     "id": "B",
+     "name": "レン",
+     "role": "アオイの親友"
+    },
+    {
+     "id": "C",
+     "name": "ミサキ",
+     "role": "学級委員"
+    },
+    {
+     "id": "D",
+     "name": "ダイチ",
+     "role": "バスケ部"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "屋上にいました。誰にも会っていません。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "alone",
+       "person": "A",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "体育館にいたよ。アオイも一緒だった。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "B",
+       "other": "A",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "教室で日誌を書いてました。レンくんも一緒です。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "C",
+       "other": "B",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "体育館でシュート練習っす。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": true,
+     "text": "ミサキは体育館には来てないっす。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "C",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "教室の机",
+     "hidden": false,
+     "text": "放課後に使われた席は2人分。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P2",
+       "slot": 0,
+       "n": 2
+      }
+     ]
+    },
+    {
+     "id": "k2",
+     "kind": "clue",
+     "label": "屋上の扉の記録",
+     "hidden": false,
+     "text": "放課後、アオイは屋上に出ていない。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "A",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    }
+   ],
+   "culprit": "A",
+   "rule": "whiteLie",
+   "liars": [
+    "A",
+    "B"
+   ],
+   "scene": {
+    "place": "P0",
+    "slot": 0
+   },
+   "explanation": "アオイは屋上に出ていない。レンは体育館ではなく、ミサキと教室にいた。楽器庫にいたのはアオイ。レンは親友をかばって、一緒にいたことにした。"
+  },
+  {
+   "id": "3-3",
+   "index": 3,
+   "title": "秘伝のたれ",
+   "intro": "14時台、ラーメン店の仕込み部屋で秘伝のたれの壺が倒された。店にいたのは4人だけ。そのとき仕込み部屋にいた1人が犯人。",
+   "coach": [
+    "かばう人の話は、かばわれる人の話とずれることがある。"
+   ],
+   "slots": [
+    "14時台"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "仕込み部屋"
+    },
+    {
+     "id": "P1",
+     "name": "駐輪場"
+    },
+    {
+     "id": "P2",
+     "name": "2階"
+    },
+    {
+     "id": "P3",
+     "name": "客席"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "リョウ",
+     "role": "見習い"
+    },
+    {
+     "id": "B",
+     "name": "ゲン",
+     "role": "常連客"
+    },
+    {
+     "id": "C",
+     "name": "ハナ",
+     "role": "店主"
+    },
+    {
+     "id": "D",
+     "name": "ジュン",
+     "role": "配達員"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "客席を拭いてたっす。ハナさんも一緒だったっす。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "A",
+       "other": "C",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": true,
+     "text": "客席には全部で3人いたっす。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P3",
+       "slot": 0,
+       "n": 3
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "客席で一杯やってたよ。ハナさんも一緒だ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "B",
+       "other": "C",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "2階で帳簿をつけていたよ。リョウも一緒だった。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "C",
+       "other": "A",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": true,
+     "text": "2階にいたのは2人だよ。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P2",
+       "slot": 0,
+       "n": 2
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "駐輪場で荷物を積んでました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "客席の伝票",
+     "hidden": false,
+     "text": "14時台、客席にいたのは2人。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P3",
+       "slot": 0,
+       "n": 2
+      }
+     ]
+    }
+   ],
+   "culprit": "A",
+   "rule": "whiteLie",
+   "liars": [
+    "A",
+    "C"
+   ],
+   "scene": {
+    "place": "P0",
+    "slot": 0
+   },
+   "explanation": "客席にいたのは2人。「3人いた」というリョウは嘘。ゲンはハナが客席にいたと言うから、2階にいたというハナも嘘。仕込み部屋にいたのはリョウで、ハナは弟子をかばった。"
+  },
+  {
+   "id": "3-4",
+   "index": 4,
+   "title": "消えた星図",
+   "intro": "23時台、天文台の資料室から古い星図が持ち出された。天文台にいたのは4人だけ。そのとき資料室にいた1人が犯人。",
+   "coach": [
+    "観測室にいたのは誰？ 1人ずつ確かめよう。"
+   ],
+   "slots": [
+    "23時台"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "資料室"
+    },
+    {
+     "id": "P1",
+     "name": "観測室"
+    },
+    {
+     "id": "P2",
+     "name": "玄関"
+    },
+    {
+     "id": "P3",
+     "name": "仮眠室"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "星野",
+     "role": "台長"
+    },
+    {
+     "id": "B",
+     "name": "カナメ",
+     "role": "研究生"
+    },
+    {
+     "id": "C",
+     "name": "月岡",
+     "role": "技師"
+    },
+    {
+     "id": "D",
+     "name": "遠山",
+     "role": "指導員"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "観測室で土星を見ていました。遠山さんと一緒です。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "A",
+       "other": "D",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "仮眠室にいました。遠山さんも一緒でした。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "B",
+       "other": "D",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "観測室で望遠鏡の調整を。遠山さんも一緒でしたね。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "C",
+       "other": "D",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": true,
+     "text": "カナメさんは観測室には来ていませんよ。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "B",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "観測室にいたよ。カナメも一緒だった。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "D",
+       "other": "B",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": true,
+     "text": "観測室には4人ともいたよ。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P1",
+       "slot": 0,
+       "n": 4
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "観測室の入室記録",
+     "hidden": false,
+     "text": "23時台、月岡のカードで入室。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P1",
+       "slot": 0
+      }
+     ]
+    }
+   ],
+   "culprit": "B",
+   "rule": "whiteLie",
+   "liars": [
+    "B",
+    "D"
+   ],
+   "scene": {
+    "place": "P0",
+    "slot": 0
+   },
+   "explanation": "遠山は星野や月岡と観測室にいた。仮眠室で一緒だったというカナメは嘘。月岡によれば、カナメは観測室にも来ていない。遠山は、星図を見たがっていた教え子をかばった。"
+  },
+  {
+   "id": "3-5",
+   "index": 5,
+   "title": "旅館の掛け軸",
+   "intro": "20時台、温泉旅館の離れで掛け軸が破られた。旅館にいたのは4人だけ。20時台に離れにいた1人が犯人。",
+   "coach": [
+    "時間帯は2つ。犯行は20時台。"
+   ],
+   "slots": [
+    "20時台",
+    "21時台"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "離れ"
+    },
+    {
+     "id": "P1",
+     "name": "帳場"
+    },
+    {
+     "id": "P2",
+     "name": "湯上がり処"
+    },
+    {
+     "id": "P3",
+     "name": "庭"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "菊池",
+     "role": "番頭"
+    },
+    {
+     "id": "B",
+     "name": "白川",
+     "role": "湯治客"
+    },
+    {
+     "id": "C",
+     "name": "ツバサ",
+     "role": "仲居見習い"
+    },
+    {
+     "id": "D",
+     "name": "志乃",
+     "role": "女将"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "20時台は帳場、21時台は庭におりました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P3",
+       "slot": 1
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": true,
+     "text": "20時台、帳場にいたのは1人だけでございます。",
+     "claims": [
+      {
+       "type": "count",
+       "place": "P1",
+       "slot": 0,
+       "n": 1
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "20時台は湯上がり処で、女将の志乃さんと一緒でした。21時台は帳場にいました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "B",
+       "other": "D",
+       "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P1",
+       "slot": 1
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "20時台は帳場にいました。菊池さんと一緒です。21時台は湯上がり処です。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "C",
+       "other": "A",
+       "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P2",
+       "slot": 1
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": true,
+     "text": "21時台、菊池さんは湯上がり処には来ていません。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "A",
+       "place": "P2",
+       "slot": 1
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "20時台は帳場におりました。ツバサも一緒でしたよ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "D",
+       "other": "C",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "離れの渡り廊下",
+     "hidden": false,
+     "text": "20時台、白川は離れにいない。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "B",
+       "place": "P0",
+       "slot": 0
+      }
+     ]
+    }
+   ],
+   "culprit": "C",
+   "rule": "whiteLie",
+   "liars": [
+    "C",
+    "D"
+   ],
+   "scene": {
+    "place": "P0",
+    "slot": 0
+   },
+   "explanation": "20時台の帳場にいたのは菊池1人だけ。ツバサの話も志乃の話も事実と違う。その時間、志乃は白川と湯上がり処にいた。離れにいたのはツバサ。志乃は見習いをかばった。"
+  },
+  {
+   "id": "3-6",
+   "index": 6,
+   "title": "式の前夜の指輪",
+   "intro": "結婚式の前夜、19時台。控室から指輪が消えた。会場にいたのは5人だけ。そのとき控室にいた1人が犯人。",
+   "coach": [
+    "嘘の理由は、悪意だけじゃない。"
+   ],
+   "slots": [
+    "19時台"
+   ],
+   "places": [
+    {
+     "id": "P0",
+     "name": "控室"
+    },
+    {
+     "id": "P1",
+     "name": "礼拝堂"
+    },
+    {
+     "id": "P2",
+     "name": "厨房"
+    },
+    {
+     "id": "P3",
+     "name": "庭園"
+    }
+   ],
+   "persons": [
+    {
+     "id": "A",
+     "name": "榊",
+     "role": "古美術商・招待客"
+    },
+    {
+     "id": "B",
+     "name": "ノゾミ",
+     "role": "新婦"
+    },
+    {
+     "id": "C",
+     "name": "大谷",
+     "role": "料理人"
+    },
+    {
+     "id": "D",
+     "name": "三浦",
+     "role": "司会者"
+    },
+    {
+     "id": "E",
+     "name": "ヒカリ",
+     "role": "新婦の姉"
+    }
+   ],
+   "items": [
+    {
+     "id": "a1",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": false,
+     "text": "庭園を散歩しておりました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "kind": "statement",
+     "speaker": "A",
+     "hidden": true,
+     "text": "新婦のノゾミさんは、庭園にはいらしていませんね。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "B",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "b1",
+     "kind": "statement",
+     "speaker": "B",
+     "hidden": false,
+     "text": "庭園で、ひと息ついていました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "c1",
+     "kind": "statement",
+     "speaker": "C",
+     "hidden": false,
+     "text": "厨房でケーキの仕上げです。誰にも会ってません。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P2",
+       "slot": 0
+      },
+      {
+       "type": "alone",
+       "person": "C",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d1",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": false,
+     "text": "庭園で挨拶の練習をしていました。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "kind": "statement",
+     "speaker": "D",
+     "hidden": true,
+     "text": "ヒカリさんを庭園で見かけましたよ。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "E",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "e1",
+     "kind": "statement",
+     "speaker": "E",
+     "hidden": false,
+     "text": "礼拝堂にいたわ。ノゾミとずっと一緒だった。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "E",
+       "place": "P1",
+       "slot": 0
+      },
+      {
+       "type": "together",
+       "person": "E",
+       "other": "B",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k1",
+     "kind": "clue",
+     "label": "庭園の来客名簿",
+     "hidden": false,
+     "text": "19時台、榊が庭園にいた。",
+     "claims": [
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P3",
+       "slot": 0
+      }
+     ]
+    },
+    {
+     "id": "k2",
+     "kind": "clue",
+     "label": "控室の廊下のカメラ",
+     "hidden": false,
+     "text": "19時台、三浦は控室にいない。",
+     "claims": [
+      {
+       "type": "notAt",
+       "person": "D",
+       "place": "P0",
+       "slot": 0
+      }
+     ]
+    }
+   ],
+   "culprit": "B",
+   "rule": "whiteLie",
+   "liars": [
+    "B",
+    "E"
+   ],
+   "scene": {
+    "place": "P0",
+    "slot": 0
+   },
+   "explanation": "ノゾミは庭園に来ていない。ヒカリは礼拝堂ではなく庭園にいた。控室にいたのは新婦のノゾミ自身。亡き祖母の指輪に替えたくて、本来の指輪を隠したのだ。姉のヒカリは、それを知ってかばった。"
+  }
+ ]
+}

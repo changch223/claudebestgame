@@ -63,8 +63,16 @@ nonisolated struct CaseFile: Codable, Hashable, Sendable, Identifiable {
     var items: [Item]
     var culprit: String
     var explanation: String
+    var rule: CaseRule
+    /// 事実と違う証言をする人の全員（犯人を含む）
+    var liars: [String]
+    var scene: CrimeScene?
 
-    init(id: String, index: Int, title: String, intro: String, coach: [String] = [], slots: [String], places: [Place], persons: [Person], items: [Item], culprit: String, explanation: String) {
+    init(id: String, index: Int, title: String, intro: String, coach: [String] = [], slots: [String], places: [Place], persons: [Person], items: [Item], culprit: String, explanation: String,
+         rule: CaseRule = .single, liars: [String]? = nil, scene: CrimeScene? = nil) {
+        self.rule = rule
+        self.liars = liars ?? [culprit]
+        self.scene = scene
         self.id = id
         self.index = index
         self.title = title
@@ -91,6 +99,9 @@ nonisolated struct CaseFile: Codable, Hashable, Sendable, Identifiable {
         items = try c.decode([Item].self, forKey: .items)
         culprit = try c.decode(String.self, forKey: .culprit)
         explanation = try c.decode(String.self, forKey: .explanation)
+        rule = try c.decodeIfPresent(CaseRule.self, forKey: .rule) ?? .single
+        liars = try c.decodeIfPresent([String].self, forKey: .liars) ?? [culprit]
+        scene = try c.decodeIfPresent(CrimeScene.self, forKey: .scene)
     }
 
     func person(_ id: String?) -> Person? { persons.first { $0.id == id } }
@@ -100,5 +111,10 @@ nonisolated struct CaseFile: Codable, Hashable, Sendable, Identifiable {
     /// 犯人の statement か
     func isCulpritStatement(_ item: Item) -> Bool {
         item.kind == .statement && item.speaker == culprit
+    }
+
+    /// 事実と違うことを言う人の statement か
+    func isLiarStatement(_ item: Item) -> Bool {
+        item.kind == .statement && liars.contains(item.speaker ?? "")
     }
 }

@@ -1,0 +1,363 @@
+{
+ "chapter": 2,
+ "title": "Accomplices",
+ "cases": {
+  "2-1": {
+   "title": "The Midnight Fridge",
+   "intro": "Around 11 p.m., two puddings vanished from the kitchen fridge. Only three people were home.",
+   "coach": [
+    "This chapter has two liars, and both of them did it.",
+    "One lie isn't enough. Find a contradiction for each of them."
+   ],
+   "slots": [
+    "Around 11 p.m."
+   ],
+   "places": {
+    "P0": "kitchen",
+    "P1": "front hall",
+    "P2": "living room",
+    "P3": "bedroom"
+   },
+   "persons": {
+    "A": {
+     "name": "Owen",
+     "role": "Brother, 14"
+    },
+    "B": {
+     "name": "Sadie",
+     "role": "Sister, 12"
+    },
+    "C": {
+     "name": "Nana",
+     "role": "Grandmother"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was in the bedroom. Already under the covers."
+    },
+    "b1": {
+     "text": "I was in the bedroom, fast asleep."
+    },
+    "c1": {
+     "text": "I was knitting in the living room. Didn't see a soul."
+    },
+    "k1": {
+     "text": "All cold around 11 p.m. Nobody was in the bedroom.",
+     "label": "Bedroom futons"
+    }
+   },
+   "explanation": "Nobody was in the bedroom, yet Owen and Sadie both said they were there. Two puddings, two liars."
+  },
+  "2-2": {
+   "title": "The Café Takings",
+   "intro": "After closing, between 9 and 10 p.m., the day's takings vanished from the café office. Only four people were there.",
+   "coach": [
+    "Evidence tells you where people were, or how many. Check it against each statement."
+   ],
+   "slots": [
+    "9–10 p.m."
+   ],
+   "places": {
+    "P0": "office",
+    "P1": "kitchen",
+    "P2": "stockroom",
+    "P3": "terrace"
+   },
+   "persons": {
+    "A": {
+     "name": "Mills",
+     "role": "Manager"
+    },
+    "B": {
+     "name": "Holt",
+     "role": "Cook"
+    },
+    "C": {
+     "name": "Chase",
+     "role": "Server"
+    },
+    "D": {
+     "name": "Iggy",
+     "role": "Barista"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was counting stock in the stockroom. I didn't see anyone."
+    },
+    "b1": {
+     "text": "Prepping in the kitchen. Didn't see anybody."
+    },
+    "c1": {
+     "text": "I was clearing the terrace. Mills was with me."
+    },
+    "c2": {
+     "text": "Iggy? Never came out to the terrace."
+    },
+    "d1": {
+     "text": "I was in the stockroom, weighing beans."
+    },
+    "d2": {
+     "text": "Holt never came to the stockroom."
+    },
+    "k1": {
+     "text": "Entered with Mills's card between 9 and 10 p.m.",
+     "label": "Stockroom entry log"
+    },
+    "k2": {
+     "text": "Shoe prints from two people, left between 9 and 10 p.m.",
+     "label": "Office floor"
+    }
+   },
+   "explanation": "Mills was alone in the stockroom. So Chase wasn't with Mills on the terrace, and Iggy wasn't in the stockroom. The two sets of prints are theirs."
+  },
+  "2-3": {
+   "title": "The Missing Crown",
+   "intro": "The night before the show, between 9 and 10 p.m., the prop crown vanished from the wardrobe room. Only four people were in the theater.",
+   "coach": [
+    "Partners who cover for each other often say too much."
+   ],
+   "slots": [
+    "9–10 p.m."
+   ],
+   "places": {
+    "P0": "wardrobe room",
+    "P1": "dressing room",
+    "P2": "auditorium",
+    "P3": "stage"
+   },
+   "persons": {
+    "A": {
+     "name": "Knight",
+     "role": "Lead actor"
+    },
+    "B": {
+     "name": "South",
+     "role": "Lighting"
+    },
+    "C": {
+     "name": "Odell",
+     "role": "Set builder"
+    },
+    "D": {
+     "name": "Dane",
+     "role": "Assistant director"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was in the dressing room, reading my script."
+    },
+    "a2": {
+     "text": "Oh, Dane? I saw Dane in the dressing room."
+    },
+    "b1": {
+     "text": "I was fixing lights on the stage. Odell was with me."
+    },
+    "c1": {
+     "text": "Hammering away on the stage. South was with me the whole time."
+    },
+    "c2": {
+     "text": "There were just two people on the stage."
+    },
+    "d1": {
+     "text": "I was in the dressing room going over the cues. I didn't see anyone."
+    },
+    "d2": {
+     "text": "There was only one person in the dressing room."
+    },
+    "k1": {
+     "text": "Dane never came to the dressing room between 9 and 10 p.m.",
+     "label": "Camera outside the dressing room"
+    }
+   },
+   "explanation": "The camera shows Dane never came to the dressing room. Dane lied about being there, and Knight lied by claiming to have seen Dane there."
+  },
+  "2-4": {
+   "title": "The Ski Lodge Trophy",
+   "intro": "A blizzard, between 8 and 9 p.m. The champion's trophy vanished from the lodge's display room. Only four people were staying there.",
+   "coach": [
+    "Two people are using the same person as an alibi. Where was that person?"
+   ],
+   "slots": [
+    "8–9 p.m."
+   ],
+   "places": {
+    "P0": "display room",
+    "P1": "main hall",
+    "P2": "drying room",
+    "P3": "dining room"
+   },
+   "persons": {
+    "A": {
+     "name": "Frost",
+     "role": "Lodge owner"
+    },
+    "B": {
+     "name": "Birch",
+     "role": "Ski racer"
+    },
+    "C": {
+     "name": "Nolan",
+     "role": "Coach"
+    },
+    "D": {
+     "name": "Ansel",
+     "role": "Photographer"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was tending the fire in the main hall."
+    },
+    "b1": {
+     "text": "Drying my boots in the drying room. Ansel was with me."
+    },
+    "c1": {
+     "text": "I was in the dining room, with Ansel."
+    },
+    "d1": {
+     "text": "I was sorting photos in the dining room."
+    },
+    "d2": {
+     "text": "Nolan? Never came to the dining room."
+    },
+    "k1": {
+     "text": "Melted snow from two people, left between 8 and 9 p.m.",
+     "label": "Display room floor"
+    }
+   },
+   "explanation": "Ansel was in the dining room, so Birch's drying-room story is false. And Ansel says Nolan never came to the dining room, so Nolan lied too. That matches the two people in the display room."
+  },
+  "2-5": {
+   "title": "The Hotel Vault",
+   "intro": "Between 8 and 9 p.m., jewels vanished from a grand hotel's vault. We asked about that hour and the next. Only four people were involved.",
+   "coach": [
+    "Watch the hours. Being together afterward isn't an alibi."
+   ],
+   "slots": [
+    "8–9 p.m.",
+    "9–10 p.m."
+   ],
+   "places": {
+    "P0": "vault",
+    "P1": "lobby",
+    "P2": "kitchen",
+    "P3": "lounge"
+   },
+   "persons": {
+    "A": {
+     "name": "Archer",
+     "role": "Hotel manager"
+    },
+    "B": {
+     "name": "Sutton",
+     "role": "Pianist"
+    },
+    "C": {
+     "name": "Tully",
+     "role": "Head chef"
+    },
+    "D": {
+     "name": "Rivers",
+     "role": "Guest"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "From 8 to 9 I was in the lounge, with Tully."
+    },
+    "b1": {
+     "text": "I was in the lounge from 8 to 9, and from 9 to 10 as well. From 9 to 10, Archer was with me."
+    },
+    "b2": {
+     "text": "Rivers never came to the lounge between 8 and 9."
+    },
+    "c1": {
+     "text": "From 8 to 9 I was in the kitchen. I don't leave a lit stove."
+    },
+    "c2": {
+     "text": "Archer? Never came to the kitchen between 8 and 9."
+    },
+    "d1": {
+     "text": "From 8 to 9 I was in the lounge with Sutton."
+    },
+    "d2": {
+     "text": "There were only two people in the lounge between 8 and 9."
+    },
+    "k1": {
+     "text": "Two people were inside between 8 and 9 p.m.",
+     "label": "Vault door log"
+    }
+   },
+   "explanation": "Tully was in the kitchen from 8 to 9, so Archer lied about being with Tully in the lounge. Sutton says Rivers never came to the lounge that hour, so Rivers lied too. Archer really was with Sutton later, but only after the crime."
+  },
+  "2-6": {
+   "title": "The Night Before the Auction",
+   "intro": "The night before an auction, between 10 and 11 p.m., the star lot, a celadon vase, vanished from the storeroom. Only five people were still there.",
+   "coach": [
+    "Five people this time, and too many of them say they were in the auction hall."
+   ],
+   "slots": [
+    "10–11 p.m."
+   ],
+   "places": {
+    "P0": "storeroom",
+    "P1": "front desk",
+    "P2": "courtyard",
+    "P3": "auction hall"
+   },
+   "persons": {
+    "A": {
+     "name": "Vale",
+     "role": "Antiques dealer"
+    },
+    "B": {
+     "name": "Blackwood",
+     "role": "Auctioneer"
+    },
+    "C": {
+     "name": "Ashby",
+     "role": "Clerk"
+    },
+    "D": {
+     "name": "Winters",
+     "role": "Porter"
+    },
+    "E": {
+     "name": "Thorne",
+     "role": "Collector"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was at the front desk, leafing through the catalog."
+    },
+    "b1": {
+     "text": "I was rehearsing in the auction hall. Ashby was with me."
+    },
+    "b2": {
+     "text": "There were three people in the hall in all."
+    },
+    "c1": {
+     "text": "I was laying out the bidding cards in the auction hall."
+    },
+    "c2": {
+     "text": "Winters never came to the auction hall."
+    },
+    "d1": {
+     "text": "I was moving chairs in the auction hall, with Ashby."
+    },
+    "e1": {
+     "text": "I was having a look around the auction hall."
+    },
+    "k1": {
+     "text": "Two people were in the hall between 10 and 11 p.m.",
+     "label": "Hall people counter"
+    }
+   },
+   "explanation": "Only two people were in the hall, so Blackwood, who counted three, lied. Ashby says Winters never came in. The two in the hall were Ashby and Thorne; Blackwood and Winters took the vase. Vale, the antiques dealer at the front desk, seemed oddly unsurprised."
+  }
+ }
+}

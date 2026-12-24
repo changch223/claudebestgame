@@ -1,0 +1,379 @@
+{
+ "chapter": 3,
+ "title": "White Lies",
+ "cases": {
+  "3-1": {
+   "title": "The Broken Vase",
+   "intro": "Around 3 on Sunday, the vase in the guest room was broken. Only four people were home. Whoever was in the guest room at the time did it.",
+   "coach": [
+    "Someone else is lying to protect the culprit.",
+    "Expose both lies, then decide who really did it."
+   ],
+   "slots": [
+    "Around 3 p.m."
+   ],
+   "places": {
+    "P0": "guest room",
+    "P1": "yard",
+    "P2": "kids' room",
+    "P3": "kitchen"
+   },
+   "persons": {
+    "A": {
+     "name": "Mabel",
+     "role": "Mother"
+    },
+    "B": {
+     "name": "Nina",
+     "role": "Sister, 11"
+    },
+    "C": {
+     "name": "Kai",
+     "role": "Brother, 7"
+    },
+    "D": {
+     "name": "Theo",
+     "role": "Father"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was in the kitchen, and Kai was with me."
+    },
+    "b1": {
+     "text": "I was reading in the kids' room."
+    },
+    "c1": {
+     "text": "I-I was in the kids' room. With Nina."
+    },
+    "d1": {
+     "text": "I was washing dishes in the kitchen."
+    },
+    "d2": {
+     "text": "Nina didn't come into the kitchen."
+    },
+    "k1": {
+     "text": "Nobody was in the yard around 3 p.m.",
+     "label": "Sand in the yard"
+    },
+    "k2": {
+     "text": "Only one person was in the room around 3 p.m.",
+     "label": "Cushions in the kids' room"
+    },
+    "k3": {
+     "text": "Kai wasn't in the kitchen around 3 p.m.",
+     "label": "Kitchen camera"
+    }
+   },
+   "explanation": "Only one person was in the kids' room, and Kai wasn't in the kitchen either. Both Kai's and Mabel's stories are false. Kai was in the guest room, and Mabel lied to protect her child."
+  },
+  "3-2": {
+   "title": "The Dented Trumpet",
+   "intro": "After school, a trumpet in the instrument room was found dented. Only four students were still there. Whoever was in the instrument room did it.",
+   "coach": [
+    "Best friends, yet their stories don't match. Maybe they had no time to agree on one."
+   ],
+   "slots": [
+    "After school"
+   ],
+   "places": {
+    "P0": "instrument room",
+    "P1": "rooftop",
+    "P2": "classroom",
+    "P3": "gym"
+   },
+   "persons": {
+    "A": {
+     "name": "Avery",
+     "role": "Brass band"
+    },
+    "B": {
+     "name": "Remy",
+     "role": "Avery's best friend"
+    },
+    "C": {
+     "name": "Morgan",
+     "role": "Class rep"
+    },
+    "D": {
+     "name": "Dex",
+     "role": "Basketball team"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was on the rooftop. I didn't see anyone."
+    },
+    "b1": {
+     "text": "I was in the gym. Avery was with me."
+    },
+    "c1": {
+     "text": "I was in the classroom writing up the log. Remy was with me."
+    },
+    "d1": {
+     "text": "I was in the gym, practicing my shot."
+    },
+    "d2": {
+     "text": "Morgan never came to the gym."
+    },
+    "k1": {
+     "text": "Two people were in the classroom after school.",
+     "label": "Classroom desks"
+    },
+    "k2": {
+     "text": "Avery didn't go up to the rooftop after school.",
+     "label": "Rooftop door log"
+    }
+   },
+   "explanation": "Avery never went to the rooftop. Remy wasn't in the gym but in the classroom with Morgan. Avery was in the instrument room, and Remy made up an alibi for a best friend."
+  },
+  "3-3": {
+   "title": "The Secret Sauce",
+   "intro": "Between 2 and 3 p.m., the crock of secret sauce was knocked over in a ramen shop's prep room. Only four people were in. Whoever was in the prep room did it.",
+   "coach": [
+    "A cover story doesn't always match the story it's meant to cover."
+   ],
+   "slots": [
+    "2–3 p.m."
+   ],
+   "places": {
+    "P0": "prep room",
+    "P1": "bike rack",
+    "P2": "upstairs room",
+    "P3": "dining area"
+   },
+   "persons": {
+    "A": {
+     "name": "Rory",
+     "role": "Apprentice"
+    },
+    "B": {
+     "name": "Gene",
+     "role": "Regular"
+    },
+    "C": {
+     "name": "Hana",
+     "role": "Owner"
+    },
+    "D": {
+     "name": "June",
+     "role": "Courier"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was wiping tables in the dining area. Hana was with me."
+    },
+    "a2": {
+     "text": "There were three people in the dining area altogether."
+    },
+    "b1": {
+     "text": "I was in the dining area with my bowl. Hana was with me."
+    },
+    "c1": {
+     "text": "I was upstairs doing the books. Rory was with me."
+    },
+    "c2": {
+     "text": "There were two of us upstairs."
+    },
+    "d1": {
+     "text": "I was loading up at the bike rack."
+    },
+    "k1": {
+     "text": "Two people were in the dining area between 2 and 3 p.m.",
+     "label": "Dining area tab"
+    }
+   },
+   "explanation": "Two people were in the dining area, so Rory's count of three is false. Gene was there with Hana, so Hana wasn't upstairs. Rory was in the prep room, and Hana was covering for an apprentice."
+  },
+  "3-4": {
+   "title": "The Missing Star Chart",
+   "intro": "Between 11 p.m. and midnight, an old star chart was taken from an observatory's archive. Only four people were there. Whoever was in the archive did it.",
+   "coach": [
+    "Who was really in the dome? Check them one by one."
+   ],
+   "slots": [
+    "11 p.m.–midnight"
+   ],
+   "places": {
+    "P0": "archive",
+    "P1": "dome",
+    "P2": "entrance",
+    "P3": "nap room"
+   },
+   "persons": {
+    "A": {
+     "name": "Starling",
+     "role": "Director"
+    },
+    "B": {
+     "name": "Kit",
+     "role": "Research student"
+    },
+    "C": {
+     "name": "Moon",
+     "role": "Engineer"
+    },
+    "D": {
+     "name": "Hill",
+     "role": "Mentor"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was in the dome watching Saturn, with Hill."
+    },
+    "b1": {
+     "text": "I was in the nap room. Hill was with me."
+    },
+    "c1": {
+     "text": "I was adjusting the telescope in the dome. Hill was with me."
+    },
+    "c2": {
+     "text": "Kit never came to the dome."
+    },
+    "d1": {
+     "text": "I was in the dome. Kit was with me."
+    },
+    "d2": {
+     "text": "All four of us were in the dome."
+    },
+    "k1": {
+     "text": "Entered with Moon's card between 11 p.m. and midnight.",
+     "label": "Dome entry log"
+    }
+   },
+   "explanation": "Hill was in the dome with Starling and Moon, so Kit's nap-room story is false. Moon says Kit never came to the dome either. Hill was protecting a student who longed to see that chart."
+  },
+  "3-5": {
+   "title": "The Inn's Hanging Scroll",
+   "intro": "Between 8 and 9 p.m., a hanging scroll was torn in the annex of a hot-spring inn. Only four people were there. Whoever was in the annex between 8 and 9 did it.",
+   "coach": [
+    "Two time slots again. The scroll was torn between 8 and 9."
+   ],
+   "slots": [
+    "8–9 p.m.",
+    "9–10 p.m."
+   ],
+   "places": {
+    "P0": "annex",
+    "P1": "front office",
+    "P2": "bath lounge",
+    "P3": "garden"
+   },
+   "persons": {
+    "A": {
+     "name": "Keats",
+     "role": "Clerk"
+    },
+    "B": {
+     "name": "Brooke",
+     "role": "Guest"
+    },
+    "C": {
+     "name": "Wren",
+     "role": "Trainee"
+    },
+    "D": {
+     "name": "Sharon",
+     "role": "Innkeeper"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was in the front office from 8 to 9, and in the garden from 9 to 10."
+    },
+    "a2": {
+     "text": "Only one person was in the front office between 8 and 9."
+    },
+    "b1": {
+     "text": "From 8 to 9 I was in the bath lounge with Sharon, the innkeeper. From 9 to 10 I was in the front office."
+    },
+    "c1": {
+     "text": "From 8 to 9 I was in the front office with Keats. From 9 to 10, the bath lounge."
+    },
+    "c2": {
+     "text": "Keats didn't come to the bath lounge between 9 and 10."
+    },
+    "d1": {
+     "text": "From 8 to 9 I was in the front office. Wren was with me."
+    },
+    "k1": {
+     "text": "Brooke wasn't in the annex between 8 and 9 p.m.",
+     "label": "Annex walkway camera"
+    }
+   },
+   "explanation": "Keats was the only one in the front office from 8 to 9, so both Wren and Sharon were lying. Sharon was in the bath lounge with Brooke. Wren was in the annex, and Sharon was protecting a trainee."
+  },
+  "3-6": {
+   "title": "The Ring Before the Wedding",
+   "intro": "The evening before a wedding, between 7 and 8 p.m., the ring vanished from the dressing room. Only five people were at the venue. Whoever was in the dressing room did it.",
+   "coach": [
+    "Not every lie comes from malice."
+   ],
+   "slots": [
+    "7–8 p.m."
+   ],
+   "places": {
+    "P0": "dressing room",
+    "P1": "chapel",
+    "P2": "kitchen",
+    "P3": "garden"
+   },
+   "persons": {
+    "A": {
+     "name": "Vale",
+     "role": "Antiques dealer, guest"
+    },
+    "B": {
+     "name": "Hope",
+     "role": "Bride"
+    },
+    "C": {
+     "name": "Otis",
+     "role": "Chef"
+    },
+    "D": {
+     "name": "Miller",
+     "role": "Host"
+    },
+    "E": {
+     "name": "Dawn",
+     "role": "Bride's sister"
+    }
+   },
+   "items": {
+    "a1": {
+     "text": "I was strolling in the garden."
+    },
+    "a2": {
+     "text": "Hope, the bride, never came to the garden."
+    },
+    "b1": {
+     "text": "I was in the garden, catching my breath."
+    },
+    "c1": {
+     "text": "I was finishing the cake in the kitchen. I didn't see anyone."
+    },
+    "d1": {
+     "text": "I was in the garden, rehearsing my speech."
+    },
+    "d2": {
+     "text": "I saw Dawn in the garden."
+    },
+    "e1": {
+     "text": "I was in the chapel. Hope was with me the whole time."
+    },
+    "k1": {
+     "text": "Vale was in the garden between 7 and 8 p.m.",
+     "label": "Garden guest list"
+    },
+    "k2": {
+     "text": "Miller wasn't in the dressing room between 7 and 8 p.m.",
+     "label": "Dressing room corridor camera"
+    }
+   },
+   "explanation": "Hope never came to the garden, and Dawn was in the garden, not the chapel. It was the bride herself in the dressing room. She wanted to wear her late grandmother's ring, so she hid the other one. Her sister knew, and covered for her."
+  }
+ }
+}
