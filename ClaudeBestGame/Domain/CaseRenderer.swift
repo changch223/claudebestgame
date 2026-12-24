@@ -1,10 +1,5 @@
 import Foundation
 
-/// 事件の文章の言語。日本語以外の端末はすべて英語。
-nonisolated enum CaseLanguage: String, Sendable {
-    case ja, en
-}
-
 /// 言語非依存の DailyLogic から、人物名・場所名・証言・証拠・解説の文章を作る。乱数は使わない。
 nonisolated struct CaseRenderer: Sendable {
     var language: CaseLanguage = .ja

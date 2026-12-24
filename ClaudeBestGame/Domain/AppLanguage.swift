@@ -1,5 +1,10 @@
 import Foundation
 
+/// 事件の文章の言語。日本語以外の端末はすべて英語。
+nonisolated enum CaseLanguage: String, Sendable {
+    case ja, en
+}
+
 private final class LanguageBundleToken {}
 
 /// アプリの表示言語。日本語端末なら日本語、それ以外はすべて英語。
