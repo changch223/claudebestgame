@@ -74,20 +74,38 @@ struct RuledLines: View {
     }
 }
 
-// MARK: - アバター
+// MARK: - 顔の周り
 
-struct AvatarView: View {
-    let name: String
+/// 丸に切り抜いた顔（一覧や引用の小さい表示）
+struct FaceBadge: View {
+    let spec: FaceSpec
+    var mood: FaceMood = .calm
     var size: CGFloat = 40
+
     var body: some View {
-        Text(String(name.prefix(1)))
-            .font(.system(size: size * 0.46, weight: .heavy))
-            .foregroundStyle(Color.sheet)
+        FaceView(spec: spec, mood: mood)
+            .frame(width: size * 1.08, height: size * 1.35)
+            .offset(y: size * 0.12)
             .frame(width: size, height: size)
-            .background(Circle().fill(Color.ink))
+            .background(Color.night)
+            .clipShape(Circle())
             .accessibilityHidden(true)
     }
 }
+
+extension ShapeStyle where Self == Color {
+    /// 顔の後ろの夜の色（明暗で変えない）
+    static var night: Color { Color(light: 0x232B40, dark: 0x232B40) }
+}
+
+extension CaseFile {
+    func face(_ personID: String) -> FaceSpec {
+        guard let i = persons.firstIndex(where: { $0.id == personID }) else { return FaceSpec(name: personID) }
+        return faces[i]
+    }
+}
+
+// MARK: - 証拠アイコン
 
 /// 証拠のアイコン枠（点線の角丸）
 struct ClueIconBox: View {
@@ -122,21 +140,29 @@ struct ClueIconBox: View {
 struct StampView: View {
     let text: String
     var color: Color = .shu
+    var size: CGFloat = 76
     @State private var landed = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
             Circle().strokeBorder(color, lineWidth: 3)
             Circle().strokeBorder(color, lineWidth: 1).padding(5)
             Text(text)
-                .font(.system(size: text.count > 2 ? 16 : 22, weight: .black))
+                .font(.system(size: size * (text.count > 4 ? 0.19 : (text.count > 2 ? 0.21 : 0.29)), weight: .black))
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.6)
+                .padding(.horizontal, 7)
                 .foregroundStyle(color)
         }
-        .frame(width: 76, height: 76)
+        .frame(width: size, height: size)
+        .background(Circle().fill(Color.sheet.opacity(0.88)))
         .rotationEffect(.degrees(-14))
-        .scaleEffect(landed ? 1.0 : 1.8)
-        .opacity(landed ? 0.92 : 0)
+        .scaleEffect(landed || reduceMotion ? 1.0 : 1.8)
+        .opacity(landed || reduceMotion ? 0.95 : 0)
         .onAppear {
+            guard !reduceMotion else { return }
             withAnimation(.spring(response: 0.32, dampingFraction: 0.45)) { landed = true }
         }
         .accessibilityLabel(text)
@@ -156,9 +182,10 @@ struct ShakeEffect: GeometryEffect {
 // MARK: - 汎用
 
 struct PressableStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
             .opacity(configuration.isPressed ? 0.85 : 1)
             .animation(.spring(response: 0.25, dampingFraction: 0.6), value: configuration.isPressed)
     }
@@ -166,6 +193,7 @@ struct PressableStyle: ButtonStyle {
 
 struct PrimaryButtonStyle: ButtonStyle {
     var filled = true
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .font(.system(.body, weight: .bold))
@@ -178,7 +206,7 @@ struct PrimaryButtonStyle: ButtonStyle {
             .overlay(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .strokeBorder(Color.shu, lineWidth: filled ? 0 : 1.5))
-            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.97 : 1)
             .animation(.spring(response: 0.25, dampingFraction: 0.6), value: configuration.isPressed)
     }
 }
@@ -202,4 +230,10 @@ struct StarsView: View {
 
 enum SettingsKey {
     static let haptics = "hapticsEnabled"
+    static let sound = "soundEnabled"
+    static let reminder = "reminderEnabled"
+    static let reminderMinutes = "reminderMinutes"
+    static let gameCenter = "gameCenterEnabled"
+    /// 初回起動の処理を済ませたか
+    static let didFirstLaunch = "didFirstLaunch"
 }

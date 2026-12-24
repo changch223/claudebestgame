@@ -9,6 +9,8 @@ nonisolated struct Person: Codable, Hashable, Sendable, Identifiable {
     var id: String
     var name: String
     var role: String
+    /// 本編だけの顔の指定。日替わり・作った事件は nil（名前と役職から決める）
+    var face: FaceSpec? = nil
 }
 
 nonisolated enum ItemKind: String, Codable, Sendable {
@@ -116,5 +118,13 @@ nonisolated struct CaseFile: Codable, Hashable, Sendable, Identifiable {
     /// 事実と違うことを言う人の statement か
     func isLiarStatement(_ item: Item) -> Bool {
         item.kind == .statement && liars.contains(item.speaker ?? "")
+    }
+}
+
+nonisolated extension CaseFile {
+    /// persons と同じ順。全員に指定があればそれを使う
+    var faces: [FaceSpec] {
+        let given = persons.compactMap(\.face)
+        return given.count == persons.count ? given : FaceSpec.cast(persons.map { ($0.name, $0.role) })
     }
 }

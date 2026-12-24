@@ -11,9 +11,9 @@ struct DailyRecordView: View {
 
     private var record: DailyResult? { dailyResults.first { $0.dateKey == dateKey } }
 
+    /// 過去の事件には連続日数を出さない
     private var streak: Int {
-        Streak.current(solvedKeys: Set(dailyResults.filter(\.solved).map(\.dateKey)),
-                       recordedKeys: Set(dailyResults.map(\.dateKey)), today: dateKey)
+        dateKey == DateKey.today() ? Streak.current(results: dailyResults, today: dateKey) : 0
     }
 
     var body: some View {
@@ -89,13 +89,13 @@ struct DailyRecordView: View {
 
     private func buttons(_ r: DailyResult) -> some View {
         VStack(spacing: 10) {
-            ShareLink(item: ShareText.daily(number: r.number, solved: r.solved, seconds: r.seconds,
-                                            asks: r.asks, stars: r.stars, streak: streak)) {
+            DailyShareButton(number: r.number, solved: r.solved, seconds: r.seconds, asks: r.asks,
+                             stars: r.stars, streak: streak, caseFile: caseFile) {
                 Label("結果を共有", systemImage: "square.and.arrow.up")
             }
             .buttonStyle(PrimaryButtonStyle())
             Button("練習でもう一度") {
-                router.path.removeAll()
+                if !router.path.isEmpty { router.path.removeLast() }
                 router.path.append(.daily(dateKey))
             }
             .buttonStyle(PrimaryButtonStyle(filled: false))

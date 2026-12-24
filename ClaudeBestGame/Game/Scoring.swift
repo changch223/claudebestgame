@@ -29,12 +29,34 @@ nonisolated enum ShareText {
     static func daily(number: Int, solved: Bool, seconds: Int, asks: Int, stars: Int, streak: Int,
                       language: CaseLanguage = AppLanguage.current) -> String {
         var lines = [AppLanguage.tr("ウソつきは誰だ？ #%lld", language: language, number)]
-        lines.append(solved
+        lines += result(solved: solved, seconds: seconds, asks: asks, stars: stars, language: language)
+        if streak > 0 { lines.append(AppLanguage.tr("🔥 %lld日連続", language: language, streak)) }
+        lines.append(CustomCase.siteURL + "#d=\(number)")
+        return lines.joined(separator: "\n")
+    }
+
+    /// 本編。リンクはサイトのトップ
+    static func chapter(_ chapter: Int, index: Int, solved: Bool, seconds: Int, asks: Int, stars: Int,
+                        language: CaseLanguage = AppLanguage.current) -> String {
+        var lines = [AppLanguage.tr("ウソつきは誰だ？ 第%lld章 第%lld事件", language: language, chapter, index)]
+        lines += result(solved: solved, seconds: seconds, asks: asks, stars: stars, language: language)
+        lines.append(CustomCase.siteURL)
+        return lines.joined(separator: "\n")
+    }
+
+    /// 作った事件を送る
+    static func custom(_ c: CustomCase, title: String, language: CaseLanguage = AppLanguage.current) -> String {
+        [AppLanguage.tr("ウソつきは誰だ？「%@」", language: language, title),
+         AppLanguage.tr("この中に、嘘つきがひとり。", language: language),
+         c.link].joined(separator: "\n")
+    }
+
+    private static func result(solved: Bool, seconds: Int, asks: Int, stars: Int, language: CaseLanguage) -> [String] {
+        var lines = [solved
             ? AppLanguage.tr("🕵️ 解決 %@", language: language, Scoring.timeString(seconds))
-            : AppLanguage.tr("❌ 迷宮入り", language: language))
+            : AppLanguage.tr("❌ 迷宮入り", language: language)]
         lines.append(AppLanguage.tr("🔍 聞き込み %lld/3", language: language, asks))
         if solved { lines.append(String(repeating: "⭐", count: stars)) }
-        if streak > 0 { lines.append(AppLanguage.tr("🔥 %lld日連続", language: language, streak)) }
-        return lines.joined(separator: "\n")
+        return lines
     }
 }

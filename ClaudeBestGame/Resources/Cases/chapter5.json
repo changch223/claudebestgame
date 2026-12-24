@@ -36,27 +36,57 @@
     {
      "id": "A",
      "name": "大森",
-     "role": "警備員"
+     "role": "警備員",
+     "face": {
+      "hair": 1,
+      "accessory": 2,
+      "skin": 1,
+      "top": 1
+     }
     },
     {
      "id": "B",
      "name": "糸井",
-     "role": "鑑定士"
+     "role": "鑑定士",
+     "face": {
+      "hair": 4,
+      "accessory": 0,
+      "skin": 0,
+      "top": 4
+     }
     },
     {
      "id": "C",
      "name": "水谷",
-     "role": "助手"
+     "role": "助手",
+     "face": {
+      "hair": 3,
+      "accessory": 0,
+      "skin": 3,
+      "top": 0
+     }
     },
     {
      "id": "D",
      "name": "根岸",
-     "role": "相談役"
+     "role": "相談役",
+     "face": {
+      "hair": 5,
+      "accessory": 1,
+      "skin": 2,
+      "top": 3
+     }
     },
     {
      "id": "E",
      "name": "風間",
-     "role": "記者"
+     "role": "記者",
+     "face": {
+      "hair": 2,
+      "accessory": 0,
+      "skin": 0,
+      "top": 2
+     }
     }
    ],
    "items": [
@@ -239,27 +269,57 @@
     {
      "id": "A",
      "name": "マコト",
-     "role": "新人運転手"
+     "role": "新人運転手",
+     "face": {
+      "hair": 2,
+      "accessory": 2,
+      "skin": 1,
+      "top": 3
+     }
     },
     {
      "id": "B",
      "name": "郷田",
-     "role": "整備士"
+     "role": "整備士",
+     "face": {
+      "hair": 5,
+      "accessory": 3,
+      "skin": 1,
+      "top": 2
+     }
     },
     {
      "id": "C",
      "name": "小柳",
-     "role": "仕分け係"
+     "role": "仕分け係",
+     "face": {
+      "hair": 0,
+      "accessory": 3,
+      "skin": 2,
+      "top": 4
+     }
     },
     {
      "id": "D",
      "name": "カズエ",
-     "role": "ベテラン運転手"
+     "role": "ベテラン運転手",
+     "face": {
+      "hair": 4,
+      "accessory": 2,
+      "skin": 1,
+      "top": 5
+     }
     },
     {
      "id": "E",
      "name": "江口",
-     "role": "夜間主任"
+     "role": "夜間主任",
+     "face": {
+      "hair": 1,
+      "accessory": 1,
+      "skin": 1,
+      "top": 1
+     }
     }
    ],
    "items": [
@@ -501,27 +561,57 @@
     {
      "id": "A",
      "name": "針生",
-     "role": "番頭"
+     "role": "番頭",
+     "face": {
+      "hair": 1,
+      "accessory": 0,
+      "skin": 2,
+      "top": 1
+     }
     },
     {
      "id": "B",
      "name": "緑川",
-     "role": "客"
+     "role": "客",
+     "face": {
+      "hair": 0,
+      "accessory": 1,
+      "skin": 0,
+      "top": 0
+     }
     },
     {
      "id": "C",
      "name": "ソラ",
-     "role": "見習い"
+     "role": "見習い",
+     "face": {
+      "hair": 3,
+      "accessory": 3,
+      "skin": 1,
+      "top": 3
+     }
     },
     {
      "id": "D",
      "name": "風間",
-     "role": "記者"
+     "role": "記者",
+     "face": {
+      "hair": 2,
+      "accessory": 0,
+      "skin": 0,
+      "top": 2
+     }
     },
     {
      "id": "E",
      "name": "榊",
-     "role": "古美術商"
+     "role": "古美術商",
+     "face": {
+      "hair": 4,
+      "accessory": 1,
+      "skin": 2,
+      "top": 5
+     }
     }
    ],
    "items": [
@@ -721,22 +811,46 @@
     {
      "id": "A",
      "name": "柴田",
-     "role": "清掃員"
+     "role": "清掃員",
+     "face": {
+      "hair": 4,
+      "accessory": 3,
+      "skin": 3,
+      "top": 5
+     }
     },
     {
      "id": "B",
      "name": "リツ",
-     "role": "画商"
+     "role": "画商",
+     "face": {
+      "hair": 1,
+      "accessory": 1,
+      "skin": 2,
+      "top": 1
+     }
     },
     {
      "id": "C",
      "name": "千景",
-     "role": "画家"
+     "role": "画家",
+     "face": {
+      "hair": 0,
+      "accessory": 3,
+      "skin": 1,
+      "top": 4
+     }
     },
     {
      "id": "D",
      "name": "風間",
-     "role": "記者"
+     "role": "記者",
+     "face": {
+      "hair": 2,
+      "accessory": 0,
+      "skin": 0,
+      "top": 2
+     }
     }
    ],
    "items": [
@@ -899,22 +1013,46 @@
     {
      "id": "A",
      "name": "岩城",
-     "role": "船長"
+     "role": "船長",
+     "face": {
+      "hair": 5,
+      "accessory": 2,
+      "skin": 1,
+      "top": 1
+     }
     },
     {
      "id": "B",
      "name": "大河",
-     "role": "元機関士"
+     "role": "元機関士",
+     "face": {
+      "hair": 2,
+      "accessory": 3,
+      "skin": 3,
+      "top": 2
+     }
     },
     {
      "id": "C",
      "name": "帆高",
-     "role": "甲板員"
+     "role": "甲板員",
+     "face": {
+      "hair": 3,
+      "accessory": 0,
+      "skin": 1,
+      "top": 3
+     }
     },
     {
      "id": "D",
      "name": "瀬名",
-     "role": "バーテンダー"
+     "role": "バーテンダー",
+     "face": {
+      "hair": 1,
+      "accessory": 1,
+      "skin": 0,
+      "top": 0
+     }
     }
    ],
    "items": [
@@ -1115,27 +1253,57 @@
     {
      "id": "A",
      "name": "榊",
-     "role": "古美術商"
+     "role": "古美術商",
+     "face": {
+      "hair": 4,
+      "accessory": 1,
+      "skin": 2,
+      "top": 5
+     }
     },
     {
      "id": "B",
      "name": "針生",
-     "role": "榊の番頭"
+     "role": "榊の番頭",
+     "face": {
+      "hair": 1,
+      "accessory": 0,
+      "skin": 2,
+      "top": 1
+     }
     },
     {
      "id": "C",
      "name": "早瀬",
-     "role": "客人"
+     "role": "客人",
+     "face": {
+      "hair": 0,
+      "accessory": 0,
+      "skin": 3,
+      "top": 3
+     }
     },
     {
      "id": "D",
      "name": "アヤネ",
-     "role": "令嬢"
+     "role": "令嬢",
+     "face": {
+      "hair": 3,
+      "accessory": 0,
+      "skin": 2,
+      "top": 4
+     }
     },
     {
      "id": "E",
      "name": "風間",
-     "role": "記者"
+     "role": "記者",
+     "face": {
+      "hair": 2,
+      "accessory": 0,
+      "skin": 0,
+      "top": 2
+     }
     }
    ],
    "items": [

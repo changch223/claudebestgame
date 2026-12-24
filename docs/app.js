@@ -114,7 +114,7 @@ const WIL = (() => {
   // 形と色はアプリの UI/Theme/FaceView.swift（FacePainter）と同じ
   const SKIN = ['#f3c9a5', '#e5ae82', '#f7d3b5', '#c68a62'];
   const TOP = ['#3c7f86', '#2f4d8f', '#d98a2b', '#e3b02e', '#d9698a', '#5b6b52'];
-  const HAIR_COLOR = ['#5a2f2a', '#2b2b33', '#3a2a22', '#8a4a2c', '#8b8f99', '#3b3340'];
+  const HAIR_COLOR = ['#5a2f2a', '#4a4e5e', '#4f3527', '#8a4a2c', '#8b8f99', '#5b4a55'];
   const PARTING = 'M29 58Q28 18 60 18Q92 18 91 58Q82 42 60 38Q38 42 29 58Z';
   const HAIR_BACK = [
     'M24 62Q18 12 60 12Q102 12 96 62L98 92L22 92Z', '', '',

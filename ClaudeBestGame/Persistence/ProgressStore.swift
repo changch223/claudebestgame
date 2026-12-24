@@ -63,6 +63,33 @@ enum ProgressStore {
         save(ctx)
     }
 
+    /// 本編もデイリーも記録が無いか
+    static func isEmpty(_ ctx: ModelContext) -> Bool {
+        let cases = (try? ctx.fetchCount(FetchDescriptor<CaseResult>())) ?? 0
+        let daily = (try? ctx.fetchCount(FetchDescriptor<DailyResult>())) ?? 0
+        return cases == 0 && daily == 0
+    }
+
+    /// 解決済みの本編の事件 ID
+    static func solvedCaseIDs(_ ctx: ModelContext) -> Set<String> {
+        Set(((try? ctx.fetch(FetchDescriptor<CaseResult>())) ?? []).filter(\.solved).map(\.caseID))
+    }
+
+    static func dailyResults(_ ctx: ModelContext) -> [DailyResult] {
+        (try? ctx.fetch(FetchDescriptor<DailyResult>())) ?? []
+    }
+
+    /// 通算の解決件数（本編 + 毎日・過去の事件）
+    static func totalSolved(_ ctx: ModelContext) -> Int {
+        solvedCaseIDs(ctx).count + dailyResults(ctx).filter(\.solved).count
+    }
+
+    static func achievements(_ ctx: ModelContext) -> Set<GameCenterService.Achievement> {
+        GameCenterService.earned(totalSolved: totalSolved(ctx),
+                                 streak: Streak.current(results: dailyResults(ctx), today: DateKey.today()),
+                                 solvedCases: solvedCaseIDs(ctx), allCases: Set(Library.shared.allCases.map(\.id)))
+    }
+
     // MARK: デイリー
 
     static func dailyResult(_ ctx: ModelContext, dateKey: String) -> DailyResult? {
@@ -72,11 +99,11 @@ enum ProgressStore {
     /// 1 日 1 回のみ記録。すでにあれば何もしない（再挑戦は練習扱い）。記録したら true
     @discardableResult
     static func recordDaily(_ ctx: ModelContext, dateKey: String, solved: Bool, stars: Int, seconds: Int, asks: Int, mistakes: Int,
-                            proofA: String? = nil, proofB: String? = nil) -> Bool {
+                            proofA: String? = nil, proofB: String? = nil, playedOn: String = DateKey.today()) -> Bool {
         guard dailyResult(ctx, dateKey: dateKey) == nil else { return false }
         ctx.insert(DailyResult(dateKey: dateKey, number: DateKey.number(dateKey), solved: solved,
                                stars: stars, seconds: seconds, asks: asks, mistakes: mistakes,
-                               proofA: proofA, proofB: proofB))
+                               proofA: proofA, proofB: proofB, playedOn: playedOn))
         save(ctx)
         return true
     }

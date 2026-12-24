@@ -40,7 +40,7 @@ nonisolated struct ChapterEnglish: Decodable, Sendable {
             c.places = c.places.map { Place(id: $0.id, name: t.places[$0.id] ?? $0.name) }
             c.persons = c.persons.map {
                 guard let p = t.persons[$0.id] else { return $0 }
-                return Person(id: $0.id, name: p.name, role: p.role)
+                return Person(id: $0.id, name: p.name, role: p.role, face: $0.face)
             }
             c.items = c.items.map {
                 guard let i = t.items[$0.id] else { return $0 }
@@ -57,17 +57,24 @@ nonisolated struct ChapterEnglish: Decodable, Sendable {
 }
 
 enum CaseLoader {
-    static func loadChapter1(language: CaseLanguage = AppLanguage.current) -> Chapter? {
+    static let chapterNumbers = 1...5
+
+    static func data(_ name: String) -> Data? {
         let bundle = Bundle(for: BundleToken.self)
-        func data(_ name: String) -> Data? {
-            let url = bundle.url(forResource: name, withExtension: "json")
-                ?? bundle.url(forResource: name, withExtension: "json", subdirectory: "Cases")
-            return url.flatMap { try? Data(contentsOf: $0) }
-        }
-        guard let ja = data("chapter1"), let chapter = decode(ja) else { return nil }
-        guard language == .en, let en = data("chapter1.en"),
+        let url = bundle.url(forResource: name, withExtension: "json")
+            ?? bundle.url(forResource: name, withExtension: "json", subdirectory: "Cases")
+        return url.flatMap { try? Data(contentsOf: $0) }
+    }
+
+    static func loadChapter(_ number: Int, language: CaseLanguage = AppLanguage.current) -> Chapter? {
+        guard let ja = data("chapter\(number)"), let chapter = decode(ja) else { return nil }
+        guard language == .en, let en = data("chapter\(number).en"),
               let overlay = try? JSONDecoder().decode(ChapterEnglish.self, from: en) else { return chapter }
         return overlay.apply(to: chapter)
+    }
+
+    static func loadChapters(language: CaseLanguage = AppLanguage.current) -> [Chapter] {
+        chapterNumbers.compactMap { loadChapter($0, language: language) }
     }
 
     nonisolated static func decode(_ data: Data) -> Chapter? {

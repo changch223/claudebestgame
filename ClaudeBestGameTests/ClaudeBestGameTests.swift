@@ -412,9 +412,9 @@ final class DomainTests: XCTestCase {
 
     func testEnglishShareTextAndStrings() {
         XCTAssertEqual(ShareText.daily(number: 12, solved: true, seconds: 43, asks: 1, stars: 3, streak: 7, language: .en),
-                       "Who's Lying? #12\n🕵️ Solved in 0:43\n🔍 Questions 1/3\n⭐⭐⭐\n🔥 7-day streak")
+                       "Who's Lying? #12\n🕵️ Solved in 0:43\n🔍 Questions 1/3\n⭐⭐⭐\n🔥 7-day streak\nhttps://changch223.github.io/claudebestgame/#d=12")
         XCTAssertEqual(ShareText.daily(number: 12, solved: false, seconds: 43, asks: 1, stars: 0, streak: 0, language: .en),
-                       "Who's Lying? #12\n❌ Unsolved\n🔍 Questions 1/3")
+                       "Who's Lying? #12\n❌ Unsolved\n🔍 Questions 1/3\nhttps://changch223.github.io/claudebestgame/#d=12")
         XCTAssertEqual(AppLanguage.tr("決め手", language: .en), "PROOF")
         XCTAssertEqual(AppLanguage.tr("決め手", language: .ja), "決め手")
         XCTAssertEqual(DateKey.display("2026-12-19", language: .en), "Sat, Dec 19")
@@ -474,9 +474,9 @@ final class DomainTests: XCTestCase {
 
     func testShareText() {
         XCTAssertEqual(ShareText.daily(number: 12, solved: true, seconds: 43, asks: 1, stars: 3, streak: 7, language: .ja),
-                       "ウソつきは誰だ？ #12\n🕵️ 解決 0:43\n🔍 聞き込み 1/3\n⭐⭐⭐\n🔥 7日連続")
+                       "ウソつきは誰だ？ #12\n🕵️ 解決 0:43\n🔍 聞き込み 1/3\n⭐⭐⭐\n🔥 7日連続\nhttps://changch223.github.io/claudebestgame/#d=12")
         XCTAssertEqual(ShareText.daily(number: 12, solved: false, seconds: 43, asks: 1, stars: 0, streak: 0, language: .ja),
-                       "ウソつきは誰だ？ #12\n❌ 迷宮入り\n🔍 聞き込み 1/3")
+                       "ウソつきは誰だ？ #12\n❌ 迷宮入り\n🔍 聞き込み 1/3\nhttps://changch223.github.io/claudebestgame/#d=12")
     }
 
     // MARK: 永続化

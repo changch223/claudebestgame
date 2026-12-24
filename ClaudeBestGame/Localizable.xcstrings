@@ -12,9 +12,7 @@
         }
       }
     },
-    "#%lld" : {
-
-    },
+    "#%lld" : {},
     "%@が嘘つき" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -48,9 +46,7 @@
         }
       }
     },
-    "%lld" : {
-
-    },
+    "%lld" : {},
     "❌ 迷宮入り" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -514,72 +510,6 @@
         }
       }
     },
-    "第1章 ひとりの嘘" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chapter 1: One Liar"
-          }
-        }
-      }
-    },
-    "第1章 ひとりの嘘 ・ 第%lld事件" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chapter 1: One Liar · Case %lld"
-          }
-        }
-      }
-    },
-    "第2章 共犯" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chapter 2: Accomplices"
-          }
-        }
-      }
-    },
-    "第3章 白い嘘" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chapter 3: White Lies"
-          }
-        }
-      }
-    },
-    "第4章 記憶違い" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chapter 4: False Memories"
-          }
-        }
-      }
-    },
-    "第5章 黒幕" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chapter 5: The Mastermind"
-          }
-        }
-      }
-    },
     "答えを見る" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -767,17 +697,6 @@
         }
       }
     },
-    "近日公開" : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Coming soon"
-          }
-        }
-      }
-    },
     "迷宮入り" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -818,6 +737,862 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Difficulty %lld of 3"
+          }
+        }
+      }
+    },
+    "%@ ・ 第%lld事件" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · Case %lld"
+          }
+        }
+      }
+    },
+    "%@が犯人" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ is the culprit"
+          }
+        }
+      }
+    },
+    "%@で解放する" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock for %@"
+          }
+        }
+      }
+    },
+    "%@で解決 %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solved in %@ %@"
+          }
+        }
+      }
+    },
+    "3人の名前を入れてください" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enter three names"
+          }
+        }
+      }
+    },
+    "3人の名前（8文字まで）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Three names (up to 8 characters)"
+          }
+        }
+      }
+    },
+    "App Storeから商品の情報を取得できませんでした。通信を確認してください。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t load the product from the App Store. Check your connection."
+          }
+        }
+      }
+    },
+    "Game Center" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Game Center"
+          }
+        }
+      }
+    },
+    "OK" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "「一緒だった」は、ほかに人がいなかったという意味ではありません。「ずっと1人だった」「誰にも会っていない」は、その場所に自分だけだったという意味です。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "“We were together” doesn’t mean no one else was there. “I was alone” or “I didn’t see anyone” means nobody else was in that place."
+          }
+        }
+      }
+    },
+    "嘘つきも、本当のことを言う場合があります。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A liar can also say things that are true."
+          }
+        }
+      }
+    },
+    "あなたは見抜ける？" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can you spot it?"
+          }
+        }
+      }
+    },
+    "かばった人" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Covered for them"
+          }
+        }
+      }
+    },
+    "このリンクは開けません" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Can’t open this link"
+          }
+        }
+      }
+    },
+    "この中に、事実と違う話がふたり分。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two of these stories aren’t true."
+          }
+        }
+      }
+    },
+    "この中に、嘘つきがひとり。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One of them is lying."
+          }
+        }
+      }
+    },
+    "この中に、嘘つきがふたり。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two of them are lying."
+          }
+        }
+      }
+    },
+    "この事件を送る" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send this case"
+          }
+        }
+      }
+    },
+    "その嘘はもう見抜いた" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "You’ve already caught that lie"
+          }
+        }
+      }
+    },
+    "つづきを解放する" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock more cases"
+          }
+        }
+      }
+    },
+    "もう一度読み込む" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try again"
+          }
+        }
+      }
+    },
+    "やめるとこの事件は迷宮入りとして記録されます" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "If you quit, this case will be recorded as unsolved."
+          }
+        }
+      }
+    },
+    "ウソつきは誰だ？ 第%lld章 第%lld事件" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who’s Lying? Chapter %lld, Case %lld"
+          }
+        }
+      }
+    },
+    "ウソつきは誰だ？「%@」" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who’s Lying? “%@”"
+          }
+        }
+      }
+    },
+    "オンにすると、実績が Game Center に記録されます。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "When on, your achievements are saved to Game Center."
+          }
+        }
+      }
+    },
+    "プライバシー" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Privacy Policy"
+          }
+        }
+      }
+    },
+    "リンクが壊れているか、新しい版のアプリで作られたものです。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The link is broken, or was made with a newer version of the app."
+          }
+        }
+      }
+    },
+    "事件を作って送る" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make a case and send it"
+          }
+        }
+      }
+    },
+    "事件を作る" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Make a Case"
+          }
+        }
+      }
+    },
+    "事実と違う" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "FALSE"
+          }
+        }
+      }
+    },
+    "今日の事件が届きました。嘘つきを見抜けますか？" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Today’s case is in. Can you spot the liar?"
+          }
+        }
+      }
+    },
+    "作った事件" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your cases"
+          }
+        }
+      }
+    },
+    "全事件を解放済み" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "All cases unlocked"
+          }
+        }
+      }
+    },
+    "見えない文字だけの名前は使えません" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Names can't be made of invisible characters only"
+          }
+        }
+      }
+    },
+    "名前に使っている文字が多すぎます" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "These names use too many characters"
+          }
+        }
+      }
+    },
+    "事件簿 全章" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Full Casebook"
+          }
+        }
+      }
+    },
+    "共犯" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Accomplice"
+          }
+        }
+      }
+    },
+    "別の証言にする" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change the testimony"
+          }
+        }
+      }
+    },
+    "利用規約" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Terms of Use"
+          }
+        }
+      }
+    },
+    "削除" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Delete"
+          }
+        }
+      }
+    },
+    "効果音" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sound effects"
+          }
+        }
+      }
+    },
+    "勘違いした人" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mistaken"
+          }
+        }
+      }
+    },
+    "同じ名前は使えません" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Names must be different"
+          }
+        }
+      }
+    },
+    "名前%lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name %lld"
+          }
+        }
+      }
+    },
+    "名前に : / . < > @ は使えません" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Names can’t contain : / . < > @"
+          }
+        }
+      }
+    },
+    "名前は8文字までです" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Names can be up to 8 characters"
+          }
+        }
+      }
+    },
+    "嘘つき %lld/%lld" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liars %lld/%lld"
+          }
+        }
+      }
+    },
+    "嘘つきは2人。ふたりとも犯人" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Two people are lying. Both are culprits"
+          }
+        }
+      }
+    },
+    "嘘つき（犯人）" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Liar (culprit)"
+          }
+        }
+      }
+    },
+    "嘘を見抜いた。あと%lld人" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lie caught. %lld to go"
+          }
+        }
+      }
+    },
+    "復元できませんでした。通信を確認して、もう一度お試しください。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Couldn’t restore. Check your connection and try again."
+          }
+        }
+      }
+    },
+    "復元できる購入はありませんでした" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No purchases to restore"
+          }
+        }
+      }
+    },
+    "承認待ちです。承認されると自動で解放されます。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Waiting for approval. Cases unlock automatically once approved."
+          }
+        }
+      }
+    },
+    "時刻" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Time"
+          }
+        }
+      }
+    },
+    "朝の通知" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Morning reminder"
+          }
+        }
+      }
+    },
+    "消えたもの" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "What went missing"
+          }
+        }
+      }
+    },
+    "犯人だけが嘘をつく" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Only the culprit lies"
+          }
+        }
+      }
+    },
+    "犯人と、犯人をかばう人が嘘をつく。犯人は、犯行の時間に現場にいた、ただ1人" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The culprit lies, and so does someone covering for them. The culprit was the only one at the scene at the time"
+          }
+        }
+      }
+    },
+    "犯人のほかに、勘違いしている人が1人いる。その人も、自分がいた場所は必ず正しく話す" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Besides the culprit, one person is mistaken — but always right about where they themselves were"
+          }
+        }
+      }
+    },
+    "犯人はその人ではない" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "That’s not the culprit"
+          }
+        }
+      }
+    },
+    "犯人はどちら？" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Which one did it?"
+          }
+        }
+      }
+    },
+    "犯人は誰？" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Who did it?"
+          }
+        }
+      }
+    },
+    "端末の設定を開く" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open Settings"
+          }
+        }
+      }
+    },
+    "第%lld章 %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chapter %lld: %@"
+          }
+        }
+      }
+    },
+    "第1章、毎日の事件、過去の事件、事件づくりは、これからも無料です。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Chapter 1, the daily case, past cases and case making stay free."
+          }
+        }
+      }
+    },
+    "第2〜5章の2件目から6件目まで、20件の事件が解けるようになります。1回だけの購入で、ずっと遊べます。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlocks cases 2–6 of Chapters 2–5: 20 cases. A one-time purchase, yours to keep."
+          }
+        }
+      }
+    },
+    "解放" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock"
+          }
+        }
+      }
+    },
+    "解放する" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlock"
+          }
+        }
+      }
+    },
+    "解放済みです。ありがとうございます。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unlocked. Thank you!"
+          }
+        }
+      }
+    },
+    "解決" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solved"
+          }
+        }
+      }
+    },
+    "試し解き" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Try it yourself"
+          }
+        }
+      }
+    },
+    "購入できませんでした。通信を確認して、もう一度お試しください。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchase failed. Check your connection and try again."
+          }
+        }
+      }
+    },
+    "購入を復元" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Restore Purchases"
+          }
+        }
+      }
+    },
+    "購入を復元しました" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Purchase restored"
+          }
+        }
+      }
+    },
+    "送る" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Send"
+          }
+        }
+      }
+    },
+    "通知が許可されていないため、オンにできません。端末の「設定」で通知を許可してください。" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Notifications aren’t allowed, so this can’t be turned on. Allow them in the Settings app."
+          }
+        }
+      }
+    },
+    "過去の事件" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Past Cases"
+          }
+        }
+      }
+    },
+    "過去の事件はまだありません" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No past cases yet"
           }
         }
       }

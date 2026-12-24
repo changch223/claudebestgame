@@ -42,8 +42,3 @@ nonisolated struct FaceSpec: Codable, Hashable, Sendable {
         return h
     }
 }
-
-nonisolated extension CaseFile {
-    /// persons と同じ順
-    var faces: [FaceSpec] { FaceSpec.cast(persons.map { ($0.name, $0.role) }) }
-}
