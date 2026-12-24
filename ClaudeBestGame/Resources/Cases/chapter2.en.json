@@ -116,7 +116,7 @@
    "title": "The Missing Crown",
    "intro": "The night before the show, between 9 and 10 p.m., the prop crown vanished from the wardrobe room. Only four people were in the theater.",
    "coach": [
-    "Partners who cover for each other often say too much."
+    "Someone covering for a partner may say too much."
    ],
    "slots": [
     "9–10 p.m."
@@ -178,7 +178,7 @@
    "title": "The Ski Lodge Trophy",
    "intro": "A blizzard, between 8 and 9 p.m. The champion's trophy vanished from the lodge's display room. Only four people were staying there.",
    "coach": [
-    "Two people are using the same person as an alibi. Where was that person?"
+    "When someone says they were with another person, check whether the other story agrees."
    ],
    "slots": [
     "8–9 p.m."
@@ -232,7 +232,7 @@
   },
   "2-5": {
    "title": "The Hotel Vault",
-   "intro": "Between 8 and 9 p.m., jewels vanished from a grand hotel's vault. We asked about that hour and the next. Only four people were around.",
+   "intro": "A grand hotel, closed for renovation. Between 8 and 9 p.m., jewels vanished from its vault. We asked about that hour and the next. Only four people were in the building.",
    "coach": [
     "Watch the hours. Being together afterward isn't an alibi."
    ],
@@ -261,7 +261,7 @@
     },
     "D": {
      "name": "Rivers",
-     "role": "Guest"
+     "role": "Decorator"
     }
    },
    "items": {

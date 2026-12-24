@@ -69,7 +69,7 @@
    "title": "The Festival Donation Box",
    "intro": "Between 7 and 8 p.m., the donation box vanished from the main tent. Everyone else had crossed the river to watch the fireworks, and only four people stayed on the festival grounds. Whoever was in the main tent did it.",
    "coach": [
-    "In the dark, it's easy to mistake a face."
+    "In the dark, people fill in what they expect to see."
    ],
    "slots": [
     "7–8 p.m."
@@ -106,7 +106,7 @@
      "text": "Tuck never came to the gate."
     },
     "b1": {
-     "text": "I was frying noodles at the food stalls. Momo was there with me, helping out."
+     "text": "I was at the food stalls, frying noodles for when everyone got back. Momo was there with me, helping out."
     },
     "c1": {
      "text": "I was at the food stalls. Kent was there too."
@@ -187,7 +187,7 @@
    "title": "The Aquarium Key",
    "intro": "After closing, between 6 and 7 p.m., a tank key vanished from an aquarium's control room. Only four people were still there. Whoever was in the control room did it.",
    "coach": [
-    "\"I saw them\" isn't always right."
+    "Being sure someone was there is not the same as being right."
    ],
    "slots": [
     "6–7 p.m."
@@ -247,9 +247,9 @@
   },
   "4-5": {
    "title": "The Night Train Blueprints",
-   "intro": "Aboard a night train, blueprints vanished from the baggage car between 8 and 9 p.m. Only four people were in the passenger cars. Whoever was in the baggage car between 8 and 9 did it.",
+   "intro": "Aboard a night train, blueprints vanished from the baggage car between 8 and 9 p.m. Apart from the driver up front, only four people were on the train. Whoever was in the baggage car between 8 and 9 did it.",
    "coach": [
-    "Look for clashes in both the headcount and the hour."
+    "Who was really in the dining car between 8 and 9?"
    ],
    "slots": [
     "8–9 p.m.",
@@ -372,7 +372,7 @@
     },
     "k1": {
      "text": "Ash wasn't in the vault between 3 and 4 p.m.",
-     "label": "Vault sign-in book"
+     "label": "Ash's footprints"
     },
     "k2": {
      "text": "Forrest is on camera in the cloister between 3 and 4 p.m.",

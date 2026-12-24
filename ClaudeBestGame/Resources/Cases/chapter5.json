@@ -5,8 +5,8 @@
   {
    "id": "5-1",
    "index": 1,
-   "title": "戻ってきた2人",
-   "intro": "21時台、鑑定事務所の資料室から、青磁の壺の鑑定書が消えた。いたのは5人だけ。どこかで見た顔もある。",
+   "title": "壺の鑑定書",
+   "intro": "21時台、鑑定事務所の資料室から、青磁の壺の鑑定書が消えた。いたのは5人だけ。",
    "coach": [
     "この事件の嘘つきは2人。ふたりとも犯人。",
     "最後の章では、事件ごとにルールが変わる。まずルールを確かめよう。"
@@ -296,6 +296,12 @@
        "person": "D",
        "place": "P1",
        "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P1",
+       "slot": 0
       }
      ]
     },
@@ -353,6 +359,12 @@
        "person": "A",
        "place": "P1",
        "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P1",
+       "slot": 0
       }
      ]
     },
@@ -389,6 +401,12 @@
        "place": "P3",
        "slot": 0,
        "n": 3
+      },
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P3",
+       "slot": 0
       }
      ]
     },
@@ -425,7 +443,7 @@
     {
      "id": "k2",
      "kind": "clue",
-     "label": "配車室のカメラ",
+     "label": "小柳の内線記録",
      "hidden": false,
      "text": "20時台、小柳は配車室にいなかった。",
      "claims": [
@@ -534,6 +552,12 @@
        "place": "P2",
        "slot": 0,
        "n": 2
+      },
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P2",
+       "slot": 0
       }
      ]
     },
@@ -589,6 +613,12 @@
       {
        "type": "notAt",
        "person": "E",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "C",
        "place": "P3",
        "slot": 0
       }
@@ -915,6 +945,12 @@
        "place": "P3",
        "slot": 0,
        "n": 2
+      },
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P3",
+       "slot": 0
       }
      ]
     },
@@ -923,18 +959,12 @@
      "kind": "statement",
      "speaker": "B",
      "hidden": false,
-     "text": "20時台はバーで飲んでたよ。瀬名も一緒だった。",
+     "text": "20時台はバーで飲んでたよ。",
      "claims": [
       {
        "type": "at",
        "person": "B",
        "place": "P3",
-       "slot": 0
-      },
-      {
-       "type": "together",
-       "person": "B",
-       "other": "D",
        "slot": 0
       }
      ]
@@ -951,6 +981,12 @@
        "place": "P3",
        "slot": 0,
        "n": 3
+      },
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P3",
+       "slot": 0
       }
      ]
     },
@@ -993,6 +1029,12 @@
        "person": "B",
        "place": "P2",
        "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P2",
+       "slot": 0
       }
      ]
     },
@@ -1014,7 +1056,7 @@
     {
      "id": "k1",
      "kind": "clue",
-     "label": "船長室のカメラ",
+     "label": "帆高の作業日誌",
      "hidden": false,
      "text": "20時台、帆高は船長室にいなかった。",
      "claims": [
@@ -1151,6 +1193,12 @@
        "person": "E",
        "place": "P1",
        "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "B",
+       "place": "P1",
+       "slot": 0
       }
      ]
     },
@@ -1210,7 +1258,7 @@
      "kind": "statement",
      "speaker": "D",
      "hidden": true,
-     "text": "玄関ホールから食堂が見えるの。榊さんはいなかったわ。",
+     "text": "玄関ホールから食堂が見えるの。食堂に榊さんはいなかったわ。",
      "claims": [
       {
        "type": "notAt",

@@ -3,8 +3,8 @@
  "title": "The Mastermind",
  "cases": {
   "5-1": {
-   "title": "Two Familiar Faces",
-   "intro": "Between 9 and 10 p.m., the papers for the celadon vase vanished from the archive of an appraisal office. Only five people were there, and some of the faces look familiar.",
+   "title": "Papers for a Vase",
+   "intro": "Between 9 and 10 p.m., the papers for the celadon vase vanished from the archive of an appraisal office. Only five people were there.",
    "coach": [
     "Two liars here, and both of them did it.",
     "In this final chapter the rule changes from case to case. Check it first."
@@ -138,7 +138,7 @@
     },
     "k2": {
      "text": "Willow wasn't in the dispatch room between 8 and 9 p.m.",
-     "label": "Dispatch room camera"
+     "label": "Willow's intercom record"
     }
    },
    "explanation": "Marty was in neither the warehouse nor the garage. Kaye was protecting a rookie who had been threatened into erasing the record. The address was recovered. It read: \"Vale, Antiques.\""
@@ -312,7 +312,7 @@
      "text": "There were two people in the bar between 8 and 9."
     },
     "b1": {
-     "text": "I was drinking in the bar from 8 to 9. Vince was with me."
+     "text": "I was drinking in the bar from 8 to 9."
     },
     "b2": {
      "text": "There were three people in the bar between 8 and 9."
@@ -328,14 +328,14 @@
     },
     "k1": {
      "text": "Sayles wasn't in the captain's cabin between 8 and 9 p.m.",
-     "label": "Captain's cabin camera"
+     "label": "Sayles's work log"
     }
    },
    "explanation": "Two people were in the bar from 8 to 9, so Kurt, who counted three, lied. Captain Stone was in the bar, not the engine room. Sayles had heard the captain's voice through the speaking tube and thought it was close by. Sayles was in the cabin only later. On the last page of the list was tonight's guest: Vale."
   },
   "5-6": {
    "title": "The Mastermind",
-   "intro": "A mansion on a stormy night. Between 11 p.m. and midnight, the celadon vase, found at last, was switched for a fake in the study. Only five people had gathered. Whoever was in the study is the mastermind behind the vase affair.",
+   "intro": "A mansion on a stormy night. Between 11 p.m. and midnight, the celadon vase, found at last, was switched for a fake in the study. Only five people had gathered. Whoever was in the study is the mastermind behind the stolen vase.",
    "coach": [
     "Three liars tonight: the mastermind, and two people covering for them.",
     "Expose all three, then name the mastermind."
@@ -391,7 +391,7 @@
      "text": "I was in the entrance hall with Gale."
     },
     "d2": {
-     "text": "You can see the dining room from the entrance hall. Vale wasn't there."
+     "text": "From the entrance hall you can see into the dining room. Vale wasn't in the dining room."
     },
     "e1": {
      "text": "I was keeping watch in the entrance hall. Iris was there too."

@@ -12,6 +12,15 @@ ja, en = {}, {}
 for c in A + B:
     P = list(c['persons']); L = ['P%d' % i for i in range(len(c['places']))]
     scene = ('P0', c['scene']) if 'scene' in c else None
+    # 聞き込みの「〜には何人いた」「〜には来ていない」は、話し手もそこにいた前提で読むのが自然。
+    # 最初の証言で同じ場所にいたと言っているときだけ、その前提を claims に足す（答えは変わらず、結べる組が増える）
+    own = {(i[1], x.split('@')[1]) for i in c['items'] if isinstance(i[1], str) and not i[2] for x in i[3].split() if x.startswith(i[1] + '@')}
+    def implied(i):
+        if not (isinstance(i[1], str) and i[2]): return i
+        spots = [re.sub(r'=\d+', '', x) if x[0] == 'P' else x.split('!')[1] for x in i[3].split() if '=' in x or '!' in x]
+        add = [f'{i[1]}@{s}' for s in spots if (i[1], s) in own and f'{i[1]}@{s}' not in i[3].split()]
+        return i[:3] + (' '.join(i[3].split() + add),) + i[4:]
+    c['items'] = [implied(i) for i in c['items']]
     its = [dict(id=i[0], by=i[1] if isinstance(i[1], str) else None, hidden=bool(i[2]), claims=i[3].split()) for i in c['items']]
     g = Logic(dict(persons=P, places=L, nslots=len(c['slots']), rule=c['rule'], liars=list(c['liars']), culprit=c['culprit'], scene=scene, items=its))
     pr = g.problems()

@@ -139,6 +139,12 @@
        "person": "B",
        "place": "P3",
        "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P3",
+       "slot": 0
       }
      ]
     },
@@ -341,6 +347,12 @@
        "person": "C",
        "place": "P3",
        "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P3",
+       "slot": 0
       }
      ]
     },
@@ -472,6 +484,12 @@
        "place": "P3",
        "slot": 0,
        "n": 3
+      },
+      {
+       "type": "at",
+       "person": "A",
+       "place": "P3",
+       "slot": 0
       }
      ]
     },
@@ -529,6 +547,12 @@
        "place": "P2",
        "slot": 0,
        "n": 2
+      },
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P2",
+       "slot": 0
       }
      ]
     },
@@ -702,6 +726,12 @@
        "person": "B",
        "place": "P1",
        "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P1",
+       "slot": 0
       }
      ]
     },
@@ -738,6 +768,12 @@
        "place": "P1",
        "slot": 0,
        "n": 4
+      },
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P1",
+       "slot": 0
       }
      ]
     },
@@ -930,6 +966,12 @@
        "person": "A",
        "place": "P2",
        "slot": 1
+      },
+      {
+       "type": "at",
+       "person": "C",
+       "place": "P2",
+       "slot": 1
       }
      ]
     },
@@ -957,7 +999,7 @@
     {
      "id": "k1",
      "kind": "clue",
-     "label": "渡り廊下のカメラ",
+     "label": "白川の通話記録",
      "hidden": false,
      "text": "20時台、白川は離れにいない。",
      "claims": [
@@ -1064,6 +1106,12 @@
       {
        "type": "notAt",
        "person": "B",
+       "place": "P3",
+       "slot": 0
+      },
+      {
+       "type": "at",
+       "person": "A",
        "place": "P3",
        "slot": 0
       }
@@ -1173,7 +1221,7 @@
     {
      "id": "k2",
      "kind": "clue",
-     "label": "控室の廊下のカメラ",
+     "label": "三浦の通話記録",
      "hidden": false,
      "text": "19時台、三浦は控室にいない。",
      "claims": [
