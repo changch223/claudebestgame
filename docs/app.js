@@ -395,14 +395,17 @@ const WIL = (() => {
     return { page: 'day', n, follow: true, notice: oob || (n !== today ? 'newDay' : h.startsWith('d=') ? 'clamp' : null) };
   }
 
+  function soundLabel() {
+    $('sound').textContent = tr(store.sound ? 'soundOff' : 'soundOn');
+    $('sound').classList.toggle('on', store.sound);
+  }
   function chrome() {
     document.documentElement.lang = lang;
     document.title = tr('title');
     $('brand').textContent = tr('brand');
     $('lang').textContent = tr('other');
     $('lang').setAttribute('lang', lang === 'ja' ? 'en' : 'ja');
-    $('sound').textContent = tr(store.sound ? 'soundOff' : 'soundOn');
-    $('sound').classList.toggle('on', store.sound);
+    soundLabel();
     $('foot').replaceChildren(
       el('p', {}, tr('about')),
       el('nav', {},
@@ -925,11 +928,19 @@ const WIL = (() => {
       else { render(true); window.scrollTo(0, 0); }
     });
     // 日をまたいで戻ってきたとき。解いている途中の盤面は残して、見出しと案内だけ直す
-    const wake = () => {
+    const wake = async () => {
       if (document.visibilityState === 'hidden' || !view || view.c.kind !== 'daily' || view.today === todayNumber()) return;
       if (view.follow && !inProgress(view.s)) homeDay = null;
-      render();
+      // 案内は上に足されるので、後ろから数えて同じ部品にフォーカスを戻す
+      const parts = () => [...$('app').querySelectorAll('button, a, input, select, [tabindex]')], before = parts();
+      const at = before.indexOf(document.activeElement), back = at < 0 ? 0 : before.length - at, n = view.c.n;
+      await render();
+      if (!back || !view) return;
+      const target = view.c.n === n ? parts().at(-back) : $('app').querySelector('h1');
+      if (target) target.focus({ preventScroll: true });
     };
+    // 別のタブで音を切り替えたとき、ボタンの表示もそろえる
+    addEventListener('storage', () => { sync(); soundLabel(); });
     document.addEventListener('visibilitychange', wake);
     addEventListener('pageshow', wake);
     addEventListener('focus', wake);
