@@ -14,7 +14,7 @@ HOW TO PLAY
 - A wrong guess costs 1 trust. Lose all 3 and the case goes unsolved
 
 A NEW CASE EVERY DAY
-- Everyone gets the same case: three suspects on weekdays, four suspects and two time slots on weekends
+- Everyone gets the same case: three suspects Monday to Thursday, four from Friday to Sunday, and two time slots on weekends
 - Missed a day? Play any past case from the calendar
 - Share your result as a card. Friends can try the same case on the web, no app needed
 

@@ -336,6 +336,16 @@ final class NextGenerationTests: XCTestCase {
         XCTAssertTrue(DailyResult(dateKey: "k", number: 1, solved: true, stars: 1, seconds: 1, asks: 0, mistakes: 0).playedOnTime)
     }
 
+    /// 共有カードの人数が、実際の嘘つきの人数と合う
+    @MainActor
+    func testShareTaglineMatchesLiars() {
+        for c in Library.shared.allCases {
+            let line = ShareCardView.tagline(for: c)
+            let three = line == AppLanguage.tr("この中に、事実と違う話が3人分。")
+            XCTAssertEqual(three, c.liars.count == 3, c.id)
+        }
+    }
+
     func testShareLinks() {
         let chapter = ShareText.chapter(2, index: 3, solved: true, seconds: 65, asks: 1, stars: 2, language: .ja)
         XCTAssertEqual(chapter, "ウソつきは誰だ？ 第2章 第3事件\n🕵️ 解決 1:05\n🔍 聞き込み 1/3\n⭐⭐\nhttps://changch223.github.io/claudebestgame/")

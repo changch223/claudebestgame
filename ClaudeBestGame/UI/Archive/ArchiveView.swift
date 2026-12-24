@@ -114,6 +114,8 @@ struct ArchiveView: View {
                     }
                 }
             }
+            // 7 列に収まる大きさまで（読み上げのラベルは別に付けている）
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
         }
     }
 
@@ -123,7 +125,7 @@ struct ArchiveView: View {
             router.path.append(solved == nil ? .daily(key) : .dailyRecord(key))
         } label: {
             VStack(spacing: 2) {
-                Text(verbatim: "\(day)").font(.system(.footnote, weight: .black))
+                Text(verbatim: "\(day)").font(.system(.footnote, weight: .black)).lineLimit(1).minimumScaleFactor(0.6)
                 Image(systemName: state == .solved ? "checkmark" : (state == .failed ? "xmark" : "circle.dotted"))
                     .font(.system(size: 10, weight: .black))
             }

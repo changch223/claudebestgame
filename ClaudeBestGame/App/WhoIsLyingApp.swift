@@ -16,6 +16,11 @@ final class Router {
     var showSettings = false
     var showPurchase = false
     var brokenLink = false
+    /// 進行中のデイリーを開いている（離れると迷宮入り）
+    var confirmRoute: Route?
+    /// 確認待ちのリンク
+    var pendingLink: URL?
+    var leaveConfirmed = false
 
     nonisolated deinit {}
 }
@@ -116,32 +121,60 @@ struct RootView: View {
             Text("リンクが壊れているか、新しい版のアプリで作られたものです。")
         }
         .onOpenURL(perform: open)
+        .onChange(of: router.leaveConfirmed) { _, confirmed in
+            guard confirmed else { return }
+            let url = router.pendingLink
+            router.leaveConfirmed = false
+            router.pendingLink = nil
+            router.confirmRoute = nil
+            if let url { open(url) }
+        }
         .onAppear {
             firstLaunch()
             openDebugScreen()
             GameCenterService.shared.authenticate()
         }
+        #if DEBUG
+        // `-UITestLink wholies://d/5`：画面を開いて 6 秒後にリンクを受け取ったことにする
+        .task {
+            guard let s = UserDefaults.standard.string(forKey: "UITestLink"), let url = URL(string: s) else { return }
+            try? await Task.sleep(for: .seconds(6))
+            open(url)
+        }
+        #endif
     }
 
     // MARK: URL
 
     private func open(_ url: URL) {
         guard let link = DeepLink(url: url) else { return }
+        // いま解いている事件へのリンクなら、そのまま続ける
+        if let key = dailyKey(link), router.path.last == .daily(key) { return }
+        if let top = router.path.last, top == router.confirmRoute {
+            router.pendingLink = url
+            return
+        }
         router.showSettings = false
         router.showPurchase = false
         switch link {
-        case .today:
-            openDaily(DateKey.today())
-        case .number(let n):
-            // 未来の番号は今日の事件へ
-            let today = DateKey.today()
-            openDaily(n >= DateKey.number(today) ? today : DateKey.key(fromDays: DateKey.days(DateKey.epoch) + n - 1))
+        case .today, .number:
+            if let key = dailyKey(link) { openDaily(key) }
         case .custom(let payload):
             if let parts = Library.shared.parts, CustomCase(payload: payload, parts: parts) != nil {
                 router.path = [.custom(payload)]
             } else {
                 router.brokenLink = true
             }
+        }
+    }
+
+    private func dailyKey(_ link: DeepLink) -> String? {
+        let today = DateKey.today()
+        switch link {
+        case .today: return today
+        // 未来の番号は今日の事件へ
+        case .number(let n): return n >= DateKey.number(today) ? today : DateKey.key(fromDays: DateKey.days(DateKey.epoch) + n - 1)
+        case .custom: return nil
         }
     }
 

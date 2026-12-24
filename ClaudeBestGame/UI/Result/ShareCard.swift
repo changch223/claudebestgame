@@ -19,10 +19,11 @@ struct ShareCardView: View {
         return Array(faces.prefix(4))
     }
 
-    static func tagline(for rule: CaseRule) -> String {
-        switch rule {
+    static func tagline(for c: CaseFile) -> String {
+        switch c.rule {
         case .single: return AppLanguage.tr("この中に、嘘つきがひとり。")
         case .accomplices: return AppLanguage.tr("この中に、嘘つきがふたり。")
+        case .whiteLie where c.liars.count > 2, .mistake where c.liars.count > 2: return AppLanguage.tr("この中に、事実と違う話が3人分。")
         case .whiteLie, .mistake: return AppLanguage.tr("この中に、事実と違う話がふたり分。")
         }
     }
@@ -114,7 +115,7 @@ struct DailyShareButton<Label: View>: View {
             card: caseFile.map { c in
                 {
                     ShareCardView(heading: AppLanguage.tr("ウソつきは誰だ？ #%lld", number),
-                                  tagline: ShareCardView.tagline(for: c.rule),
+                                  tagline: ShareCardView.tagline(for: c),
                                   result: solved
                                     ? AppLanguage.tr("%@で解決 %@", Scoring.timeString(seconds), String(repeating: "★", count: stars))
                                     : AppLanguage.tr("迷宮入り"),

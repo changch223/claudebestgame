@@ -84,22 +84,16 @@
 		};
 		570C3BE32FACCF11004C268F /* ClaudeBestGameTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
 			path = ClaudeBestGameTests;
 			sourceTree = "<group>";
 		};
 		570C3BED2FACCF11004C268F /* ClaudeBestGameUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
 			path = ClaudeBestGameUITests;
 			sourceTree = "<group>";
 		};
 		AB490517AC9B1E4CC75802E8 /* ClaudeBestGameWidget */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-			);
 			path = ClaudeBestGameWidget;
 			sourceTree = "<group>";
 		};

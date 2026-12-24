@@ -186,7 +186,7 @@ struct ResultView: View {
                 },
                 card: {
                     ShareCardView(heading: Library.shared.title(of: found.chapter) + " " + c.title,
-                                  tagline: ShareCardView.tagline(for: c.rule),
+                                  tagline: ShareCardView.tagline(for: c),
                                   result: resultLine,
                                   faces: ShareCardView.silhouettes(c))
                 },
@@ -205,7 +205,7 @@ struct ResultView: View {
             ShareButton(
                 text: { ShareText.custom(custom, title: c.title) },
                 card: {
-                    ShareCardView(heading: c.title, tagline: ShareCardView.tagline(for: c.rule),
+                    ShareCardView(heading: c.title, tagline: ShareCardView.tagline(for: c),
                                   result: AppLanguage.tr("あなたは見抜ける？"), faces: ShareCardView.silhouettes(c))
                 },
                 label: { Label("この事件を送る", systemImage: "paperplane.fill") })

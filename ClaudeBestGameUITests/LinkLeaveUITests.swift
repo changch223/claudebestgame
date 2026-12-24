@@ -1,0 +1,21 @@
+import XCTest
+
+/// 今日の事件の途中で別の事件のリンクを開いたとき、確認なしにやり直せないこと
+final class LinkLeaveUITests: XCTestCase {
+    private func launch() -> XCUIApplication {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(ja)", "-UITestInMemory", "YES", "-UITestDate", "2026-12-24",
+                               "-UITestScreen", "daily:2026-12-24", "-UITestLink", "wholies://d/5"]
+        app.launch()
+        return app
+    }
+
+    func testLeavingByLinkAsksFirst() {
+        let app = launch()
+        let leave = app.buttons["やめて迷宮入りにする"]
+        XCTAssertTrue(leave.waitForExistence(timeout: 40))
+        XCTAssertTrue(app.staticTexts["デイリー #24"].exists)
+        leave.tap()
+        XCTAssertTrue(app.staticTexts["デイリー #5"].waitForExistence(timeout: 20))
+    }
+}

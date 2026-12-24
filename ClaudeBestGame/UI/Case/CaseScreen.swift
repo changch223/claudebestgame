@@ -116,6 +116,30 @@ extension CaseRule {
     }
 }
 
+/// 進行中の「今日の事件」からリンクで離れるときも、戻るボタンと同じ確認を出す
+private struct LeaveForLink: ViewModifier {
+    let route: Route
+    let mustConfirm: Bool
+    /// 「どちらが嘘？」の表示中は、答え終わってから聞く
+    let choosing: Bool
+    @Binding var confirming: Bool
+    @Environment(Router.self) private var router
+
+    func body(content: Content) -> some View {
+        content
+            .onChange(of: mustConfirm, initial: true) { _, must in
+                router.confirmRoute = must ? route : nil
+                if !must, !router.leaveConfirmed { router.pendingLink = nil }
+            }
+            .onChange(of: router.pendingLink) { ask() }
+            .onChange(of: choosing) { ask() }
+    }
+
+    private func ask() {
+        if router.pendingLink != nil, mustConfirm, !choosing { confirming = true }
+    }
+}
+
 struct CaseView: View {
     let session: CaseSession
     let route: Route
@@ -146,6 +170,7 @@ struct CaseView: View {
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if session.askingCulprit && session.isPlaying {
                     CulpritPanel(session: session)
+                        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
                         .transition(reduceMotion ? .opacity : .move(edge: .bottom))
                 }
             }
@@ -170,11 +195,12 @@ struct CaseView: View {
             Button("やめて迷宮入りにする", role: .destructive) {
                 session.forfeit()
                 record()
-                leave()
+                if router.pendingLink == nil { leave() } else { router.leaveConfirmed = true }
             }
-            Button("続ける", role: .cancel) {}
+            Button("続ける", role: .cancel) { router.pendingLink = nil }
         }
         .onChange(of: session.phase) { record() }
+        .modifier(LeaveForLink(route: route, mustConfirm: mustConfirmLeave, choosing: session.pendingChoice != nil, confirming: $confirmingLeave))
         // 触覚
         .sensoryFeedback(.selection, trigger: session.selectedID) { _, new in haptics && new != nil }
         .sensoryFeedback(.impact(weight: .medium), trigger: session.dragSourceID) { _, new in haptics && new != nil }
@@ -198,6 +224,8 @@ struct CaseView: View {
 
     private var isDaily: Bool { if case .daily = route { return true } else { return false } }
     private var isPast: Bool { if case .daily(let key) = route { return key < DateKey.today() } else { return false } }
+
+    private var mustConfirmLeave: Bool { isDaily && !session.isPractice && session.isPlaying }
 
     private func leave() {
         if !router.path.isEmpty { router.path.removeLast() }
@@ -239,7 +267,7 @@ struct CaseView: View {
         VStack(spacing: 6) {
             HStack(spacing: 12) {
                 BackButton {
-                    if isDaily && !session.isPractice && session.isPlaying {
+                    if mustConfirmLeave {
                         confirmingLeave = true
                     } else {
                         leave()
@@ -250,12 +278,12 @@ struct CaseView: View {
                     Text(verbatim: caseLabel)
                         .font(.system(.caption, weight: .bold))
                         .foregroundStyle(Color.ink2)
-                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                        .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
                         .minimumScaleFactor(0.7)
                     Text(session.caseFile.title)
                         .scaledFont(19)
                         .foregroundStyle(Color.ink)
-                        .lineLimit(typeSize.isAccessibilitySize ? nil : 1)
+                        .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
                         .minimumScaleFactor(0.7)
                 }
                 Spacer()
@@ -278,23 +306,40 @@ struct CaseView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
-            HStack(alignment: .firstTextBaseline, spacing: 8) {
-                Text(verbatim: session.caseFile.rule.sentence)
-                    .font(.system(.caption, weight: .bold))
-                    .foregroundStyle(Color.ink)
-                    .fixedSize(horizontal: false, vertical: true)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                Text(verbatim: AppLanguage.tr("嘘つき %lld/%lld", session.foundCount, session.caseFile.liars.count))
-                    .font(.system(.caption, weight: .black))
-                    .monospacedDigit()
-                    .foregroundStyle(Color.shu)
-                    .fixedSize()
-            }
+            // 大きい文字では、規則は本文と一緒に送れるようにする（証言が隠れないように）
+            if !typeSize.isAccessibilitySize { ruleRow }
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 8)
         .background(Color.paper)
         .overlay(alignment: .bottom) { Rectangle().fill(Color.rule).frame(height: 1) }
+    }
+
+    /// 規則の一文と、見抜いた数
+    private var ruleRow: some View {
+        let layout = typeSize.isAccessibilitySize
+            ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6))
+            : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 8))
+        return layout {
+            Text(verbatim: session.caseFile.rule.sentence)
+                .font(.system(.caption, weight: .bold))
+                .foregroundStyle(Color.ink)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            Text(verbatim: foundLabel)
+                .font(.system(.caption, weight: .black))
+                .monospacedDigit()
+                .foregroundStyle(Color.shu)
+                .fixedSize()
+        }
+    }
+
+    /// 勘違いの章は、嘘つきが 1 人だけなので「食い違い」と数える
+    private var foundLabel: String {
+        let found = session.foundCount, total = session.caseFile.liars.count
+        return session.caseFile.rule == .mistake
+            ? AppLanguage.tr("食い違い %lld/%lld", found, total)
+            : AppLanguage.tr("嘘つき %lld/%lld", found, total)
     }
 
     private var caseLabel: String {
@@ -364,6 +409,7 @@ struct CaseView: View {
 
     private var listContent: some View {
         VStack(alignment: .leading, spacing: 18) {
+            if typeSize.isAccessibilitySize { ruleRow }
             introBlock(font: .body)
             ForEach(session.caseFile.persons) { person in
                 PersonSection(person: person, session: session, frames: frames)
@@ -817,7 +863,7 @@ struct CulpritPanel: View {
         // 見抜いた順がヒントにならないよう、人物の並びで出す
         let people = session.caseFile.persons.filter { session.foundLiars.contains($0.id) }
         VStack(spacing: 8) {
-            Text("犯人はどちら？")
+            Text(people.count > 2 ? "犯人は誰？" : "犯人はどちら？")
                 .scaledFont(18)
                 .foregroundStyle(Color.ink)
                 .accessibilityAddTraits(.isHeader)

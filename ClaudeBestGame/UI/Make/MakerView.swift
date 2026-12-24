@@ -81,6 +81,7 @@ struct MakerView: View {
                 }
             }
             .pickerStyle(.menu)
+            .dynamicTypeSize(...DynamicTypeSize.accessibility1)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(RoundedRectangle(cornerRadius: 10).fill(Color.sheet))
             heading("3人の名前（8文字まで）")
@@ -135,7 +136,7 @@ struct MakerView: View {
                     },
                     card: {
                         let c = made.caseFile(parts: parts, language: language)
-                        return ShareCardView(heading: c.title, tagline: ShareCardView.tagline(for: c.rule),
+                        return ShareCardView(heading: c.title, tagline: ShareCardView.tagline(for: c),
                                              result: AppLanguage.tr("あなたは見抜ける？"), faces: ShareCardView.silhouettes(c))
                     },
                     label: { Label("送る", systemImage: "paperplane.fill") })

@@ -76,6 +76,7 @@ final class PurchaseStore {
         message = nil
         do {
             try await AppStore.sync()
+            isPending = false
         } catch {
             message = AppLanguage.tr("復元できませんでした。通信を確認して、もう一度お試しください。")
             return
@@ -85,7 +86,10 @@ final class PurchaseStore {
     }
 
     private func handle(_ result: VerificationResult<StoreKit.Transaction>) async {
-        guard case .verified(let t) = result else { return }
+        guard case .verified(let t) = result else {
+            message = AppLanguage.tr("購入を確認できませんでした。「購入を復元」をお試しください。")
+            return
+        }
         await t.finish()
         // 取り消し（返金）もここに届く。currentEntitlements から外れる
         await refreshEntitlements()

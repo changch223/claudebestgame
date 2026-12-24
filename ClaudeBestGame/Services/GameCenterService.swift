@@ -17,7 +17,11 @@ final class GameCenterService {
     }
 
     private var started = false
-    private var pending: Set<Achievement> = []
+    /// 送れていない実績。連続日数は後で切れることがあるので、送れるまで端末に残す
+    private var pending: Set<Achievement> {
+        get { Set((UserDefaults.standard.stringArray(forKey: "gameCenterPending") ?? []).compactMap(Achievement.init)) }
+        set { UserDefaults.standard.set(newValue.map(\.rawValue).sorted(), forKey: "gameCenterPending") }
+    }
 
     private init() {}
 
@@ -56,15 +60,19 @@ final class GameCenterService {
 
     private func flush() {
         guard enabled, GKLocalPlayer.local.isAuthenticated, !pending.isEmpty else { return }
-        let list = pending.map { a in
+        let sending = pending
+        let list = sending.map { a in
             let g = GKAchievement(identifier: a.rawValue)
             g.percentComplete = 100
             g.showsCompletionBanner = true
             return g
         }
-        pending = []
         GKAchievement.report(list) { error in
-            if let error { Self.logger.info("実績を送れません: \(String(describing: error))") }
+            if let error {
+                Self.logger.info("実績を送れません: \(String(describing: error))")
+            } else {
+                Task { @MainActor in GameCenterService.shared.pending.subtract(sending) }
+            }
         }
     }
 
