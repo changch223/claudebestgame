@@ -44,7 +44,7 @@
      "text": "I was reading in the kids' room."
     },
     "c1": {
-     "text": "I-I was in the kids' room. With Nina."
+     "text": "I was in the kids' room with Nina."
     },
     "d1": {
      "text": "I was washing dishes in the kitchen."
@@ -69,12 +69,12 @@
   },
   "3-2": {
    "title": "The Dented Trumpet",
-   "intro": "After school, a trumpet in the instrument room was found dented. Only four students were still there. Whoever was in the instrument room did it.",
+   "intro": "After school, between 4 and 5 p.m., a trumpet was dented in the instrument room. Only four students were still there. Whoever was in the instrument room did it.",
    "coach": [
-    "Best friends, yet their stories don't match. Maybe they had no time to agree on one."
+    "Someone covering for a friend hasn't always agreed on a story with them."
    ],
    "slots": [
-    "After school"
+    "4–5 p.m."
    ],
    "places": {
     "P0": "instrument room",
@@ -89,7 +89,7 @@
     },
     "B": {
      "name": "Remy",
-     "role": "Avery's best friend"
+     "role": "Art club"
     },
     "C": {
      "name": "Morgan",
@@ -102,7 +102,7 @@
    },
    "items": {
     "a1": {
-     "text": "I was on the rooftop. I didn't see anyone."
+     "text": "I was on the rooftop. I was alone the whole time."
     },
     "b1": {
      "text": "I was in the gym. Avery was with me."
@@ -117,12 +117,12 @@
      "text": "Morgan never came to the gym."
     },
     "k1": {
-     "text": "Two people were in the classroom after school.",
+     "text": "Two people were in the classroom between 4 and 5 p.m.",
      "label": "Classroom desks"
     },
     "k2": {
-     "text": "Avery didn't go up to the rooftop after school.",
-     "label": "Rooftop door log"
+     "text": "Avery wasn't on the rooftop between 4 and 5 p.m.",
+     "label": "Rooftop camera"
     }
    },
    "explanation": "Avery never went to the rooftop. Remy wasn't in the gym but in the classroom with Morgan. Avery was in the instrument room, and Remy made up an alibi for a best friend."
@@ -181,7 +181,7 @@
     },
     "k1": {
      "text": "Two people were in the dining area between 2 and 3 p.m.",
-     "label": "Dining area tab"
+     "label": "Dining area people counter"
     }
    },
    "explanation": "Two people were in the dining area, so Rory's count of three is false. Gene was there with Hana, so Hana wasn't upstairs. Rory was in the prep room, and Hana was covering for an apprentice."
@@ -216,7 +216,7 @@
     },
     "D": {
      "name": "Hill",
-     "role": "Mentor"
+     "role": "Astronomer"
     }
    },
    "items": {
@@ -239,8 +239,8 @@
      "text": "All four of us were in the dome."
     },
     "k1": {
-     "text": "Entered with Moon's card between 11 p.m. and midnight.",
-     "label": "Dome entry log"
+     "text": "Moon was in the dome writing in it between 11 p.m. and midnight.",
+     "label": "Dome logbook"
     }
    },
    "explanation": "Hill was in the dome with Starling and Moon, so Kit's nap-room story is false. Moon says Kit never came to the dome either. Hill was protecting a student who longed to see that chart."
@@ -284,7 +284,7 @@
      "text": "I was in the front office from 8 to 9, and in the garden from 9 to 10."
     },
     "a2": {
-     "text": "Only one person was in the front office between 8 and 9."
+     "text": "I was the only one in the front office between 8 and 9."
     },
     "b1": {
      "text": "From 8 to 9 I was in the bath lounge with Sharon, the innkeeper. From 9 to 10 I was in the front office."
@@ -353,7 +353,7 @@
      "text": "I was in the garden, catching my breath."
     },
     "c1": {
-     "text": "I was finishing the cake in the kitchen. I didn't see anyone."
+     "text": "I was finishing the cake in the kitchen. I was alone the whole time."
     },
     "d1": {
      "text": "I was in the garden, rehearsing my speech."
@@ -366,7 +366,7 @@
     },
     "k1": {
      "text": "Vale was in the garden between 7 and 8 p.m.",
-     "label": "Garden guest list"
+     "label": "Photo taken in the garden"
     },
     "k2": {
      "text": "Miller wasn't in the dressing room between 7 and 8 p.m.",

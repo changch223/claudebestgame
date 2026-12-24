@@ -41,7 +41,7 @@
      "text": "I was at the counter writing price tags."
     },
     "a2": {
-     "text": "There was only one person at the counter."
+     "text": "I was the only one at the counter."
     },
     "b1": {
      "text": "I was browsing the upstairs shelves. Autry was with me."
@@ -59,15 +59,15 @@
      "text": "Sayer never came to the upstairs shelves."
     },
     "k1": {
-     "text": "Sayer didn't go up to the upstairs shelves between 4 and 5 p.m.",
-     "label": "Footprints on the stairs"
+     "text": "Sayer wasn't at the upstairs shelves between 4 and 5 p.m.",
+     "label": "Upstairs camera"
     }
    },
-   "explanation": "Sayer never went upstairs, despite claiming to. The person Ivy saw wasn't Page, who was at the counter. Ivy simply mistook someone through the window. Sayer was in the back room."
+   "explanation": "Sayer wasn't upstairs, despite claiming to be. Page was at the counter. What Ivy saw was Page's reflection in the café window. Sayer was in the back room."
   },
   "4-2": {
    "title": "The Festival Donation Box",
-   "intro": "During the fireworks, between 7 and 8 p.m., the donation box vanished from the main tent. Only four people were around. Whoever was in the main tent did it.",
+   "intro": "Between 7 and 8 p.m., the donation box vanished from the main tent. Everyone else had crossed the river to watch the fireworks, and only four people stayed on the festival grounds. Whoever was in the main tent did it.",
    "coach": [
     "In the dark, it's easy to mistake a face."
    ],
@@ -100,7 +100,7 @@
    },
    "items": {
     "a1": {
-     "text": "I was greeting people at the gate. I could see Kent down by the riverside."
+     "text": "I was minding the lanterns at the gate. I could see Kent down by the riverside."
     },
     "a2": {
      "text": "Tuck never came to the gate."
@@ -119,10 +119,10 @@
     },
     "k1": {
      "text": "Only one person was at the gate between 7 and 8 p.m.",
-     "label": "Gate counter"
+     "label": "Gate people counter"
     }
    },
-   "explanation": "Momo was at the food stalls with Kent, so Tuck lied about being by the river with Momo. Yates also placed Kent by the river, but that was a mix-up in the dark. Yates really was at the gate. Tuck was in the main tent."
+   "explanation": "Momo was at the food stalls with Kent, so Tuck lied about being by the river with Momo. Yates also placed Kent by the river, but what Yates saw in the dark was Kent's festival coat, hung up to dry. Yates really was at the gate. Tuck was in the main tent."
   },
   "4-3": {
    "title": "The Reunion Time Capsule",
@@ -174,7 +174,7 @@
      "text": "I was in the assembly hall with Hale."
     },
     "d1": {
-     "text": "I was in the library, looking at the books. I didn't see anyone."
+     "text": "I was in the library, looking at the books. I was alone the whole time."
     },
     "k1": {
      "text": "The motion-sensor lights stayed off between 6 and 7 p.m. Nobody was in the library.",
@@ -243,11 +243,11 @@
      "label": "Big tank camera"
     }
    },
-   "explanation": "Marlow was at the big tank, yet Capen claimed Marlow was in the jellyfish hall. Capen lied. Coral thought Capen was at the big tank, but the camera says otherwise. Coral was mistaken, and Capen was in the control room."
+   "explanation": "Marlow was at the big tank, yet Capen claimed Marlow was in the jellyfish hall. Capen lied. Coral thought Capen was at the big tank, but the camera says otherwise. Coral was thinking of a moment before closing. Capen was in the control room."
   },
   "4-5": {
    "title": "The Night Train Blueprints",
-   "intro": "Aboard a night train, blueprints vanished from the baggage car between 8 and 9 p.m. Only four people were aboard. Whoever was in the baggage car between 8 and 9 did it.",
+   "intro": "Aboard a night train, blueprints vanished from the baggage car between 8 and 9 p.m. Only four people were in the passenger cars. Whoever was in the baggage car between 8 and 9 did it.",
    "coach": [
     "Look for clashes in both the headcount and the hour."
    ],
@@ -287,7 +287,7 @@
      "text": "From 8 to 9 I was writing in the dining car, with Carr."
     },
     "b2": {
-     "text": "Carr wasn't in the baggage car between 9 and 10."
+     "text": "I stayed in the dining car from 9 to 10. Carr was there too."
     },
     "c1": {
      "text": "From 8 to 9 I was in the dining car with Wander. From 9 to 10 I was there too."
@@ -303,10 +303,10 @@
     },
     "k1": {
      "text": "Three people were in the dining car between 8 and 9 p.m.",
-     "label": "Dining car orders"
+     "label": "Dining car people counter"
     }
    },
-   "explanation": "Three people were in the dining car from 8 to 9, so Steele's claim of four was a lie. Perry was there with Wander, not in the observation car as Carr said, but that was an honest mistake. The three diners were Carr, Wander and Perry. Steele was in the baggage car."
+   "explanation": "Three people were in the dining car from 8 to 9, so Steele's claim of four was a lie. Perry was there with Wander, not in the observation car as Carr said, but Carr was honestly thinking of an earlier hour. The three diners were Carr, Wander and Perry. Steele was in the baggage car."
   },
   "4-6": {
    "title": "The Abbey's Manuscript",
@@ -353,10 +353,10 @@
      "text": "Vale never came to the cloister."
     },
     "b1": {
-     "text": "I was admiring the view from the bell tower. I didn't see anyone."
+     "text": "I was admiring the view from the bell tower. I was alone the whole time."
     },
     "c1": {
-     "text": "I was resting in the refectory. I didn't see anyone."
+     "text": "I was resting in the refectory. I was alone the whole time."
     },
     "d1": {
      "text": "I was sweeping the cloister."
@@ -379,7 +379,7 @@
      "label": "Cloister camera"
     }
    },
-   "explanation": "Ash wasn't in the vault, so the figure Forrest saw was someone else. Ash counted two people in the cloister, but Dayton claimed three. Dayton lied. The figure in the vault was Dayton, wearing a similar coat."
+   "explanation": "Ash wasn't in the vault, so the figure Forrest saw was someone else. Ash counted two people in the cloister, but Dayton claimed three. Dayton lied. The figure in the vault was Dayton, in a similar coat. Forrest never noticed the real Ash at the far end of the cloister."
   }
  }
 }

@@ -40,7 +40,7 @@
      "text": "I was in the bedroom, fast asleep."
     },
     "c1": {
-     "text": "I was knitting in the living room. Didn't see a soul."
+     "text": "I was knitting in the living room. I was alone the whole time."
     },
     "k1": {
      "text": "All cold around 11 p.m. Nobody was in the bedroom.",
@@ -84,10 +84,10 @@
    },
    "items": {
     "a1": {
-     "text": "I was counting stock in the stockroom. I didn't see anyone."
+     "text": "I was counting stock in the stockroom. I was alone the whole time."
     },
     "b1": {
-     "text": "Prepping in the kitchen. Didn't see anybody."
+     "text": "Prepping in the kitchen. I was alone the whole time."
     },
     "c1": {
      "text": "I was clearing the terrace. Mills was with me."
@@ -102,8 +102,8 @@
      "text": "Holt never came to the stockroom."
     },
     "k1": {
-     "text": "Entered with Mills's card between 9 and 10 p.m.",
-     "label": "Stockroom entry log"
+     "text": "Mills was in the stockroom filling it in between 9 and 10 p.m.",
+     "label": "Stockroom inventory sheet"
     },
     "k2": {
      "text": "Shoe prints from two people, left between 9 and 10 p.m.",
@@ -162,10 +162,10 @@
      "text": "There were just two people on the stage."
     },
     "d1": {
-     "text": "I was in the dressing room going over the cues. I didn't see anyone."
+     "text": "I was in the dressing room going over the cues. I was alone the whole time."
     },
     "d2": {
-     "text": "There was only one person in the dressing room."
+     "text": "I was the only one in the dressing room."
     },
     "k1": {
      "text": "Dane never came to the dressing room between 9 and 10 p.m.",
@@ -232,7 +232,7 @@
   },
   "2-5": {
    "title": "The Hotel Vault",
-   "intro": "Between 8 and 9 p.m., jewels vanished from a grand hotel's vault. We asked about that hour and the next. Only four people were involved.",
+   "intro": "Between 8 and 9 p.m., jewels vanished from a grand hotel's vault. We asked about that hour and the next. Only four people were around.",
    "coach": [
     "Watch the hours. Being together afterward isn't an alibi."
    ],

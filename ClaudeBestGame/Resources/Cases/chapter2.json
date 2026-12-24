@@ -85,7 +85,7 @@
      "kind": "statement",
      "speaker": "C",
      "hidden": false,
-     "text": "居間で編み物をしていたよ。誰にも会わなかったねえ。",
+     "text": "居間で編み物をしていたよ。ずっと1人だったねえ。",
      "claims": [
       {
        "type": "at",
@@ -181,7 +181,7 @@
      "kind": "statement",
      "speaker": "A",
      "hidden": false,
-     "text": "倉庫で在庫を数えていました。誰にも会っていません。",
+     "text": "倉庫で在庫を数えていました。ずっと1人でした。",
      "claims": [
       {
        "type": "at",
@@ -201,7 +201,7 @@
      "kind": "statement",
      "speaker": "B",
      "hidden": false,
-     "text": "厨房で仕込みだ。誰とも会ってない。",
+     "text": "厨房で仕込みだ。ずっと1人だ。",
      "claims": [
       {
        "type": "at",
@@ -285,9 +285,9 @@
     {
      "id": "k1",
      "kind": "clue",
-     "label": "倉庫の入室記録",
+     "label": "倉庫の在庫表",
      "hidden": false,
-     "text": "21時台、水野のカードで入室。",
+     "text": "21時台、水野本人が倉庫で記入していた。",
      "claims": [
       {
        "type": "at",
@@ -465,7 +465,7 @@
      "kind": "statement",
      "speaker": "D",
      "hidden": false,
-     "text": "楽屋で段取りを確認していました。誰にも会っていません。",
+     "text": "楽屋で段取りを確認していました。ずっと1人でした。",
      "claims": [
       {
        "type": "at",
@@ -485,8 +485,14 @@
      "kind": "statement",
      "speaker": "D",
      "hidden": true,
-     "text": "楽屋にいたのは、ひとりだけです。",
+     "text": "楽屋にいたのは、私ひとりだけです。",
      "claims": [
+      {
+       "type": "at",
+       "person": "D",
+       "place": "P1",
+       "slot": 0
+      },
       {
        "type": "count",
        "place": "P1",
@@ -686,7 +692,7 @@
    "id": "2-5",
    "index": 5,
    "title": "ホテルの金庫室",
-   "intro": "20時台、老舗ホテルの金庫室から宝石が消えた。その時間と21時台の行動を聞いた。関係者は4人だけ。",
+   "intro": "20時台、老舗ホテルの金庫室から宝石が消えた。その時間と21時台の行動を聞いた。その場にいたのは4人だけ。",
    "coach": [
     "時間帯に注意。犯行のあとに一緒でも、アリバイにはならない。"
    ],

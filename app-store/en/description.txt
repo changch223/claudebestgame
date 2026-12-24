@@ -1,38 +1,47 @@
-One rule: only the culprit lies.
+Only the culprit lies.
 
 You get the suspects' statements and the evidence left at the scene.
 Find the two that can't both be true, draw a line between them, and stamp the lie.
 That line is your proof.
 
-Each case takes about a minute. Perfect for the commute or right before bed.
+Cases start at about a minute. Perfect for the commute or right before bed.
 
 HOW TO PLAY
-- The people on the cards are the only people involved
-- Evidence is always true, and so is everyone except the culprit
+- The people on the cards are the only people involved, and evidence is always true
 - Tap two cards to link them, or press and drag between them
 - When two statements clash, decide who's lying
 - Not enough to go on? "Ask more" reveals a hidden statement (3 per case)
 - A wrong guess costs 1 trust. Lose all 3 and the case goes unsolved
 
 A NEW CASE EVERY DAY
-- Everyone gets the same daily case
-- Three suspects on weekdays; four suspects and two time slots on weekends
-- Share your time, questions used and stars as an emoji card
-- Keep your streak going
+- Everyone gets the same case: three suspects on weekdays, four suspects and two time slots on weekends
+- Missed a day? Play any past case from the calendar
+- Share your result as a card. Friends can try the same case on the web, no app needed
 
-THE CASEBOOK
-Chapter 1, "One Liar", has 6 handcrafted cases: a missing cake, a vanished painting, a will swapped during a storm, pearls stolen at sea, and more.
-Each case adds a new way of thinking, so you get better as you go.
-More chapters (accomplices, white lies, false memories and a mastermind) are on the way.
+MAKE YOUR OWN CASE
+- Enter three names, pick the liar, and send a link
+- "Who ate the pudding in the fridge?" lands in your friend's messages
+- Every combination has exactly one answer
+
+THE CASEBOOK: 5 CHAPTERS, 30 CASES
+Chapter 1, One Liar: only the culprit lies
+Chapter 2, Accomplices: two liars at once
+Chapter 3, White Lies: lies told to protect someone
+Chapter 4, False Memories: honest mistakes
+Chapter 5, The Mastermind: every line connects
+
+All 6 cases in Chapter 1 and the first case of Chapters 2 to 5 are free. A single one-time purchase unlocks the other 20.
 
 ALWAYS SOLVABLE BY LOGIC
-Every case is checked to have exactly one answer before you see it. You never need to guess.
+Every case is checked to have exactly one answer before you see it.
 
 PLAY WORRY-FREE
-- No ads
-- Works fully offline
-- No data collected
-- Supports Dark Mode, larger text and VoiceOver
+- No ads, and the developer collects no data
+- Cases work offline (purchases, Game Center and shared web links need a connection)
+- Widgets and optional Game Center achievements
+- Supports Dark Mode, larger text, VoiceOver and Reduce Motion
 
-For fans of mystery novels, logic puzzles and whodunits.
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy: https://changch223.github.io/claudebestgame/privacy.html
+
 So, who's lying?

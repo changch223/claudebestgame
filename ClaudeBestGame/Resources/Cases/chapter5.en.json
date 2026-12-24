@@ -4,7 +4,7 @@
  "cases": {
   "5-1": {
    "title": "Two Familiar Faces",
-   "intro": "Between 9 and 10 p.m., the papers for the celadon vase vanished from the archive of an appraisal office. Only five people were there, including Doyle, once a museum guard, and Nash, once a sales director.",
+   "intro": "Between 9 and 10 p.m., the papers for the celadon vase vanished from the archive of an appraisal office. Only five people were there, and some of the faces look familiar.",
    "coach": [
     "Two liars here, and both of them did it.",
     "In this final chapter the rule changes from case to case. Check it first."
@@ -57,18 +57,18 @@
      "text": "Gale was in the workroom too."
     },
     "e1": {
-     "text": "I was on the rooftop, on the phone. I didn't see anyone."
+     "text": "I was on the rooftop, on the phone. I was alone the whole time."
     },
     "k1": {
      "text": "Signs show two people were in the archive between 9 and 10 p.m.",
      "label": "Archive chairs"
     },
     "k2": {
-     "text": "Gale's card was used to go out to the rooftop between 9 and 10 p.m.",
-     "label": "Rooftop door log"
+     "text": "Gale is on camera on the rooftop between 9 and 10 p.m.",
+     "label": "Rooftop camera"
     }
    },
-   "explanation": "Gale was alone on the rooftop, so Doyle lied about patrolling it, and Nash lied about seeing Gale in the workroom. The two had been caught before, in separate cases. Who brought them together? \"We were only hired,\" they said, and nothing more."
+   "explanation": "Gale was alone on the rooftop, so Doyle lied about patrolling it, and Nash lied about seeing Gale in the workroom. The museum painting, the office safe: the two had been caught before, in separate cases. Who brought them together? \"We were only hired,\" they said, and nothing more."
   },
   "5-2": {
    "title": "The Erased Address",
@@ -137,8 +137,8 @@
      "label": "Garage camera"
     },
     "k2": {
-     "text": "Willow didn't enter the dispatch room between 8 and 9 p.m.",
-     "label": "Dispatch room log"
+     "text": "Willow wasn't in the dispatch room between 8 and 9 p.m.",
+     "label": "Dispatch room camera"
     }
    },
    "explanation": "Marty was in neither the warehouse nor the garage. Kaye was protecting a rookie who had been threatened into erasing the record. The address was recovered. It read: \"Vale, Antiques.\""
@@ -147,7 +147,7 @@
    "title": "Vale's Shop",
    "intro": "Between 11 a.m. and noon, a ledger was burned in the basement of Vale's antiques shop. Only five people were there. Whoever was in the basement did it.",
    "coach": [
-    "Besides the culprit, one person is honestly mistaken, though right about where they themselves were."
+    "Besides the culprit, one person is honestly mistaken, but always right about where they themselves were."
    ],
    "slots": [
     "11 a.m.–noon"
@@ -207,7 +207,7 @@
      "label": "Courtyard stepping stones"
     }
    },
-   "explanation": "Only one person was in the courtyard, so Thornton, who counted two, lied. Skye assumed Vale was in the tea room out of habit. Vale told the truth. Vale never seems to lie. Someone else always does it instead."
+   "explanation": "Only one person was in the courtyard, so Thornton, who counted two, lied. Skye heard the kettle in the tea room and assumed Vale was there, as usual. Vale told the truth. Vale never seems to lie. Someone else always does it instead."
   },
   "5-4": {
    "title": "The Gallery at Night",
@@ -235,7 +235,7 @@
     },
     "C": {
      "name": "Sable",
-     "role": "Ritz's mentor"
+     "role": "Painter"
     },
     "D": {
      "name": "Gale",
@@ -259,7 +259,7 @@
      "text": "I was doing research in the print room."
     },
     "k1": {
-     "text": "Ritz isn't on camera in the showroom between 10 and 11 p.m.",
+     "text": "Ritz wasn't in the showroom between 10 and 11 p.m.",
      "label": "Showroom camera"
     },
     "k2": {
@@ -267,13 +267,13 @@
      "label": "Showroom camera, second clip"
     }
    },
-   "explanation": "Bell was in the showroom, so Ritz lied about the loading bay. Sable was in the showroom, but Ritz wasn't. A mentor was covering for a student. Beneath the changes, the original list could still be read: a painting, a will, a pearl necklace. Beside each one was the same mark, the letter V."
+   "explanation": "Bell was in the showroom, so Ritz lied about the loading bay. Sable was in the showroom, but Ritz wasn't. Sable once taught Ritz, and was covering for a former student. Beneath the changes, the original list could still be read: a painting, a will, a pearl necklace. Beside each one was the same mark, the letter V."
   },
   "5-5": {
    "title": "Rendezvous at Sea",
    "intro": "A liner docked in port. Between 8 and 9 p.m., the passenger list vanished from the captain's cabin. Only four people were aboard. Whoever was in the captain's cabin between 8 and 9 did it.",
    "coach": [
-    "Besides the culprit, one person is honestly mistaken, though right about where they themselves were.",
+    "Besides the culprit, one person is honestly mistaken, but always right about where they themselves were.",
     "You'll need two questions. Choose carefully."
    ],
    "slots": [
@@ -327,15 +327,15 @@
      "text": "From 9 to 10 I was out on the deck, getting some air."
     },
     "k1": {
-     "text": "Sayles didn't enter the captain's cabin between 8 and 9 p.m.",
-     "label": "Captain's cabin key log"
+     "text": "Sayles wasn't in the captain's cabin between 8 and 9 p.m.",
+     "label": "Captain's cabin camera"
     }
    },
-   "explanation": "Two people were in the bar from 8 to 9, so Kurt, who counted three, lied. Captain Stone was in the bar, not the engine room. Sayles was mistaken, and was in the cabin only later. On the last page of the list was tonight's guest: Vale."
+   "explanation": "Two people were in the bar from 8 to 9, so Kurt, who counted three, lied. Captain Stone was in the bar, not the engine room. Sayles had heard the captain's voice through the speaking tube and thought it was close by. Sayles was in the cabin only later. On the last page of the list was tonight's guest: Vale."
   },
   "5-6": {
    "title": "The Mastermind",
-   "intro": "A mansion on a stormy night. Between 11 p.m. and midnight, the celadon vase was switched in the study. Only five people had gathered. Whoever was in the study is the mastermind behind everything.",
+   "intro": "A mansion on a stormy night. Between 11 p.m. and midnight, the celadon vase, found at last, was switched for a fake in the study. Only five people had gathered. Whoever was in the study is the mastermind behind the vase affair.",
    "coach": [
     "Three liars tonight: the mastermind, and two people covering for them.",
     "Expose all three, then name the mastermind."
@@ -391,25 +391,25 @@
      "text": "I was in the entrance hall with Gale."
     },
     "d2": {
-     "text": "Vale never came to the dining room."
+     "text": "You can see the dining room from the entrance hall. Vale wasn't there."
     },
     "e1": {
      "text": "I was keeping watch in the entrance hall. Iris was there too."
     },
     "k1": {
-     "text": "Only one person was in the dining room between 11 p.m. and midnight.",
-     "label": "Dining room teacups"
+     "text": "One chair was used. Only one person was in the dining room between 11 p.m. and midnight.",
+     "label": "Dining room chairs"
     },
     "k2": {
      "text": "Hayes was in the greenhouse between 11 p.m. and midnight.",
      "label": "Greenhouse footprints"
     },
     "k3": {
-     "text": "Thornton didn't enter the study between 11 p.m. and midnight.",
+     "text": "Thornton wasn't in the study between 11 p.m. and midnight.",
      "label": "Floor outside the study"
     }
    },
-   "explanation": "Thornton was alone in the dining room. Vale lied, and so did Thornton and Hayes, covering for Vale. Vale was in the study. The one who always let others do the lying finally had to tell a lie in person. Every line you drew led here."
+   "explanation": "Thornton was alone in the dining room. Vale lied, and so did Thornton and Hayes, covering for Vale. Vale was in the study. Thornton had burned the ledger for Vale, too. The one who always let others do the lying finally had to tell a lie in person. Every line you drew led here."
   }
  }
 }

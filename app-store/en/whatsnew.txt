@@ -1,7 +1,8 @@
-A complete redesign. "White Lies" is now "Who's Lying?"
+Our biggest update yet.
 
-- New rule: only the culprit lies. Link the two clues that contradict
-- A new case every day, with shareable results and streaks
-- Chapter 1 of the Casebook: 6 handcrafted cases
-- Dark Mode, larger text and VoiceOver support
-- Now runs on iOS 17 and later
+- The suspects now have faces and expressions, with new sound effects. Three-suspect cases fit on one screen
+- Chapters 2 to 5 are here, for 30 cases in all. The first case of each is free; one purchase unlocks the rest
+- Play past daily cases from the calendar
+- Make your friends the suspects and send them a case by link. They can play on the web, too
+- Result cards, widgets, an optional morning reminder and optional Game Center achievements
+- A new app icon
