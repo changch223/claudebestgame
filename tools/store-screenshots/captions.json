@@ -1,6 +1,6 @@
 [
  {
-  "src": "tools/store-screenshots/raw/ja/01-solve.png",
+  "src": "tools/store-screenshots/raw/ja/01-board.png",
   "out": "app-store/screenshots/ja/01.png",
   "lang": "ja",
   "eyebrow": "犯人だけが嘘をつく",
@@ -8,39 +8,47 @@
   "sub": "矛盾する2つを線で結べば、事件解決。"
  },
  {
-  "src": "tools/store-screenshots/raw/ja/02-ask.png",
+  "src": "tools/store-screenshots/raw/ja/02-choice.png",
   "out": "app-store/screenshots/ja/02.png",
-  "lang": "ja",
-  "eyebrow": "聞き込み",
-  "title": "決め手は、\n誰の口から？",
-  "sub": "「もっと聞く」で隠れた証言を引き出そう。"
- },
- {
-  "src": "tools/store-screenshots/raw/ja/03-choice.png",
-  "out": "app-store/screenshots/ja/03.png",
   "lang": "ja",
   "eyebrow": "食い違う2人の証言",
   "title": "どちらが\n嘘をついている？",
   "sub": "ほかの証言や証拠と合うのは、どっち？"
  },
  {
-  "src": "tools/store-screenshots/raw/ja/04-result.png",
-  "out": "app-store/screenshots/ja/04.png",
+  "src": "tools/store-screenshots/raw/ja/03-result.png",
+  "out": "app-store/screenshots/ja/03.png",
   "lang": "ja",
-  "eyebrow": "1件およそ60秒",
-  "title": "スキマ時間に事件解決",
+  "eyebrow": "1件およそ60秒から",
+  "title": "線がつながる。\n事件解決。",
   "sub": "必ず論理で解ける。勘はいらない。"
  },
  {
-  "src": "tools/store-screenshots/raw/ja/05-home.png",
+  "src": "tools/store-screenshots/raw/ja/04-culprit.png",
+  "out": "app-store/screenshots/ja/04.png",
+  "lang": "ja",
+  "eyebrow": "全5章・30事件",
+  "title": "嘘つきは、\nひとりとは限らない",
+  "sub": "共犯、白い嘘、記憶違い、そして黒幕。"
+ },
+ {
+  "src": "tools/store-screenshots/raw/ja/05-maker.png",
   "out": "app-store/screenshots/ja/05.png",
+  "lang": "ja",
+  "eyebrow": "事件を作って送る",
+  "title": "友達を\n容疑者にしよう",
+  "sub": "名前を入れて、リンクで送るだけ。"
+ },
+ {
+  "src": "tools/store-screenshots/raw/ja/06-home.png",
+  "out": "app-store/screenshots/ja/06.png",
   "lang": "ja",
   "eyebrow": "毎日届く",
   "title": "今日の事件、\nもう解いた？",
-  "sub": "連続日数を伸ばして、結果をシェアしよう。"
+  "sub": "過去の事件も、いつでも遊べます。"
  },
  {
-  "src": "tools/store-screenshots/raw/en/01-solve.png",
+  "src": "tools/store-screenshots/raw/en/01-board.png",
   "out": "app-store/screenshots/en/01.png",
   "lang": "en",
   "eyebrow": "Only the culprit lies",
@@ -48,35 +56,43 @@
   "sub": "Link the two clues that can't both be true."
  },
  {
-  "src": "tools/store-screenshots/raw/en/02-ask.png",
+  "src": "tools/store-screenshots/raw/en/02-choice.png",
   "out": "app-store/screenshots/en/02.png",
-  "lang": "en",
-  "eyebrow": "Question the suspects",
-  "title": "Who holds the key?",
-  "sub": "Tap Ask more to draw out hidden statements."
- },
- {
-  "src": "tools/store-screenshots/raw/en/03-choice.png",
-  "out": "app-store/screenshots/en/03.png",
   "lang": "en",
   "eyebrow": "Two stories clash",
   "title": "Pick the liar",
   "sub": "Which story fits the rest of the evidence?"
  },
  {
-  "src": "tools/store-screenshots/raw/en/04-result.png",
-  "out": "app-store/screenshots/en/04.png",
+  "src": "tools/store-screenshots/raw/en/03-result.png",
+  "out": "app-store/screenshots/en/03.png",
   "lang": "en",
-  "eyebrow": "About a minute per case",
-  "title": "Solve a case on the go",
+  "eyebrow": "From about a minute per case",
+  "title": "Draw the line.\nCase solved.",
   "sub": "Always solvable by logic. No guessing."
  },
  {
-  "src": "tools/store-screenshots/raw/en/05-home.png",
+  "src": "tools/store-screenshots/raw/en/04-culprit.png",
+  "out": "app-store/screenshots/en/04.png",
+  "lang": "en",
+  "eyebrow": "5 chapters, 30 cases",
+  "title": "Sometimes there's\nmore than one",
+  "sub": "Accomplices, white lies, false memories."
+ },
+ {
+  "src": "tools/store-screenshots/raw/en/05-maker.png",
   "out": "app-store/screenshots/en/05.png",
+  "lang": "en",
+  "eyebrow": "Make your own case",
+  "title": "Put your friends\non the suspect list",
+  "sub": "Add names, pick the liar, send a link."
+ },
+ {
+  "src": "tools/store-screenshots/raw/en/06-home.png",
+  "out": "app-store/screenshots/en/06.png",
   "lang": "en",
   "eyebrow": "Every day",
   "title": "A new case daily",
-  "sub": "Keep your streak going and share your result."
+  "sub": "Missed one? Past cases are always open."
  }
 ]
