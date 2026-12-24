@@ -11,6 +11,8 @@ struct LangOut: Encodable {
     var names, roles: [String: String]
     var items: [String: TextOut]
     var why: String
+    /// 結んだ組ごとの解説。キーは「嘘つきの証言|相手」。アプリの ResultView.explanation と同じ呼び方で作る
+    var whys: [String: String]
 }
 struct ItemOut: Encodable {
     var id: String
@@ -34,12 +36,26 @@ struct DayOut: Encodable {
     var items: [ItemOut]
 }
 
-func langOut(_ f: CaseFile) -> LangOut {
+func whys(_ f: CaseFile, _ pairs: [[String]], _ language: CaseLanguage) -> [String: String] {
+    let renderer = CaseRenderer(language: language)
+    var out: [String: String] = [:]
+    for p in pairs {
+        // 本人どうしの矛盾は結んだ順で文が変わるので、両方の順を作る
+        for (x, y) in [(p[0], p[1]), (p[1], p[0])] {
+            guard let a = f.item(x), let b = f.item(y), f.isCulpritStatement(a) else { continue }
+            out["\(x)|\(y)"] = renderer.explanation(f, liar: a, other: b)
+        }
+    }
+    return out
+}
+
+func langOut(_ f: CaseFile, _ pairs: [[String]], _ language: CaseLanguage) -> LangOut {
     LangOut(title: f.title, intro: f.intro,
             names: Dictionary(uniqueKeysWithValues: f.persons.map { ($0.id, $0.name) }),
             roles: Dictionary(uniqueKeysWithValues: f.persons.map { ($0.id, $0.role) }),
             items: Dictionary(uniqueKeysWithValues: f.items.map { ($0.id, TextOut(label: $0.label, text: $0.text)) }),
-            why: f.explanation)
+            why: f.explanation,
+            whys: whys(f, pairs, language))
 }
 
 func conflicts(_ f: CaseFile, _ solver: Solver) -> [[String]] {
@@ -112,12 +128,13 @@ DispatchQueue.concurrentPerform(iterations: count) { i in
     let ja = CaseRenderer(language: .ja).render(logic)
     let en = CaseRenderer(language: .en).render(logic)
     let solver = Solver(ja)
+    let pairs = conflicts(ja, solver)
     let day = DayOut(
         n: n, date: key, stars: DailyDifficulty.forDate(key).stars, minAsks: solver.minAsks() ?? 0,
-        liar: ja.culprit, conflicts: conflicts(ja, solver),
+        liar: ja.culprit, conflicts: pairs,
         // 顔は日英で同じになるよう、日本語の名前と役職から決める
         persons: zip(ja.persons, ja.faces).map { PersonOut(id: $0.0.id, face: FaceOut($0.1)) },
-        ja: langOut(ja), en: langOut(en),
+        ja: langOut(ja, pairs, .ja), en: langOut(en, pairs, .en),
         items: ja.items.map { ItemOut(id: $0.id, by: $0.speaker, hidden: $0.hidden) })
     let encoder = JSONEncoder()
     encoder.outputFormatting = [.sortedKeys, .withoutEscapingSlashes]

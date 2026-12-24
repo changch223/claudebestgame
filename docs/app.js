@@ -18,23 +18,23 @@ const WIL = (() => {
       lie: '虚偽', proof: '決め手', truth: '真実', time: 'タイム {t}', asks: '聞き込み {n}/3',
       record: 'この事件の記録：{r}。もう一度の挑戦は記録されません。', recSolved: '解決 {s} {t}', recFailed: '迷宮入り',
       share: '結果を共有', copied: 'コピーしました。', copyThis: '下の文章をコピーしてください。', again: 'もう一度',
-      store: 'App Store で続きを遊ぶ', open: 'アプリで開く', openHint: '「アプリで開く」は、アプリを入れている人向けです。', make: '自分の事件を作る',
+      store: 'App Store で続きを遊ぶ', open: 'アプリで開く', openHint: '「アプリで開く」には、アプリ バージョン3.0以降が必要です。', make: '自分の事件を作る',
       shareSolved: '解決 {t}　聞き込み {a}/3', shareFailed: '迷宮入り', shareHead: 'ウソつきは誰だ？ #{n}', shareCustom: 'ウソつきは誰だ？「{title}」',
-      clamp: 'その番号の事件は開けないので、今日の事件を表示しています。', ended: 'Web版の毎日の事件は #400 までです。',
-      early: '毎日の事件は2026年12月1日からです。',
+      clamp: 'その番号の事件は開けないので、今日の事件を表示しています。', ended: 'Web版の毎日の事件は #400 で終わりました。最後の事件を表示しています。',
+      early: '毎日の事件は2026年12月1日からです。最初の事件を表示しています。', newDay: '日付が変わりました。解き終わったら新しい事件へどうぞ。', latestLink: '最後の事件', firstLink: '最初の事件', newLink: '今日の事件へ',
       loading: '読み込み中…', loadFail: '事件を読み込めませんでした。通信を確認して、もう一度試してください。', retry: '再試行',
       broken: 'このリンクは開けませんでした', brokenText: 'リンクが途中で切れているか、形式が違うようです。送ってくれた人にもう一度送ってもらうか、今日の事件を遊んでください。', toToday: '今日の事件へ',
       makeTitle: '事件を作る', makeLead: '名前を3つ入れて、嘘つきを決めるだけ。リンクを送ると、相手はインストールなしで解けます。',
       scene: '消えたもの', suspects: '容疑者（各8文字まで）', suspect: '容疑者{n}の名前', liar: '嘘つきはだれ？', reroll: '別の証言にする', rerolled: '証言を変えました。',
       tryIt: '試しに解く', copyLink: 'リンクをコピー', shareLink: 'リンクを共有',
       makeHint: 'リンクには入力した名前が入ります。送った相手には名前が見えます。', link: '送るリンク',
-      needNames: '3人の名前を入れてください。', errLong: '名前は8文字までです。', errDup: '同じ名前は使えません。', errChar: '名前に : / . < > @ は使えません。',
+      needNames: '3人の名前を入れてください。', errLong: '名前は8文字までです。', errDup: '同じ名前は使えません。', errChar: '名前に : / . < > @ は使えません。', errInvisible: '見えない文字だけの名前は使えません。', errTooLong: '名前が長すぎてリンクにできません。短くしてください。',
       shareMake: 'ウソつきは誰だ？「{title}」を作りました。嘘つきを見抜けますか？',
-      about: '毎日1件の推理パズル。アプリ版には本編の事件簿、過去の事件、連続記録があります。',
+      about: '毎日1件の推理パズル。アプリ版には本編の事件簿と連続記録があります。バージョン3.0以降では過去の事件も遊べます。',
       footStore: 'App Store', privacy: 'プライバシー', todayLink: '今日の事件'
     },
     en: {
-      brand: 'Who Is Lying?', title: 'Who Is Lying? | A daily deduction puzzle', soundOn: 'Sound on', soundOff: 'Sound off', other: '日本語',
+      brand: "Who's Lying?", title: "Who's Lying? | A daily deduction puzzle", soundOn: 'Sound on', soundOff: 'Sound off', other: '日本語',
       daily: 'Today’s case #{n}', past: 'Case #{n}', custom: 'A case from a friend', level: 'Difficulty',
       rule: 'Only the culprit lies. Evidence is always true.', ruleWords: '“I was with someone” doesn’t mean nobody else was there. “I didn’t see anyone” means they were the only one in that place.', trust: 'Trust', trustLeft: 'Trust left: {n}',
       start: 'Pick two things that contradict each other.', pick: 'Now pick something that contradicts it.',
@@ -45,34 +45,43 @@ const WIL = (() => {
       lie: 'LIE', proof: 'PROOF', truth: 'TRUE', time: 'Time {t}', asks: 'Questions {n}/3',
       record: 'Your record for this case: {r}. Replays are not recorded.', recSolved: 'solved {s} {t}', recFailed: 'unsolved',
       share: 'Share result', copied: 'Copied.', copyThis: 'Copy the text below.', again: 'Play again',
-      store: 'Keep playing on the App Store', open: 'Open in app', openHint: '“Open in app” is for people who already have the app.', make: 'Make your own case',
-      shareSolved: 'Solved in {t} · Questions {a}/3', shareFailed: 'Unsolved', shareHead: 'Who Is Lying? #{n}', shareCustom: 'Who Is Lying? “{title}”',
-      clamp: 'That case isn’t available, so here is today’s.', ended: 'Daily cases on the web end at #400.',
-      early: 'Daily cases start on December 1, 2026.',
+      store: 'Keep playing on the App Store', open: 'Open in app', openHint: '“Open in app” requires app version 3.0 or later.', make: 'Make your own case',
+      shareSolved: 'Solved in {t} · Questions {a}/3', shareFailed: 'Unsolved', shareHead: "Who's Lying? #{n}", shareCustom: "Who's Lying? “{title}”",
+      clamp: 'That case isn’t available, so here is today’s.', ended: 'Daily cases on the web ended at #400. This is the last one.',
+      early: 'Daily cases start on December 1, 2026. This is the first one.', newDay: 'It’s a new day. Move on when you’re done.', latestLink: 'Last case', firstLink: 'First case', newLink: 'Play today’s case',
       loading: 'Loading…', loadFail: 'Couldn’t load the case. Check your connection and try again.', retry: 'Retry',
       broken: 'This link couldn’t be opened', brokenText: 'It may have been cut off or be in the wrong format. Ask the sender to send it again, or play today’s case.', toToday: 'Play today’s case',
       makeTitle: 'Make a case', makeLead: 'Enter three names and choose the liar. Send the link and your friend can solve it with nothing to install.',
       scene: 'What went missing', suspects: 'Suspects (up to 8 characters each)', suspect: 'Name of suspect {n}', liar: 'Who is lying?', reroll: 'Use different statements', rerolled: 'Statements changed.',
       tryIt: 'Try it', copyLink: 'Copy link', shareLink: 'Share link',
       makeHint: 'The link contains the names you typed. Whoever receives it can see them.', link: 'Link to send',
-      needNames: 'Enter all three names.', errLong: 'Names can be up to 8 characters.', errDup: 'Each name must be different.', errChar: 'Names can’t contain : / . < > @',
+      needNames: 'Enter all three names.', errLong: 'Names can be up to 8 characters.', errDup: 'Each name must be different.', errChar: 'Names can’t contain : / . < > @', errInvisible: 'A name can’t be made of invisible characters only.', errTooLong: 'These names are too long for a link. Please shorten them.',
       shareMake: 'I made a case: “{title}”. Can you spot the liar?',
-      about: 'A daily deduction puzzle. The app adds a story casebook, past cases and streaks.',
+      about: 'A daily deduction puzzle. The app adds a story casebook and streaks, and version 3.0 or later adds past cases.',
       footStore: 'App Store', privacy: 'Privacy', todayLink: 'Today’s case'
     }
   };
 
   // ---------- 端末への保存（使えなくても動く） ----------
   const store = { lang: null, sound: false, results: {} };
-  try {
-    const v = JSON.parse(localStorage.getItem(STORE_KEY));
-    if (v && typeof v === 'object') {
-      if (v.lang === 'ja' || v.lang === 'en') store.lang = v.lang;
-      store.sound = v.sound === true;
-      if (v.results && typeof v.results === 'object') store.results = v.results;
-    }
-  } catch (e) { /* 保存できない環境 */ }
-  const save = () => { try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* 保存できない環境 */ } };
+  const plain = x => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
+  // ほかのタブの保存を取り込む。読めない環境では手元の値をそのまま使う
+  function sync() {
+    let v;
+    try { v = localStorage.getItem(STORE_KEY); } catch (e) { return; }
+    let data = {};
+    try { data = plain(JSON.parse(v)); } catch (e) { /* 壊れた値は捨てる */ }
+    if (data.lang === 'ja' || data.lang === 'en') store.lang = data.lang;
+    if (typeof data.sound === 'boolean') store.sound = data.sound;
+    store.results = { ...plain(data.results) };
+  }
+  // 保存の直前に読み直して、変える項目だけを重ねる
+  function save(change) {
+    sync();
+    change();
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) { /* 保存できない環境 */ }
+  }
+  sync();
 
   let lang = store.lang || ((navigator.language || 'en').toLowerCase().startsWith('ja') ? 'ja' : 'en');
   const tr = (key, vars = {}) => T[lang][key].replace(/\{(\w+)\}/g, (m, k) => (k in vars ? String(vars[k]) : m));
@@ -151,14 +160,19 @@ const WIL = (() => {
 
   // ---------- 作った事件のリンク ----------
   const segmenter = typeof Intl !== 'undefined' && Intl.Segmenter ? new Intl.Segmenter() : null;
-  const graphemes = s => (segmenter ? Array.from(segmenter.segment(s)).length
-    : Array.from(s.replace(/\u200d.|[\p{M}\u{1f3fb}-\u{1f3ff}\ufe0f]/gu, '')).length);
-  // NFC → 制御文字・改行・文字方向の制御を除く → 前後の空白を除く
-  const cleanName = s => String(s).normalize('NFC').replace(/[\p{Cc}\u2028\u2029\u202a-\u202e\u2066-\u2069]/gu, '').trim();
-  function nameError(names) {
+  // Intl.Segmenter がないときの近似（国旗、肌の色、タグ、ZWJ の並びを 1 文字にする）
+  const CLUSTER = /\p{RI}\p{RI}|\P{M}[\p{M}\p{Emoji_Modifier}\u{e0020}-\u{e007f}]*(?:\u200d\P{M}[\p{M}\p{Emoji_Modifier}]*)*/gu;
+  const graphemes = s => (segmenter ? Array.from(segmenter.segment(s)).length : (s.match(CLUSTER) || []).length);
+  // NFC → 制御文字・改行・文字方向の制御を除く → 前後の空白と U+200B を除く（CustomName.clean と同じ結果）
+  const cleanName = s => String(s).normalize('NFC').replace(/[\p{Cc}\u2028\u2029\u202a-\u202e\u2066-\u2069]/gu, '')
+    .replace(/^[\p{Zs}\t\u200b]+|[\p{Zs}\t\u200b]+$/gu, '');
+  // 見えない文字だけの名前。作る画面でだけ使う（受け取り側はアプリと同じ判定にする）
+  const invisible = s => !s.replace(/[\p{Default_Ignorable_Code_Point}\p{Cf}\p{M}\p{Zs}\t\u2800]/gu, '');
+  function nameError(names, receiving = false) {
     if (names.some(n => !n)) return 'needNames';
     if (names.some(n => /[:/.<>@]|\p{Cs}/u.test(n))) return 'errChar';
-    if (names.some(n => graphemes(n) > 8)) return 'errLong';
+    // 数え方が近似になる環境では、届いたリンクを長さで拒まない（全体の 2KB 制限はある）
+    if ((segmenter || !receiving) && names.some(n => graphemes(n) > 8)) return 'errLong';
     if (new Set(names).size !== names.length) return 'errDup';
     return null;
   }
@@ -174,7 +188,7 @@ const WIL = (() => {
       if (!v || v.v !== 1 || !idx(v.s, custom.scenes.length) || !idx(v.p, custom.patterns.length) || !idx(v.l, 3)) return null;
       if (!Array.isArray(v.n) || v.n.length !== 3 || !v.n.every(x => typeof x === 'string')) return null;
       const names = v.n.map(cleanName);
-      if (nameError(names)) return null;
+      if (nameError(names, true)) return null;
       return { s: v.s, p: v.p, l: v.l, names };
     } catch (e) { return null; }
   }
@@ -210,6 +224,13 @@ const WIL = (() => {
       conflicts: pattern.conflicts.map(p => p.map(id => rename[id])),
       ja: textFor('ja'), en: textFor('en')
     };
+  }
+
+  // 毎日の事件の解説は、結んだ組の文（書き出し済み）を選ぶ。迷宮入りは決め手の組の文
+  function dailyWhy(c, pair, lg) {
+    if (!pair) return c[lg].why;
+    const [a, b] = pair, mine = c.items.find(i => i.id === a).by === c.liar;
+    return (c[lg].whys && c[lg].whys[mine ? `${a}|${b}` : `${b}|${a}`]) || c[lg].why;
   }
 
   const conflicting = (c, a, b) => c.conflicts.some(p => (p[0] === a && p[1] === b) || (p[0] === b && p[1] === a));
@@ -322,6 +343,7 @@ const WIL = (() => {
   // ---------- 状態 ----------
   const sessions = new Map(), days = new Map();
   let customData = null, view = null, renderToken = 0;
+  let homeDay = null; // # なしの画面で表示している番号。利用者が移動するまで保つ
   const maker = { s: 0, l: 0, p: Math.floor(Math.random() * 6), names: ['', '', ''] };
 
   async function getJSON(url) {
@@ -342,9 +364,13 @@ const WIL = (() => {
   function newSession(c) {
     return {
       trust: MAX_TRUST, miss: 0, asks: 0, sel: null, choice: null, phase: 'play', pair: null, msg: null, line: null,
-      shake: [], fresh: null, start: Date.now(), secs: 0, previous: c.kind === 'daily' ? store.results[c.n] || null : null
+      shake: [], fresh: null, start: Date.now(), secs: 0, previous: c.kind === 'daily' ? (sync(), store.results[c.n] || null) : null
     };
   }
+  const inProgress = s => s.phase === 'play' && !!(s.miss || s.asks || s.sel || s.choice);
+  const outOfRange = () => { const n = todayNumber(); return n > MAX_DAY ? 'ended' : n < 1 ? 'early' : null; };
+  const homeLabel = () => tr({ ended: 'latestLink', early: 'firstLink' }[outOfRange()] || 'todayLink');
+  const headingText = c => (c.kind === 'custom' ? tr('custom') : tr(c.n === todayNumber() ? 'daily' : 'past', { n: c.n }));
   function sessionFor(c) {
     if (!sessions.has(c.key)) sessions.set(c.key, newSession(c));
     return sessions.get(c.key);
@@ -362,9 +388,11 @@ const WIL = (() => {
     const m = /^d=(\d{1,6})$/.exec(h);
     const today = clampDay(todayNumber());
     const latest = Math.max(today, clampDay(latestNumber()));
-    if (m && +m[1] >= 1 && +m[1] <= latest) return { page: 'day', n: +m[1], notice: null };
-    const raw = todayNumber();
-    return { page: 'day', n: today, notice: h.startsWith('d=') ? 'clamp' : raw > MAX_DAY ? 'ended' : raw < 1 ? 'early' : null };
+    // 日をまたいで描き直すときは、表示中の番号（homeDay）を優先して盤面を保つ
+    if (homeDay === null && m && +m[1] >= 1 && +m[1] <= latest) return { page: 'day', n: +m[1], follow: false, notice: null };
+    const oob = outOfRange();
+    const n = homeDay === null ? today : homeDay;
+    return { page: 'day', n, follow: true, notice: oob || (n !== today ? 'newDay' : h.startsWith('d=') ? 'clamp' : null) };
   }
 
   function chrome() {
@@ -374,24 +402,34 @@ const WIL = (() => {
     $('lang').textContent = tr('other');
     $('lang').setAttribute('lang', lang === 'ja' ? 'en' : 'ja');
     $('sound').textContent = tr(store.sound ? 'soundOff' : 'soundOn');
-    $('sound').setAttribute('aria-pressed', String(store.sound));
+    $('sound').classList.toggle('on', store.sound);
     $('foot').replaceChildren(
       el('p', {}, tr('about')),
       el('nav', {},
-        el('a', { href: '#' }, tr('todayLink')),
+        el('a', { href: '#' }, homeLabel()),
         el('a', { href: '#make' }, tr('make')),
         el('a', { href: storeURL(), rel: 'noopener' }, tr('footStore')),
-        el('a', { href: 'privacy.html' }, tr('privacy'))));
+        el('a', { href: lang === 'en' ? 'privacy.html#en' : 'privacy.html' }, tr('privacy'))));
   }
 
-  async function render() {
+  const setTitle = name => { document.title = name ? `${name} | ${tr('brand')}` : tr('title'); };
+  // 画面を移ったときは見出しにフォーカスする
+  function arrive(focus) {
+    const h = $('app').querySelector('h1');
+    if (focus && h) h.focus({ preventScroll: true });
+  }
+
+  async function render(focus = false) {
     const token = ++renderToken, route = parseRoute(), app = $('app');
     chrome();
     view = null;
     try {
       if (route.page === 'make') {
         const custom = await loadCustom();
-        if (token === renderToken) renderMaker(custom);
+        if (token !== renderToken) return;
+        renderMaker(custom);
+        setTitle(tr('makeTitle'));
+        arrive(focus);
         return;
       }
       if (route.page === 'custom') {
@@ -400,28 +438,35 @@ const WIL = (() => {
         const link = decodeCustom(route.payload, custom);
         if (!link) {
           app.replaceChildren(el('section', { class: 'panel' },
-            el('h1', {}, tr('broken')), el('p', {}, tr('brokenText')),
-            el('div', { class: 'row' }, el('a', { class: 'btn main', href: '#' }, tr('toToday')), el('a', { class: 'btn', href: '#make' }, tr('make')))));
+            el('h1', { tabindex: '-1' }, tr('broken')), el('p', {}, tr('brokenText')),
+            el('div', { class: 'row' }, el('a', { class: 'btn main', href: '#' }, outOfRange() ? homeLabel() : tr('toToday')), el('a', { class: 'btn', href: '#make' }, tr('make')))));
+          setTitle(tr('broken'));
+          arrive(focus);
           return;
         }
-        renderCase(buildCustom(route.payload, link, custom), null);
+        renderCase(buildCustom(route.payload, link, custom), route);
+        arrive(focus);
         return;
       }
       if (!days.has(route.n)) app.replaceChildren(el('p', { class: 'notice' }, tr('loading')));
       const c = await loadDay(route.n);
-      if (token === renderToken) renderCase(c, route.notice);
+      if (token !== renderToken) return;
+      if (route.follow) homeDay = route.n;
+      renderCase(c, route);
+      arrive(focus);
     } catch (e) {
       console.warn(e);
       if (token !== renderToken) return;
       app.replaceChildren(el('section', { class: 'panel' }, el('p', {}, tr('loadFail')),
-        el('button', { type: 'button', class: 'btn main', onclick: render }, tr('retry'))));
+        el('button', { type: 'button', class: 'btn main', onclick: () => render(true) }, tr('retry'))));
     }
   }
 
   // ---------- 事件 ----------
-  function renderCase(c, notice) {
-    const s = sessionFor(c), t = c[lang], v = { c, s, t, items: {}, persons: {} };
-    const heading = c.kind === 'custom' ? tr('custom') : tr(c.n === clampDay(todayNumber()) ? 'daily' : 'past', { n: c.n });
+  function renderCase(c, route) {
+    const s = sessionFor(c), t = c[lang], v = { c, s, t, items: {}, persons: {}, follow: !!route.follow, today: todayNumber() };
+    const heading = headingText(c);
+    const notice = route.notice;
     v.trust = el('span', { class: 'trust', role: 'img' });
     const itemButton = (it, extra, ...kids) => {
       const b = el('button', { type: 'button', class: 'item' + extra, 'data-id': it.id, 'aria-pressed': 'false' }, kids);
@@ -452,14 +497,15 @@ const WIL = (() => {
       r: s.previous.solved ? tr('recSolved', { s: starText(Math.min(3, Math.max(1, s.previous.stars | 0))), t: timeText(s.previous.secs | 0) }) : tr('recFailed')
     }));
     const board = el('section', { class: 'board' },
-      el('div', { class: 'bar' }, el('h1', {}, t.title), v.trust),
+      el('div', { class: 'bar' }, el('h1', { tabindex: '-1' }, t.title), v.trust),
       el('p', { class: 'sub' }, c.kind === 'daily' ? `${heading}・${dateLabel(c.n)}・${tr('level')} ${'★'.repeat(c.stars)}` : heading),
       el('p', { class: 'intro' }, t.intro),
       el('p', { class: 'rule' }, tr('rule')),
       el('p', { class: 'words' }, tr('ruleWords')),
       v.stage, v.msg);
-    $('app').replaceChildren(...[notice && el('p', { class: 'notice' }, tr(notice)), record, board, v.result].filter(Boolean));
+    $('app').replaceChildren(...[notice && el('p', { class: 'notice' }, tr(notice), notice === 'newDay' && [' ', el('a', { class: 'btn', href: '#' }, tr('newLink'))]), record, board, v.result].filter(Boolean));
     view = v;
+    setTitle(t.title);
     bindStage(v);
     update();
     drawLine(false);
@@ -539,7 +585,7 @@ const WIL = (() => {
   }
 
   function renderResult() {
-    const { c, s, t, result } = view;
+    const { c, s, t, result } = view, shown = view;
     const key = lang + s.phase;
     if (view.resultKey === key) return;
     view.resultKey = key;
@@ -556,10 +602,10 @@ const WIL = (() => {
       el('h2', { tabindex: '-1' }, won ? tr('solved', { name }) : tr('failed')),
       won ? el('p', { class: 'stars', role: 'img', 'aria-label': `${count}/3` }, starText(count)) : el('p', {}, tr('failedText', { name })),
       won ? el('p', {}, `${tr('time', { t: timeText(s.secs) })}　${tr('asks', { n: s.asks })}`) : '',
-      el('p', { class: 'why' }, c.kind === 'custom' ? customWhy(c, s.pair, lang) : t.why),
+      el('p', { class: 'why' }, c.kind === 'custom' ? customWhy(c, s.pair, lang) : dailyWhy(c, s.pair, lang)),
       el('div', { class: 'row' },
         el('button', { type: 'button', class: 'btn main', 'data-act': 'share', onclick: () => shareText(text, url, feedback, fallback) }, tr('share')),
-        el('button', { type: 'button', class: 'btn', onclick: replay }, tr('again'))),
+        el('button', { type: 'button', class: 'btn', onclick: () => { if (view === shown) replay(); } }, tr('again'))),
       feedback, fallback,
       el('div', { class: 'row' },
         el('a', { class: 'btn main', href: storeURL(), rel: 'noopener' }, tr('store')),
@@ -591,7 +637,7 @@ const WIL = (() => {
   function replay() {
     const c = view.c;
     sessions.set(c.key, newSession(c));
-    renderCase(c, null);
+    renderCase(c, { follow: view.follow });
     const first = view.stage.querySelector('.item');
     first.focus({ preventScroll: true });
     window.scrollTo(0, 0);
@@ -625,9 +671,10 @@ const WIL = (() => {
     s.sel = s.choice = s.msg = null;
     s.secs = Math.max(1, Math.round((Date.now() - s.start) / 1000));
     // 毎日の事件の最初の 1 回だけ記録する
-    if (c.kind === 'daily' && !store.results[c.n]) {
-      store.results[c.n] = { solved: phase === 'won', stars: phase === 'won' ? stars(s.miss, s.asks, c.minAsks) : 0, secs: s.secs };
-      save();
+    if (c.kind === 'daily') {
+      save(() => {
+        if (!store.results[c.n]) store.results[c.n] = { solved: phase === 'won', stars: phase === 'won' ? stars(s.miss, s.asks, c.minAsks) : 0, secs: s.secs };
+      });
     }
     update();
     drawLine(phase === 'won');
@@ -746,18 +793,20 @@ const WIL = (() => {
 
   function bindStage(v) {
     v.stage.addEventListener('click', e => {
+      if (view !== v) return;
       const item = e.target.closest('.item'), a = e.target.closest('[data-ask]');
       if (item) tap(item.dataset.id);
       else if (a) ask(a.dataset.ask);
     });
     v.msg.addEventListener('click', e => {
+      if (view !== v) return;
       const b = e.target.closest('[data-choose]');
       if (b) choose(b.dataset.choose);
     });
     v.stage.addEventListener('dragstart', e => e.preventDefault());
     v.stage.addEventListener('pointerdown', e => {
       const item = e.target.closest('.item');
-      drag = item && e.pointerType === 'mouse' && e.button === 0 && v.s.phase === 'play' && !v.s.choice ? item : null;
+      drag = view === v && item && e.pointerType === 'mouse' && e.button === 0 && v.s.phase === 'play' && !v.s.choice ? item : null;
     });
   }
 
@@ -798,8 +847,10 @@ const WIL = (() => {
     const liarLabels = [0, 1, 2].map(() => el('span', {}));
     let payload = '';
     const refresh = () => {
-      const n = names(), err = nameError(n.map((x, i) => x || `\u0000${i}`)) || (n.some(x => !x) ? 'needNames' : null);
+      const n = names();
+      let err = n.some(x => x && invisible(x)) ? 'errInvisible' : nameError(n.map((x, i) => x || `\u0000${i}`)) || (n.some(x => !x) ? 'needNames' : null);
       payload = err ? '' : encodeCustom(maker.s, maker.p, maker.l, n);
+      if (payload.length > 2048) { err = 'errTooLong'; payload = ''; }
       error.textContent = err ? tr(err) : '';
       [tryButton, copyButton, shareButton].forEach(b => { b.disabled = !!err; });
       linkWrap.hidden = !!err;
@@ -827,7 +878,7 @@ const WIL = (() => {
     copyButton.addEventListener('click', () => copyText(linkBox.value, feedback, fallback));
     shareButton.addEventListener('click', () => shareText(tr('shareMake', { title: custom.scenes[maker.s].title[lang] }), linkBox.value, feedback, fallback));
     $('app').replaceChildren(el('section', { class: 'panel' },
-      el('h1', {}, tr('makeTitle')), el('p', {}, tr('makeLead')),
+      el('h1', { tabindex: '-1' }, tr('makeTitle')), el('p', {}, tr('makeLead')),
       el('label', { class: 'field', for: 'mk-scene' }, tr('scene')), scene,
       el('fieldset', {}, el('legend', {}, tr('suspects')), el('div', { class: 'names' }, inputs)),
       el('fieldset', {}, el('legend', {}, tr('liar')), el('div', { class: 'liars' }, radios)),
@@ -848,13 +899,12 @@ const WIL = (() => {
   function init() {
     $('lang').addEventListener('click', () => {
       lang = lang === 'ja' ? 'en' : 'ja';
-      store.lang = lang;
-      save();
+      save(() => { store.lang = lang; });
       render();
     });
     $('sound').addEventListener('click', () => {
-      store.sound = !store.sound;
-      save();
+      const on = !store.sound;
+      save(() => { store.sound = on; });
       unlockAudio();
       beep(660, 0.15);
       chrome();
@@ -865,11 +915,28 @@ const WIL = (() => {
     addEventListener('keydown', e => {
       if (e.key === 'Escape' && view && view.s.sel) { view.s.sel = null; update(); }
     });
-    addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+    addEventListener('hashchange', () => { homeDay = null; render(true); window.scrollTo(0, 0); });
+    // サイト名や「今日の事件」は、同じ URL でも必ず最新にする
+    document.addEventListener('click', e => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !e.target.closest('a[href="#"]')) return;
+      e.preventDefault();
+      homeDay = null;
+      if (location.hash) location.hash = '';
+      else { render(true); window.scrollTo(0, 0); }
+    });
+    // 日をまたいで戻ってきたとき。解いている途中の盤面は残して、見出しと案内だけ直す
+    const wake = () => {
+      if (document.visibilityState === 'hidden' || !view || view.c.kind !== 'daily' || view.today === todayNumber()) return;
+      if (view.follow && !inProgress(view.s)) homeDay = null;
+      render();
+    };
+    document.addEventListener('visibilitychange', wake);
+    addEventListener('pageshow', wake);
+    addEventListener('focus', wake);
     render();
   }
 
   if (document.getElementById('app')) init();
 
-  return { hashName, faceSpec, cast, faceSVG, cleanName, nameError, encodeCustom, decodeCustom, buildCustom, customWhy, stars };
+  return { hashName, faceSpec, cast, faceSVG, cleanName, nameError, encodeCustom, decodeCustom, buildCustom, customWhy, dailyWhy, stars };
 })();

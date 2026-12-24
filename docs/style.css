@@ -20,7 +20,7 @@ button,input,select{font:inherit;color:inherit}
 .brand{font-weight:900;font-size:19px;text-decoration:none;min-height:44px;display:flex;align-items:center}
 .tools{display:flex;gap:6px}
 .tool{min-height:44px;min-width:44px;padding:4px 12px;border:1.5px solid #fff;border-radius:99px;background:none;color:#fff;font-size:14px;font-weight:700;cursor:pointer}
-.tool[aria-pressed=true]{background:#fff;color:#a3201a}
+.tool.on{background:#fff;color:#a3201a}
 main{display:block;max-width:600px;margin:0 auto;padding:12px 10px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:8px 18px;border:2px solid var(--ink);border-radius:99px;background:none;font-weight:700;text-decoration:none;text-align:center;cursor:pointer;line-height:1.35}
 .btn.main{background:var(--btn);border-color:var(--btn);color:#fff}
@@ -71,6 +71,7 @@ main{display:block;max-width:600px;margin:0 auto;padding:12px 10px 0}
 /* 結果・作る画面 */
 .panel{background:var(--sheet);border:1px solid var(--line);border-radius:20px;padding:18px 14px;margin-top:12px}
 .panel h2{margin-bottom:6px}
+h1:focus:not(:focus-visible){outline:none}
 .panel h2:focus{outline:none}.panel h2:focus-visible{outline:3px solid var(--shu)}
 .stars{font-size:28px;color:var(--shu);letter-spacing:4px;margin:0}
 .panel .row{margin-top:12px}

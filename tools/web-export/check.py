@@ -35,6 +35,8 @@ for n in range(1, count + 1):
                 for x in v.values(): yield from strings(x)
         for s in strings(t):
             if re.search(r"\{[^{}]*\}|%[@ld]", s): bad(f"{lang} 未置換: {s}")
+        want = {f"{x}|{y}" for a, b in d["conflicts"] for x, y in ((a, b), (b, a)) if items[x]["by"] == liar}
+        if set(t["whys"]) != want or not all(t["whys"].values()): bad(f"{lang} whys")
         if set(t["items"]) != set(items): bad(f"{lang} items")
         if set(t["names"]) != set(persons): bad(f"{lang} names")
         if not (t["title"] and t["intro"] and t["why"] and all(i["text"] for i in t["items"].values())): bad(f"{lang} 空の文")
