@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		DD9FE3FDF520A879474660F0 /* ClaudeBestGameWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 303453B6C47E64D1B3275232 /* ClaudeBestGameWidget.appex */; platformFilter = ios; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		570C3BE12FACCF11004C268F /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,28 +25,82 @@
 			remoteGlobalIDString = 570C3BD02FACCF0F004C268F;
 			remoteInfo = ClaudeBestGame;
 		};
+		7542408C75556D6637F90821 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 570C3BC92FACCF0F004C268F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1C7B168F15C175E4DE87C779;
+			remoteInfo = ClaudeBestGameWidget;
+		};
 /* End PBXContainerItemProxy section */
 
+/* Begin PBXCopyFilesBuildPhase section */
+		E8053C3AFFB54924D2061522 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DD9FE3FDF520A879474660F0 /* ClaudeBestGameWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		303453B6C47E64D1B3275232 /* ClaudeBestGameWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ClaudeBestGameWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		570C3BD12FACCF0F004C268F /* ClaudeBestGame.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ClaudeBestGame.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		570C3BE02FACCF11004C268F /* ClaudeBestGameTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ClaudeBestGameTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		570C3BEA2FACCF11004C268F /* ClaudeBestGameUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ClaudeBestGameUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		AB4AC3F60333216A2034955F /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS18.0.sdk/System/Library/Frameworks/Foundation.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		0E4B989FB95D1694B916C17F /* Exceptions for "ClaudeBestGame" folder in "ClaudeBestGameWidget" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				App/DebugFlags.swift,
+				Domain/AppLanguage.swift,
+				Domain/CaseFile.swift,
+				Domain/CaseRule.swift,
+				Domain/Claim.swift,
+				Domain/FaceSpec.swift,
+				Game/DateKey.swift,
+				UI/Theme/FaceView.swift,
+			);
+			target = 1C7B168F15C175E4DE87C779 /* ClaudeBestGameWidget */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		570C3BD32FACCF0F004C268F /* ClaudeBestGame */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				0E4B989FB95D1694B916C17F /* Exceptions for "ClaudeBestGame" folder in "ClaudeBestGameWidget" target */,
+			);
 			path = ClaudeBestGame;
 			sourceTree = "<group>";
 		};
 		570C3BE32FACCF11004C268F /* ClaudeBestGameTests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = ClaudeBestGameTests;
 			sourceTree = "<group>";
 		};
 		570C3BED2FACCF11004C268F /* ClaudeBestGameUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
 			path = ClaudeBestGameUITests;
+			sourceTree = "<group>";
+		};
+		AB490517AC9B1E4CC75802E8 /* ClaudeBestGameWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+			);
+			path = ClaudeBestGameWidget;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -69,6 +127,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		9288FFE22004BF7593C036E8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -79,6 +144,8 @@
 				570C3BE32FACCF11004C268F /* ClaudeBestGameTests */,
 				570C3BED2FACCF11004C268F /* ClaudeBestGameUITests */,
 				570C3BD22FACCF0F004C268F /* Products */,
+				E2ADC8842AE18864DF6136C9 /* Frameworks */,
+				AB490517AC9B1E4CC75802E8 /* ClaudeBestGameWidget */,
 			);
 			sourceTree = "<group>";
 		};
@@ -88,13 +155,50 @@
 				570C3BD12FACCF0F004C268F /* ClaudeBestGame.app */,
 				570C3BE02FACCF11004C268F /* ClaudeBestGameTests.xctest */,
 				570C3BEA2FACCF11004C268F /* ClaudeBestGameUITests.xctest */,
+				303453B6C47E64D1B3275232 /* ClaudeBestGameWidget.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		E2ADC8842AE18864DF6136C9 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				E6632FDF60E89F0F16BC6828 /* iOS */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		E6632FDF60E89F0F16BC6828 /* iOS */ = {
+			isa = PBXGroup;
+			children = (
+				AB4AC3F60333216A2034955F /* Foundation.framework */,
+			);
+			name = iOS;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		1C7B168F15C175E4DE87C779 /* ClaudeBestGameWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 03FE83F2AEDED3CA31741FD0 /* Build configuration list for PBXNativeTarget "ClaudeBestGameWidget" */;
+			buildPhases = (
+				58E69DBD2B0E864911CF4BA9 /* Sources */,
+				9288FFE22004BF7593C036E8 /* Frameworks */,
+				A440E7BB784D25751E9BC2D0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				AB490517AC9B1E4CC75802E8 /* ClaudeBestGameWidget */,
+			);
+			name = ClaudeBestGameWidget;
+			productName = ClaudeBestGameWidget;
+			productReference = 303453B6C47E64D1B3275232 /* ClaudeBestGameWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
 		570C3BD02FACCF0F004C268F /* ClaudeBestGame */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 570C3BF42FACCF11004C268F /* Build configuration list for PBXNativeTarget "ClaudeBestGame" */;
@@ -102,17 +206,17 @@
 				570C3BCD2FACCF0F004C268F /* Sources */,
 				570C3BCE2FACCF0F004C268F /* Frameworks */,
 				570C3BCF2FACCF0F004C268F /* Resources */,
+				E8053C3AFFB54924D2061522 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				198B6762B13FF55E2C89B0FB /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				570C3BD32FACCF0F004C268F /* ClaudeBestGame */,
 			);
 			name = ClaudeBestGame;
-			packageProductDependencies = (
-			);
 			productName = ClaudeBestGame;
 			productReference = 570C3BD12FACCF0F004C268F /* ClaudeBestGame.app */;
 			productType = "com.apple.product-type.application";
@@ -134,8 +238,6 @@
 				570C3BE32FACCF11004C268F /* ClaudeBestGameTests */,
 			);
 			name = ClaudeBestGameTests;
-			packageProductDependencies = (
-			);
 			productName = ClaudeBestGameTests;
 			productReference = 570C3BE02FACCF11004C268F /* ClaudeBestGameTests.xctest */;
 			productType = "com.apple.product-type.bundle.unit-test";
@@ -157,8 +259,6 @@
 				570C3BED2FACCF11004C268F /* ClaudeBestGameUITests */,
 			);
 			name = ClaudeBestGameUITests;
-			packageProductDependencies = (
-			);
 			productName = ClaudeBestGameUITests;
 			productReference = 570C3BEA2FACCF11004C268F /* ClaudeBestGameUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
@@ -204,6 +304,7 @@
 				570C3BD02FACCF0F004C268F /* ClaudeBestGame */,
 				570C3BDF2FACCF11004C268F /* ClaudeBestGameTests */,
 				570C3BE92FACCF11004C268F /* ClaudeBestGameUITests */,
+				1C7B168F15C175E4DE87C779 /* ClaudeBestGameWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -224,6 +325,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		570C3BE82FACCF11004C268F /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A440E7BB784D25751E9BC2D0 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -254,9 +362,22 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		58E69DBD2B0E864911CF4BA9 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
+		198B6762B13FF55E2C89B0FB /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = ClaudeBestGameWidget;
+			target = 1C7B168F15C175E4DE87C779 /* ClaudeBestGameWidget */;
+			targetProxy = 7542408C75556D6637F90821 /* PBXContainerItemProxy */;
+		};
 		570C3BE22FACCF11004C268F /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 570C3BD02FACCF0F004C268F /* ClaudeBestGame */;
@@ -391,8 +512,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ClaudeBestGame.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_LANGUAGE = en;
 				DEVELOPMENT_TEAM = MY8WU4892D;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -400,9 +523,8 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "ClaudeBestGame-Info.plist";
-				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_CFBundleDisplayName = "ウソつきは誰だ？";
-				DEVELOPMENT_LANGUAGE = en;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -427,8 +549,8 @@
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
-				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
 				SWIFT_VERSION = 5.0;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -441,8 +563,10 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = ClaudeBestGame.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_LANGUAGE = en;
 				DEVELOPMENT_TEAM = MY8WU4892D;
 				ENABLE_APP_SANDBOX = YES;
 				ENABLE_HARDENED_RUNTIME = YES;
@@ -450,9 +574,8 @@
 				ENABLE_USER_SELECTED_FILES = readonly;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "ClaudeBestGame-Info.plist";
-				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_CFBundleDisplayName = "ウソつきは誰だ？";
-				DEVELOPMENT_LANGUAGE = en;
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -587,9 +710,78 @@
 			};
 			name = Release;
 		};
+		B3B38DF8A219C052293CF7F9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = MY8WU4892D;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "ClaudeBestGameWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "ウソつきは誰だ？";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = CHIA.ClaudeBestGame.Widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		E04787440E6F04FDD5828564 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 3;
+				DEVELOPMENT_TEAM = MY8WU4892D;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "ClaudeBestGameWidget-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "ウソつきは誰だ？";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = CHIA.ClaudeBestGame.Widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		03FE83F2AEDED3CA31741FD0 /* Build configuration list for PBXNativeTarget "ClaudeBestGameWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B3B38DF8A219C052293CF7F9 /* Release */,
+				E04787440E6F04FDD5828564 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
 		570C3BCC2FACCF0F004C268F /* Build configuration list for PBXProject "ClaudeBestGame" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
